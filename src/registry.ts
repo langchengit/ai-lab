@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'paper-sizes',
+    title: 'Paper Sizes',
+    description: 'ISO A, B and C sizes next to US Letter and ANSI, drawn to scale in mm, inches and points.',
+    category: 'Resources',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/paper-sizes')),
+  },
+  {
     slug: 'relay-ridge',
     title: 'Relay Ridge',
     description: 'Turn mirrors and relays on a 3D relief map to carry a signal to every dish.',
