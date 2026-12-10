@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check": "node scripts/check.mjs && npm run lint && npm run build",
     "solve:orbital": "node --experimental-strip-types scripts/solve-orbital.ts",
-    "solve:relay": "node --experimental-strip-types scripts/solve-relay.ts"
+    "solve:relay": "node --experimental-strip-types scripts/solve-relay.ts",
+    "solve:lighthouse": "node --experimental-strip-types scripts/solve-lighthouse.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

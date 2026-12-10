@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lighthouse-keeper',
+    title: 'Lighthouse Keeper',
+    description: 'Swing a lighthouse beam through fifteen nights to steer ships past reefs, fog and ice.',
+    category: 'Games',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/lighthouse-keeper')),
+  },
+  {
     slug: 'sandpile',
     title: 'Sandpile',
     description: 'Drop sand grains on a grid and count the avalanches as they settle into a power law.',
