@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'step-bench',
+    title: 'Step Bench',
+    description: 'A 16-step drum machine with six synthesized voices; the pattern is saved in the link.',
+    category: 'Sound',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/step-bench')),
+  },
+  {
     slug: 'phantom-jam',
     title: 'Phantom Jam',
     description: 'Cars on a ring road where one tap on the brakes turns into a stop-and-go wave.',
