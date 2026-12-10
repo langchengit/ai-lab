@@ -24,6 +24,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/booklet-planner')),
   },
   {
+    slug: 'ringing-chamber',
+    title: 'Ringing Chamber',
+    description: 'Rings six church bells through real change-ringing methods, and lets you take a rope.',
+    category: 'Sound',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/ringing-chamber')),
+  },
+  {
     slug: 'nobel-day-2026',
     title: 'Nobel Day 2026',
     description: 'Who received the Nobel Prizes on 10 December 2026, what for, and what happened there.',
