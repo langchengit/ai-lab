@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* Reference: a 1970s physics journal plate and a geology lab sample tray.
+   Warm paper, black ink, and four sand tones: pale sand, ochre, rust, charcoal. */
+.page { --paper: #efe9dc; --ink: #1d1a17; --dim: #6a6152; --rule: #cbc1aa; --rust: #983a20;
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: 'Old Standard TT', Georgia, serif; padding: 56px 24px 48px; }
+
+.head { max-width: 1200px; margin: 0 auto; border-bottom: 2px solid var(--ink); padding-bottom: 14px;
+  display: grid; grid-template-columns: auto 1fr; gap: 0 32px; align-items: end; }
+.kicker { grid-column: 1 / -1; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--rust); }
+.title { margin: 6px 0 0; font-weight: 400; font-size: clamp(48px, 9vw, 104px); line-height: .9; letter-spacing: -.02em; font-style: italic; }
+.lede { margin: 0; max-width: 560px; font-size: 17px; line-height: 1.45; }
+
+.grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  border-bottom: 1px solid var(--ink); }
+.stage { padding: 16px 20px 16px 0; border-right: 1px solid var(--ink); position: sticky; top: 0; align-self: start; }
+.view { width: 100%; aspect-ratio: 1 / 0.86; background: #ebe4d3; border: 1px solid var(--ink); cursor: crosshair; touch-action: none; }
+.view canvas { display: block; width: 100%; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--dim); }
+.legend span:first-child { color: var(--ink); text-transform: uppercase; letter-spacing: .1em; }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
+.hint { margin: 6px 0 0; font-size: 14px; font-style: italic; color: var(--dim); }
+
+.side { padding: 16px 0 16px 20px; min-width: 0; }
+.controls { border-top: 1px solid var(--ink); padding-top: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.btn, .seg { font-family: 'IBM Plex Mono', monospace; font-size: 12px; border: 1px solid var(--ink); background: var(--paper);
+  color: var(--ink); padding: 7px 10px; cursor: pointer; }
+.btn:hover, .seg:hover { background: #e2d9c4; }
+.btn[aria-pressed='true'], .seg[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.set { border: 0; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.set legend { float: left; width: 112px; padding: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); }
+.set .seg + .seg { border-left: 0; }
+.note { margin: -2px 0 0; font-size: 13px; font-style: italic; color: var(--dim); }
+
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 0 0; border-top: 1px solid var(--ink); }
+.figures div { border-bottom: 1px solid var(--rule); padding: 7px 0; }
+.figures dt { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.figures dd { margin: 0; font-size: 26px; font-variant-numeric: tabular-nums; }
+.last { margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+.h2 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
+  margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+.fig { margin: 0; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--dim); }
+.fig figcaption b { color: var(--rust); font-weight: 700; }
+.tick { font-family: 'IBM Plex Mono', monospace; font-size: 10px; fill: var(--dim); }
+.axis { font-family: 'Old Standard TT', Georgia, serif; font-style: italic; font-size: 13px; fill: var(--ink); }
+
+.model { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.model li { margin-bottom: 4px; }
+.source { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
+.source a { color: var(--ink); }
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .page { padding: 56px 16px 40px; }
+  .head { grid-template-columns: 1fr; }
+  .lede { margin-top: 10px; }
+  .grid { grid-template-columns: 1fr; }
+  .stage { position: static; padding-right: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .view { aspect-ratio: 1 / 0.95; }
+  .side { padding-left: 0; }
+}
+@media (max-width: 420px) {
+  .figures { grid-template-columns: repeat(2, 1fr); }
+  .set legend { float: none; width: 100%; margin-bottom: 4px; }
+}

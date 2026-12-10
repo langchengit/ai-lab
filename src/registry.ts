@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sandpile',
+    title: 'Sandpile',
+    description: 'Drop sand grains on a grid and count the avalanches as they settle into a power law.',
+    category: 'Simulations',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/sandpile')),
+  },
+  {
     slug: 'pace-sheet',
     title: 'Pace Sheet',
     description: 'Solves pace, time or distance and prints split bands, with a negative-split planner.',
