@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap');
+
+/* Reference: Swedish printed programmes of the 1930s, two flat colours and a strict column grid. */
+.page { --yellow: #f6c927; --ink: #10284a; min-height: 100vh; padding: 64px clamp(16px, 5vw, 72px) 48px; background: var(--yellow); color: var(--ink);
+  font-family: 'Familjen Grotesk', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; }
+.page a { color: inherit; text-underline-offset: 3px; }
+.page a:hover { background: var(--ink); color: var(--yellow); }
+.page a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.head { display: grid; gap: 14px; }
+.head p { margin: 0; }
+.head > p:first-child { font-weight: 600; }
+.head h1 { margin: 0; font-size: clamp(68px, 19.5vw, 300px); line-height: .88; white-space: nowrap; font-weight: 700; letter-spacing: -.055em; margin-left: -.04em; }
+.head .lede { max-width: 640px; margin-top: 18px; font-size: 22px; line-height: 1.35; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 34px 0 0; background: var(--ink); color: var(--yellow); }
+.facts div { padding: 14px 18px; border-right: 1px solid var(--yellow); display: flex; flex-direction: column; justify-content: space-between; }
+.facts div:last-child { border: 0; }
+.facts dt { font-size: 15px; }
+.facts dd { margin: 4px 0 0; font-size: 31px; line-height: 1.1; font-weight: 700; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li { display: grid; grid-template-columns: 1fr 3fr 4fr; gap: 24px; padding: 20px 0 22px; border-bottom: 2px solid var(--ink); }
+.time { margin: 0; }
+.time span { display: block; font-size: 25px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.who h2 { margin: 2px 0 6px; font-size: 17px; font-weight: 600; }
+.who ul { list-style: none; margin: 0; padding: 0; }
+.who b { display: block; font-size: clamp(27px, 3vw, 38px); line-height: 1.05; letter-spacing: -.02em; }
+.who li { margin-bottom: 8px; }
+.why p { margin: 0 0 10px; max-width: 620px; }
+.why .cite { margin: 0; font-size: 15px; }
+.foot { font-size: 15px; margin: 12px 0 0; }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 48px 0 0; padding: 26px 28px 18px; background: var(--ink); color: var(--yellow); }
+.more h2 { margin: 0 0 10px; font-size: 32px; line-height: 1; letter-spacing: -.02em; }
+.more p { margin: 0 0 12px; max-width: 600px; }
+.sources { margin-top: 36px; font-size: 15px; }
+.sources h2 { margin: 0 0 8px; font-size: 20px; }
+.sources ul { margin: 0 0 14px; padding: 0 0 0 18px; columns: 2; column-gap: 40px; }
+@media (max-width: 800px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(2) { border-right: 0; }
+  .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--yellow); }
+  .facts dd { font-size: 25px; }
+  .list > li { grid-template-columns: 1fr; gap: 10px; }
+  .time { display: flex; gap: 10px; align-items: baseline; }
+  .more { grid-template-columns: 1fr; gap: 18px; padding: 20px 16px 10px; }
+  .sources ul { columns: 1; }
+}

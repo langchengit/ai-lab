@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'nobel-day-2026',
+    title: 'Nobel Day 2026',
+    description: 'Who received the Nobel Prizes on 10 December 2026, what for, and what happened there.',
+    category: 'News',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/nobel-day-2026')),
+  },
+  {
     slug: 'kyoto-bloom',
     title: 'Kyoto in Bloom',
     description: 'Plots 838 recorded cherry blossom dates in Kyoto, from the year 812 to 2026.',
