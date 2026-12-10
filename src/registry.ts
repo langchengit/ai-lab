@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'pace-sheet',
+    title: 'Pace Sheet',
+    description: 'Solves pace, time or distance and prints split bands, with a negative-split planner.',
+    category: 'Tools',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/pace-sheet')),
+  },
+  {
     slug: 'space-weather',
     title: 'Space Weather',
     description: 'Live Kp index, solar wind and alerts from NOAA, refreshed when you open the page.',
