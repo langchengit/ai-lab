@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'relay-ridge',
+    title: 'Relay Ridge',
+    description: 'Turn mirrors and relays on a 3D relief map to carry a signal to every dish.',
+    category: 'Games',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/relay-ridge')),
+  },
+  {
     slug: 'excuse-office',
     title: 'Excuse Office',
     description: 'Fills in an official excuse form for your lapse and stamps a ruling on it.',
