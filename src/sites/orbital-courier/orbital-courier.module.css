@@ -50,6 +50,19 @@ button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
 .routes button:hover:not(:disabled) .best { color: var(--paper); }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 .dim { color: var(--dim); font-size: 11px; }
+.tag { margin-left: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 10px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--hot); border: 1px solid var(--hot); padding: 0 4px; vertical-align: 2px; }
+.routes button:hover:not(:disabled) .tag { color: var(--paper); border-color: var(--paper); }
+.freeBtn { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; padding: 10px 12px;
+  background: var(--ink); color: var(--paper); border: 2px solid var(--ink); font: inherit; cursor: pointer; text-align: left; }
+.freeBtn > span:first-child { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; }
+.freeBtn .dim { color: #bdb4a0; }
+.freeBtn:hover { background: var(--hot); border-color: var(--hot); }
+.freeBtn:hover .dim { color: var(--paper); }
+@media (min-width: 820px) {
+  .sheet.wide { width: min(860px, 100%); }
+  .sheet.wide .routes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
 .actions { display: flex; flex-wrap: wrap; margin-top: 6px; }
 .actions button:first-child { margin-left: 0; }
 .actions .primary { background: var(--ink); color: var(--paper); }

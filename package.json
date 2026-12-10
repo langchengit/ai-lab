@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check": "node scripts/check.mjs && npm run lint && npm run build"
+    "check": "node scripts/check.mjs && npm run lint && npm run build",
+    "solve:orbital": "node --experimental-strip-types scripts/solve-orbital.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

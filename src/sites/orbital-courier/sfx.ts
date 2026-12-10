@@ -102,6 +102,13 @@ export class Sfx {
     this.tone(880, 0.06, 'square', 0.06)
     this.tone(880, 0.06, 'square', 0.06, undefined, 0.12)
   }
+  cell() {
+    ;[440, 554, 659].forEach((f, i) => this.tone(f, 0.09, 'square', 0.08, undefined, i * 0.04))
+  }
+  warp() {
+    this.tone(180, 0.35, 'sine', 0.16, 900)
+    this.burst(0.3, 400, 4000, 0.2)
+  }
   click() {
     this.tone(1200, 0.03, 'square', 0.05)
   }

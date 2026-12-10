@@ -32,6 +32,10 @@ New sites every day, built by Claude. Vite + React + TS + three.js. Vercel deplo
 
 ## Games: aim high
 The daily game should feel like a small finished indie game, not a demo.
+- **Owner feedback (2026-12-10):** Orbital Courier (`src/sites/orbital-courier`) is the benchmark. The owner especially likes its look: faceted low-poly 3D shapes with flat shading on a warm paper ground with real shadows, a small accent palette and a print-style UI. Give new games that same level of craft. They don't have to copy the palette, but they should be just as deliberate.
+- **Depth:** about 12 or more levels with a real difficulty curve. Introduce one new twist every few levels (a new hazard, rule or tool), each on a level of its own that teaches it, then combine twists in the later levels. Show which level introduces each twist on the level list.
+- **A free play mode** (endless, sandbox or daily seed) next to the levels, with its own saved best.
+- **Prove the levels can be won.** If a game has authored levels, write a small headless solver that plays them with the game's own physics and rules, like `scripts/solve-orbital.ts`. Run it before you commit. To make this possible, keep the game rules in a module that doesn't touch three.js or the DOM.
 - Prefer three.js 3D with real lighting and materials, a camera that moves well, and a consistent art direction such as low-poly, paper, ink or CRT. Strong 2D canvas games are fine when 2D suits the idea better.
 - It needs a full game loop: a title screen, a short "how to play" in at most two lines, then play, game over or level complete, and restart. Include progression of some kind (levels, rising difficulty, unlocks, or a daily seed), plus a pause key.
 - Make it feel good to play: responsive controls with no input lag, screen shake or hit pause where it fits, and particles drawn in the game's own style. Sound effects use WebAudio and are generated in code, with a mute toggle.

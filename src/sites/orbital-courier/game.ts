@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { LEVELS, type LevelDef } from './levels'
+import { FREE, freeGates, LEVELS, type LevelDef } from './levels'
+import { advance, makeWorld, newShip, STEP, type Ev, type Ship, type World } from './physics'
 import type { Sfx } from './sfx'
 
 export interface Input {
@@ -20,10 +21,12 @@ export interface Hud {
   time: HTMLElement
 }
 
-export type GameEvent = { type: 'done'; dv: number; time: number } | { type: 'fail'; reason: string }
+export type GameEvent =
+  | { type: 'done'; dv: number; time: number }
+  | { type: 'fail'; reason: string }
+  | { type: 'free'; delivered: number; crashes: number }
 
-const STEP = 1 / 120
-const ACC = 7
+export const FREE_ROUTE = -1
 const TURN = 4.2
 const PRED_STEPS = 270
 const PRED_DT = 1 / 30
@@ -158,13 +161,24 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
   const levelGroup = new THREE.Group()
   scene.add(levelGroup)
   let L: LevelDef = LEVELS[0]
-  let BX: number[] = [], BY: number[] = [], W: number[] = []
+  let world: World = makeWorld(L)
+  let BX: number[] = [], BY: number[] = []
   let bodyMeshes: THREE.Mesh[] = []
   let rails: THREE.Object3D[] = []
   let gateObjs: { group: THREE.Group; ring: THREE.MeshLambertMaterial; mark: THREE.MeshLambertMaterial }[] = []
+  let rockMesh: THREE.InstancedMesh | null = null
+  let rockSpin: Float32Array = new Float32Array(0)
+  let cellObjs: THREE.Group[] = []
+  let holeObjs: THREE.Group[] = []
   let vs = 1 // visual scale
+  let free = false
+  let crashes = 0
+  let respawnAt = 0
+  let lastDelivered = 0
+  const evs: Ev[] = []
 
-  const S = { x: 0, y: 0, vx: 0, vy: 0, a: 0, t: 0, fuel: 0, gi: 0, time: 0 }
+  let S: Ship = newShip(world)
+  const H = { a: 0 } // heading, kept apart from the physics state
   let mode: 'idle' | 'show' | 'play' | 'over' = 'idle'
   let paused = false
   let freeze = 0
@@ -174,42 +188,8 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
   let thrusting = false
   const camT = new THREE.Vector3()
 
-  const bodiesAt = (t: number, ox: number[], oy: number[]) => {
-    const B = L.bodies
-    for (let i = 0; i < B.length; i++) {
-      const b = B[i]
-      if (b.parent !== undefined) {
-        const a = (b.phase ?? 0) + W[i] * t
-        ox[i] = ox[b.parent] + (b.R ?? 0) * Math.cos(a)
-        oy[i] = oy[b.parent] + (b.R ?? 0) * Math.sin(a)
-      } else {
-        ox[i] = b.x ?? 0
-        oy[i] = b.y ?? 0
-      }
-    }
-  }
-  const gateAt = (gi: number, t: number, bx: number[], by: number[]) => {
-    const g = L.gates[gi]
-    let cx = 0, cy = 0, w = 0
-    if (g.body !== undefined) {
-      cx = bx[g.body]; cy = by[g.body]
-      if (g.orbit) w = Math.sqrt(L.bodies[g.body].gm / (g.R * g.R * g.R))
-    }
-    const a = g.ang + w * t
-    return [cx + g.R * Math.cos(a), cy + g.R * Math.sin(a)] as const
-  }
-  const grav = (x: number, y: number, bx: number[], by: number[]) => {
-    let ax = 0, ay = 0
-    const B = L.bodies
-    for (let i = 0; i < B.length; i++) {
-      const dx = bx[i] - x, dy = by[i] - y
-      const m = B[i].r * 0.8
-      const r2 = Math.max(dx * dx + dy * dy, m * m)
-      const f = B[i].gm / (r2 * Math.sqrt(r2))
-      ax += dx * f; ay += dy * f
-    }
-    return [ax, ay] as const
-  }
+  const bodiesAt = (t: number, ox: number[], oy: number[]) => world.bodiesAt(t, ox, oy)
+  const gateAt = (gi: number, t: number, bx: number[], by: number[]) => world.gateAt(gi, t, bx, by)
 
   const disposeGroup = (g: THREE.Object3D) => {
     g.traverse((o) => {
@@ -222,13 +202,14 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
   }
 
   const build = (i: number) => {
-    L = LEVELS[i]
+    free = i === FREE_ROUTE
+    L = free ? { ...FREE, gates: freeGates(Math.floor(Math.random() * 1e9)) } : LEVELS[i]
+    world = makeWorld(L)
     disposeGroup(levelGroup)
     levelGroup.clear()
-    vs = L.view / 34
+    vs = world.vs
     const n = L.bodies.length
     BX = new Array(n).fill(0); BY = new Array(n).fill(0)
-    W = L.bodies.map((b) => (b.parent !== undefined ? Math.sqrt(L.bodies[b.parent].gm / Math.pow(b.R ?? 1, 3)) : 0))
     bodyMeshes = L.bodies.map((b) => {
       const mesh = new THREE.Mesh(
         new THREE.IcosahedronGeometry(b.r, b.r > 3 ? 2 : 1),
@@ -293,6 +274,74 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
       levelGroup.add(group)
       return { group, ring: ringMat, mark: markMat }
     })
+    // debris: one instanced mesh of faceted rocks
+    rockMesh = null
+    if (world.rocks.length) {
+      rockMesh = new THREE.InstancedMesh(
+        new THREE.DodecahedronGeometry(1, 0),
+        new THREE.MeshLambertMaterial({ color: '#6d6556', flatShading: true }),
+        world.rocks.length,
+      )
+      rockMesh.castShadow = true
+      rockMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+      rockMesh.frustumCulled = false
+      rockSpin = Float32Array.from(world.rocks, (_, k) => 0.4 + ((k * 7919) % 13) / 10)
+      levelGroup.add(rockMesh)
+    }
+    // fuel cells: a solid octahedron in a wire cage
+    cellObjs = (L.cells ?? []).map(() => {
+      const g = new THREE.Group()
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.9 * vs, 0),
+        new THREE.MeshLambertMaterial({ color: '#7d8a4a', flatShading: true }),
+      )
+      core.castShadow = true
+      const cage = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.6 * vs, 0),
+        new THREE.MeshBasicMaterial({ color: '#6f7a46', wireframe: true }),
+      )
+      g.add(core, cage)
+      levelGroup.add(g)
+      return g
+    })
+    // wormholes: stacked rings that sink into the chart, joined by a dashed thread
+    holeObjs = []
+    world.holes.forEach((h) => {
+      for (const [x, y] of [h.a, h.b]) {
+        const g = new THREE.Group()
+        for (let k = 0; k < 4; k++) {
+          const t = new THREE.Mesh(
+            new THREE.TorusGeometry(h.r * (1 - k * 0.2), 0.15 * vs, 5, 36),
+            new THREE.MeshLambertMaterial({ color: k === 0 ? '#3f5f70' : INK, flatShading: true }),
+          )
+          t.rotation.x = Math.PI / 2
+          t.position.y = -k * 0.7 * vs
+          t.castShadow = k === 0
+          g.add(t)
+        }
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(h.r * 0.45, 24), new THREE.MeshBasicMaterial({ color: INK }))
+        disc.rotation.x = -Math.PI / 2
+        disc.position.y = -2.4 * vs
+        g.add(disc)
+        g.position.set(x, 0, y)
+        levelGroup.add(g)
+        holeObjs.push(g)
+      }
+      const thread = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(h.a[0], -0.3, h.a[1]), new THREE.Vector3(h.b[0], -0.3, h.b[1])]),
+        new THREE.LineDashedMaterial({ color: '#3f5f70', dashSize: 0.5 * vs, gapSize: 1.4 * vs }),
+      )
+      thread.computeLineDistances()
+      levelGroup.add(thread)
+    })
+    // the predicted path fades out over however much the sensors can see
+    predSteps = Math.max(12, Math.round(PRED_STEPS * (L.sensor ?? 1)))
+    const segs = predSteps
+    for (let k = 0; k < PRED_STEPS * 2; k++) {
+      tmpC.copy(inkC).lerp(paperC, Math.min(1, (k / (segs + 1)) * 1.05))
+      predCol.set([tmpC.r, tmpC.g, tmpC.b], k * 3)
+    }
+    predGeo.attributes.color.needsUpdate = true
     ship.scale.setScalar(vs)
     xMark.scale.setScalar(vs)
     hitMark.scale.setScalar(vs)
@@ -301,29 +350,34 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
   }
 
   const reset = () => {
-    S.t = 0; S.time = 0; S.gi = 0; S.fuel = L.fuel
+    S = newShip(world, free ? Infinity : L.fuel)
+    H.a = Math.atan2(S.vy, S.vx)
     bodiesAt(0, BX, BY)
-    const st = L.start
-    const whole = st.body < 0
-    const gm = whole ? L.bodies.reduce((a, b) => a + b.gm, 0) : L.bodies[st.body].gm
-    const v = Math.sqrt(gm / st.R) * st.dir
-    // body velocity by finite difference
-    const ax: number[] = [], ay: number[] = []
-    bodiesAt(0.001, ax, ay)
-    const cx = whole ? 0 : BX[st.body], cy = whole ? 0 : BY[st.body]
-    const bvx = whole ? 0 : (ax[st.body] - cx) / 0.001, bvy = whole ? 0 : (ay[st.body] - cy) / 0.001
-    S.x = cx + st.R * Math.cos(st.ang)
-    S.y = cy + st.R * Math.sin(st.ang)
-    S.vx = bvx - Math.sin(st.ang) * v
-    S.vy = bvy + Math.cos(st.ang) * v
-    S.a = Math.atan2(S.vy, S.vx)
     freeze = 0; shake = 0; pending = null; lowWarned = false
+    crashes = 0; respawnAt = 0; lastDelivered = 0
     for (let i = 0; i < MAX_PARTS; i++) P.life[i] = 0
     camT.set(S.x * 0.45, 0, S.y * 0.45)
   }
 
+  const respawn = () => {
+    const keep = { t: S.t, gi: S.gi }
+    S = newShip(world, Infinity)
+    S.t = keep.t
+    S.gi = keep.gi
+    H.a = Math.atan2(S.vy, S.vx)
+    respawnAt = 0
+    ship.visible = true
+  }
+
+  const burst = (x: number, y: number, n: number, color: string, sp = 9) => {
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2
+      emit(x, 0, y, Math.cos(a) * sp * vs, 0, Math.sin(a) * sp * vs, 0.5, 0.35 * vs, color)
+    }
+  }
+
   const fail = (reason: string, boom: boolean) => {
-    mode = 'over'
+    if (!free) mode = 'over'
     sfx.setThrust(false)
     if (boom) {
       sfx.crash()
@@ -335,111 +389,111 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
           (0.25 + Math.random() * 0.5) * vs, k % 3 === 0 ? HOT : k % 3 === 1 ? INK : '#b4462d')
       }
     } else sfx.lost()
+    if (free) {
+      crashes++
+      ship.visible = false
+      respawnAt = performance.now() + (boom ? 900 : 400)
+      onEvent({ type: 'free', delivered: Math.floor(S.gi / 2), crashes })
+      return
+    }
     pending = { at: performance.now() + (boom ? 1100 : 500), ev: { type: 'fail', reason } }
   }
 
-  const step = (dt: number) => {
-    // steering
-    let wantThrust = input.up
-    if (input.pointer) {
-      const target = Math.atan2(pointerW.y - S.y, pointerW.x - S.x)
-      let d = target - S.a
-      d = Math.atan2(Math.sin(d), Math.cos(d))
-      const maxTurn = 16 * dt
-      S.a += Math.max(-maxTurn, Math.min(maxTurn, d))
-      if (Math.abs(d) < 0.5) wantThrust = true
-    }
-    S.a += ((input.right ? 1 : 0) - (input.left ? 1 : 0)) * TURN * dt
-    const fwd = wantThrust && S.fuel > 0
-    const rev = !fwd && input.down && S.fuel > 0
-    thrusting = fwd || rev
-    bodiesAt(S.t, BX, BY)
-    const [gx, gy] = grav(S.x, S.y, BX, BY)
-    let tx = 0, ty = 0
-    if (thrusting) {
-      const s = fwd ? ACC : -ACC
-      tx = Math.cos(S.a) * s; ty = Math.sin(S.a) * s
-      S.fuel = Math.max(0, S.fuel - ACC * dt)
-    }
-    S.vx += (gx + tx) * dt
-    S.vy += (gy + ty) * dt
-    S.x += S.vx * dt
-    S.y += S.vy * dt
-    S.t += dt
-    S.time += dt
-    bodiesAt(S.t, BX, BY)
-    for (let i = 0; i < L.bodies.length; i++) {
-      const dx = S.x - BX[i], dy = S.y - BY[i]
-      if (dx * dx + dy * dy < (L.bodies[i].r + 0.4 * vs) ** 2) {
-        fail(`You hit ${L.bodies[i].name}.`, true)
-        return
-      }
-    }
-    const [gx2, gy2] = gateAt(S.gi, S.t, BX, BY)
-    if ((S.x - gx2) ** 2 + (S.y - gy2) ** 2 < L.gateR * L.gateR) {
-      const pick = S.gi % 2 === 0
-      for (let k = 0; k < 26; k++) {
-        const a = (k / 26) * Math.PI * 2, sp = 9 * vs
-        emit(gx2, 0, gy2, Math.cos(a) * sp, 0, Math.sin(a) * sp, 0.5, 0.35 * vs, pick ? '#c79a3a' : HOT)
-      }
-      S.gi++
-      if (S.gi >= L.gates.length) {
+  const handle = (e: Ev) => {
+    switch (e.k) {
+      case 'crash': fail(`You hit ${e.who}.`, true); break
+      case 'rock': fail('You clipped a rock.', true); break
+      case 'lost': fail('Signal lost. You drifted off the chart.', false); break
+      case 'late': fail('Too late. The cargo spoiled on the way.', false); break
+      case 'cell':
+        burst(e.x, e.y, 18, '#7d8a4a', 7)
+        sfx.cell()
+        break
+      case 'hole':
+        burst(e.fx, e.fy, 14, '#3f5f70', 6)
+        burst(e.tx, e.ty, 14, '#3f5f70', 6)
+        sfx.warp()
+        shake = reduced ? 0 : 0.5 * vs
+        break
+      case 'gate':
+        burst(e.x, e.y, 26, e.pick ? '#c79a3a' : HOT)
+        if (e.pick) sfx.pickup()
+        else sfx.drop()
+        freeze = 0.09
+        shake = reduced ? 0 : 0.35 * vs
+        if (free && !e.pick) {
+          lastDelivered = Math.floor(S.gi / 2)
+          onEvent({ type: 'free', delivered: lastDelivered, crashes })
+        }
+        break
+      case 'done':
+        burst(e.x, e.y, 26, HOT)
         mode = 'over'
         sfx.setThrust(false)
         sfx.complete()
         freeze = 0.25
-        pending = { at: performance.now() + 700, ev: { type: 'done', dv: L.fuel - S.fuel, time: S.time } }
-        return
-      }
-      if (pick) sfx.pickup()
-      else sfx.drop()
-      freeze = 0.09
-      shake = reduced ? 0 : 0.35 * vs
+        pending = { at: performance.now() + 700, ev: { type: 'done', dv: S.used, time: S.t } }
+        break
     }
-    if (S.x * S.x + S.y * S.y > L.bound * L.bound) fail('Signal lost. You drifted off the chart.', false)
-    if (!lowWarned && S.fuel < L.fuel * 0.2) {
+  }
+
+  const step = (dt: number) => {
+    if (respawnAt) { S.t += dt; return }
+    // steering
+    let wantThrust = input.up
+    if (input.pointer) {
+      const target = Math.atan2(pointerW.y - S.y, pointerW.x - S.x)
+      let d = target - H.a
+      d = Math.atan2(Math.sin(d), Math.cos(d))
+      const maxTurn = 16 * dt
+      H.a += Math.max(-maxTurn, Math.min(maxTurn, d))
+      if (Math.abs(d) < 0.5) wantThrust = true
+    }
+    H.a += ((input.right ? 1 : 0) - (input.left ? 1 : 0)) * TURN * dt
+    const fwd = wantThrust && S.fuel > 0
+    const rev = !fwd && input.down && S.fuel > 0
+    thrusting = fwd || rev
+    evs.length = 0
+    advance(world, S, fwd ? 1 : rev ? -1 : 0, H.a, dt, evs, free)
+    for (const e of evs) handle(e)
+    if (!free && mode === 'play' && !lowWarned && S.fuel < L.fuel * 0.2) {
       lowWarned = true
       sfx.low()
     }
   }
 
   // ---------- prediction ----------
-  const PX: number[] = [], PY: number[] = []
+  let predSteps = PRED_STEPS
+  const pevs: Ev[] = []
   const predict = () => {
-    let x = S.x, y = S.y, vx = S.vx, vy = S.vy, t = S.t
+    const p: Ship = { ...S, taken: [...S.taken] }
     let n = 0
     let crashed = false, hit = false
-    let lx = x, ly = y
-    const r2s = L.bodies.map((b) => (b.r + 0.4 * vs) ** 2)
-    for (let k = 0; k < PRED_STEPS; k++) {
-      bodiesAt(t, PX, PY)
-      const [ax, ay] = grav(x, y, PX, PY)
-      vx += ax * PRED_DT; vy += ay * PRED_DT
-      const nx = x + vx * PRED_DT, ny = y + vy * PRED_DT
-      t += PRED_DT
-      if (k % 2 === 0) {
-        predPos.set([x, 0, y, nx, 0, ny], n * 6)
+    const g0 = p.gi
+    for (let k = 0; k < predSteps; k++) {
+      const x0 = p.x, y0 = p.y
+      pevs.length = 0
+      const alive = advance(world, p, 0, 0, PRED_DT, pevs, true)
+      const warp = pevs.find((e) => e.k === 'hole')
+      const ex = warp && warp.k === 'hole' ? warp.fx : p.x
+      const ey = warp && warp.k === 'hole' ? warp.fy : p.y
+      if (k % 2 === 0 || warp) {
+        predPos.set([x0, 0, y0, ex, 0, ey], n * 6)
         n++
       }
-      x = nx; y = ny
-      bodiesAt(t, PX, PY)
-      for (let i = 0; i < r2s.length; i++) {
-        if ((x - PX[i]) ** 2 + (y - PY[i]) ** 2 < r2s[i]) { crashed = true; break }
+      if (!hit && mode === 'play' && p.gi > g0) {
+        hit = true
+        hitMark.position.set(p.x, 0.05, p.y)
       }
-      if (!hit && mode === 'play') {
-        const [gx, gy] = gateAt(S.gi, t, PX, PY)
-        if ((x - gx) ** 2 + (y - gy) ** 2 < L.gateR * L.gateR) {
-          hit = true
-          hitMark.position.set(x, 0.05, y)
-        }
+      if (!alive) {
+        crashed = pevs.some((e) => e.k === 'crash' || e.k === 'rock')
+        if (crashed) xMark.position.set(p.x, 0.1, p.y)
+        break
       }
-      lx = x; ly = y
-      if (crashed) break
     }
     predGeo.setDrawRange(0, n * 2)
     predGeo.attributes.position.needsUpdate = true
     xMark.visible = crashed
-    if (crashed) xMark.position.set(lx, 0.1, ly)
     hitMark.visible = hit
     return hit
   }
@@ -487,6 +541,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
         frames = 0; slowFrames = 0
       }
     }
+    if (respawnAt && now >= respawnAt && !paused) respawn()
     if (pending && now >= pending.at) {
       const ev = pending.ev
       pending = null
@@ -520,6 +575,28 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
       m.position.set(BX[i], 0, BY[i])
       m.rotation.y = S.t * 0.15 * (i % 2 ? -1 : 1)
     })
+    if (rockMesh) {
+      for (let k = 0; k < world.rocks.length; k++) {
+        const [x, y] = world.rockAt(k, S.t, BX, BY)
+        const sp = rockSpin[k]
+        dummy.position.set(x, 0, y)
+        dummy.rotation.set(S.t * sp, S.t * sp * 0.7, k)
+        dummy.scale.setScalar(world.rocks[k].size)
+        dummy.updateMatrix()
+        rockMesh.setMatrixAt(k, dummy.matrix)
+      }
+      rockMesh.instanceMatrix.needsUpdate = true
+    }
+    cellObjs.forEach((g, i) => {
+      const [x, y] = world.cellAt(i, S.t, BX, BY)
+      g.position.set(x, 0.4 * vs + Math.sin(now / 500 + i) * (reduced ? 0 : 0.25 * vs), y)
+      g.rotation.y = now / 900
+      g.children[1].rotation.x = now / 1300
+      g.visible = mode === 'show' || !S.taken[i]
+    })
+    holeObjs.forEach((g, i) => {
+      g.children.forEach((c, k) => { if (k < 4) c.rotation.z = (now / 1000) * (k % 2 ? -0.9 : 0.6) * (i % 2 ? -1 : 1) })
+    })
     rails.forEach((r) => {
       const p = r.userData.parent as number
       r.position.set(BX[p], 0, BY[p])
@@ -540,17 +617,17 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
     // ship
     const playing = mode === 'play'
     ship.position.set(S.x, 0, S.y)
-    ship.rotation.y = -S.a
+    ship.rotation.y = -H.a
     crate.visible = S.gi % 2 === 1
     flame.visible = playing && thrusting && !paused
     if (flame.visible) {
       flame.scale.set(0.7 + Math.random() * 0.6, 1, 1)
       if (simDt > 0 && Math.random() < 0.8) {
         const back = input.down && !input.up && !input.pointer ? 1 : -1
-        const ex = S.x + Math.cos(S.a) * 1.2 * vs * back, ey = S.y + Math.sin(S.a) * 1.2 * vs * back
+        const ex = S.x + Math.cos(H.a) * 1.2 * vs * back, ey = S.y + Math.sin(H.a) * 1.2 * vs * back
         const sp = 6 * vs
-        emit(ex, 0, ey, S.vx * 0.3 + Math.cos(S.a) * sp * back + (Math.random() - 0.5) * 2, 0,
-          S.vy * 0.3 + Math.sin(S.a) * sp * back + (Math.random() - 0.5) * 2, 0.35 + Math.random() * 0.25,
+        emit(ex, 0, ey, S.vx * 0.3 + Math.cos(H.a) * sp * back + (Math.random() - 0.5) * 2, 0,
+          S.vy * 0.3 + Math.sin(H.a) * sp * back + (Math.random() - 0.5) * 2, 0.35 + Math.random() * 0.25,
           0.22 * vs, Math.random() < 0.6 ? INK : HOT)
       }
     }
@@ -606,7 +683,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
     const view = L.view
     const aspect = camera.aspect
     const dist = view / (Math.tan((20 * Math.PI) / 180) * Math.min(1, aspect * 1.35))
-    const follow = mode === 'show' || mode === 'idle' ? 0 : 0.45
+    const follow = mode === 'show' || mode === 'idle' ? 0 : free ? 0.8 : 0.45
     const tx = S.x * follow, tz = S.y * follow
     const kk = Math.min(1, dt * 2.5)
     camT.x += (tx - camT.x) * kk
@@ -628,18 +705,19 @@ export function createGame(host: HTMLElement, sfx: Sfx, hud: Hud, input: Input, 
 
     // hud
     if (mode === 'play' || mode === 'over') {
-      const f = Math.round(S.fuel * 10)
+      const f = free ? -2 : Math.round(S.fuel * 10)
       if (f !== shownFuel) {
         shownFuel = f
-        hud.fuel.textContent = (S.fuel).toFixed(1)
-        hud.bar.style.transform = `scaleX(${S.fuel / L.fuel})`
-        hud.bar.dataset.low = S.fuel < L.fuel * 0.2 ? '1' : '0'
+        hud.fuel.textContent = free ? 'unlimited' : S.fuel.toFixed(1)
+        hud.bar.style.transform = `scaleX(${free ? 1 : Math.min(1, S.fuel / L.fuel)})`
+        hud.bar.dataset.low = !free && S.fuel < L.fuel * 0.2 ? '1' : '0'
       }
-      const stop = `${Math.min(S.gi + 1, L.gates.length)}/${L.gates.length} ${S.gi % 2 === 0 ? 'pick up' : 'drop off'}`
+      const leg = S.gi % 2 === 0 ? 'pick up' : 'drop off'
+      const stop = free ? `${Math.floor(S.gi / 2)} delivered · ${leg}` : `${Math.min(S.gi + 1, L.gates.length)}/${L.gates.length} ${leg}`
       if (stop !== shownStop) { shownStop = stop; hud.stop.textContent = stop }
-      const course = mode !== 'play' ? '' : onCourse ? 'on course' : S.fuel <= 0 ? 'out of fuel, R to retry' : 'coasting'
+      const course = mode !== 'play' ? '' : respawnAt ? 'new ship launching' : onCourse ? 'on course' : S.fuel <= 0 ? 'out of fuel, R to retry' : 'coasting'
       if (course !== shownCourse) { shownCourse = course; hud.course.textContent = course; hud.course.dataset.on = onCourse ? '1' : '0' }
-      const tm = S.time.toFixed(1) + 's'
+      const tm = L.limit ? `${Math.max(0, L.limit - S.t).toFixed(1)}s left` : S.t.toFixed(1) + 's'
       if (tm !== shownTime) { shownTime = tm; hud.time.textContent = tm }
     }
   }

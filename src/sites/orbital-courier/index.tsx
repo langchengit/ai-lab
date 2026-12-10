@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { LEVELS } from './levels'
+import { FREE, LEVELS } from './levels'
 import { Sfx } from './sfx'
-import { createGame, type Game, type GameEvent, type Input } from './game'
+import { createGame, FREE_ROUTE, type Game, type GameEvent, type Input } from './game'
 import s from './orbital-courier.module.css'
 
 const KEY = 'ai-lab:orbital-courier:'
@@ -18,6 +18,9 @@ function loadProgress(): Progress {
   } catch {
     return empty
   }
+}
+function loadFreeBest() {
+  try { return Number(localStorage.getItem(KEY + 'free-best')) || 0 } catch { return 0 }
 }
 function loadMuted() {
   try { return localStorage.getItem(KEY + 'muted') === '1' } catch { return false }
@@ -44,6 +47,9 @@ export default function OrbitalCourier() {
   const [muted, setMuted] = useState(loadMuted)
   const [result, setResult] = useState<{ dv: number; time: number; stars: number; best: boolean } | null>(null)
   const [reason, setReason] = useState('')
+  const [freeRun, setFreeRun] = useState({ delivered: 0, crashes: 0 })
+  const [freeBest, setFreeBest] = useState(loadFreeBest)
+  const freeBestRef = useRef(freeBest)
 
   const go = useCallback((sc: Screen) => {
     screenRef.current = sc
@@ -54,6 +60,15 @@ export default function OrbitalCourier() {
     if (e.type === 'fail') {
       setReason(e.reason)
       go('fail')
+      return
+    }
+    if (e.type === 'free') {
+      setFreeRun({ delivered: e.delivered, crashes: e.crashes })
+      if (e.delivered > freeBestRef.current) {
+        freeBestRef.current = e.delivered
+        setFreeBest(e.delivered)
+        try { localStorage.setItem(KEY + 'free-best', String(e.delivered)) } catch { /* storage off */ }
+      }
       return
     }
     const i = levelRef.current
@@ -102,6 +117,7 @@ export default function OrbitalCourier() {
     sfxRef.current?.click()
     levelRef.current = i
     setLevel(i)
+    setFreeRun({ delivered: 0, crashes: 0 })
     const inp = inputRef.current
     inp.left = inp.right = inp.up = inp.down = inp.pointer = false
     gameRef.current?.play(i)
@@ -155,7 +171,7 @@ export default function OrbitalCourier() {
         toggleMute()
       } else if (e.key === 'Enter' && sc === 'done') {
         const n = levelRef.current + 1
-        if (n < LEVELS.length) start(n)
+        if (levelRef.current !== FREE_ROUTE && n < LEVELS.length) start(n)
       }
     }
     const up = (e: KeyboardEvent) => {
@@ -189,7 +205,8 @@ export default function OrbitalCourier() {
     inp.pointer = on && screenRef.current === 'play'
   }
 
-  const L = LEVELS[level]
+  const isFree = level === FREE_ROUTE
+  const L = isFree ? FREE : LEVELS[level]
   const unlocked = (i: number) => i === 0 || progress.stars[i - 1] > 0
   const total = progress.stars.reduce((a, b) => a + b, 0)
   const last = level === LEVELS.length - 1
@@ -209,7 +226,7 @@ export default function OrbitalCourier() {
       <div className={s.hud} data-show={screen === 'play' || screen === 'paused' ? '1' : '0'}>
         <div className={s.top}>
           <div className={s.cell}>
-            <span className={s.k}>Route {level + 1}</span>
+            <span className={s.k}>{isFree ? `Best ${freeBest} · crashes ${freeRun.crashes}` : `Route ${level + 1}`}</span>
             <span className={s.v}>{L.name}</span>
           </div>
           <div className={s.cell}>
@@ -239,8 +256,8 @@ export default function OrbitalCourier() {
 
       {screen === 'title' && (
         <div className={s.overlay}>
-          <div className={s.sheet}>
-            <p className={s.kicker}>Flight plan · 8 routes</p>
+          <div className={`${s.sheet} ${s.wide}`}>
+            <p className={s.kicker}>Flight plan · {LEVELS.length} routes</p>
             <h1 className={s.title}>Orbital Courier</h1>
             <p className={s.how}>
               Turn with ← →, thrust with ↑ or space, reverse with ↓. With a mouse or finger, hold where you want to push.
@@ -252,13 +269,20 @@ export default function OrbitalCourier() {
                 <li key={lv.name}>
                   <button type="button" disabled={!unlocked(i)} onClick={() => start(i)}>
                     <span className={s.num}>{String(i + 1).padStart(2, '0')}</span>
-                    <span className={s.rname}>{lv.name}</span>
+                    <span className={s.rname}>
+                      {lv.name}
+                      {lv.tag && <span className={s.tag}>new: {lv.tag}</span>}
+                    </span>
                     <span className={s.marks}>{unlocked(i) ? marks(progress.stars[i]) : 'locked'}</span>
                     <span className={s.best}>{progress.best[i] ? `best ${progress.best[i].toFixed(1)}` : `par ${lv.par}`}</span>
                   </button>
                 </li>
               ))}
             </ol>
+            <button type="button" className={s.freeBtn} onClick={() => start(FREE_ROUTE)}>
+              <span>Free flight</span>
+              <span className={s.dim}>Unlimited fuel, endless deliveries · best {freeBest}</span>
+            </button>
             <div className={s.row}>
               <span className={s.dim}>{total} of {LEVELS.length * 3} marks · P pause · R retry · M sound</span>
               <button type="button" className={s.link} onClick={toggleMute} aria-pressed={muted}>{muted ? 'Sound off' : 'Sound on'}</button>
