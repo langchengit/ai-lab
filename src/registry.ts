@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'booklet-planner',
+    title: 'Booklet Planner',
+    description: 'Works out page order, blanks and creep for a booklet you print, fold and staple or sew.',
+    category: 'Tools',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/booklet-planner')),
+  },
+  {
     slug: 'nobel-day-2026',
     title: 'Nobel Day 2026',
     description: 'Who received the Nobel Prizes on 10 December 2026, what for, and what happened there.',
