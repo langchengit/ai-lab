@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'watershed',
+    title: 'Watershed',
+    description: 'Rain cuts valleys into a 3D block of layered rock while the land slowly rises.',
+    category: 'Simulations',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/watershed')),
+  },
+  {
     slug: 'constellation-depth',
     title: 'Constellations in Depth',
     description: 'Turns each of the 88 constellations in 3D to show how far apart its stars really are.',

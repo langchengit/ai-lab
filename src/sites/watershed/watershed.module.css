@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&display=swap');
+
+/* Reference: block diagrams in mid-century geology textbooks. */
+.page { --sky: #d5dcd8; --ink: #20231f; --dim: #535b55; --rule: #a3ada7; --red: #b3211c; --water: #1f5563;
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; background: var(--sky); color: var(--ink);
+  font-family: 'Archivo Narrow', 'Arial Narrow', sans-serif; font-size: 16px; line-height: 1.4; }
+.view { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage { position: absolute; inset: 0; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.stage[data-tool='raise'], .stage[data-tool='dig'] { cursor: crosshair; }
+.page button { font: inherit; color: inherit; cursor: pointer; }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.bar { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; max-width: calc(100% - 32px); }
+.bar > div { display: flex; }
+.bar button { min-height: 42px; padding: 0 13px; border: 1px solid var(--ink); background: var(--sky); margin-right: -1px; }
+.bar button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page .bar button[aria-pressed='true'], .page .bar .run { background: var(--ink); color: var(--sky); }
+.bar .run { min-width: 74px; font-weight: 700; }
+
+.panel { overflow-y: auto; padding: 22px 22px 28px; border-left: 1px solid var(--ink); }
+.panel h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.time { margin: 4px 0 16px; font-size: 22px; color: var(--red); font-variant-numeric: tabular-nums; }
+.shapes { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-width: 1px 0 0 1px; }
+.shapes button { min-height: 40px; border: 1px solid var(--ink); border-width: 0 1px 1px 0; background: none; font-weight: 600; }
+.shapes button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page .shapes button[aria-pressed='true'] { background: var(--ink); color: var(--sky); }
+.note { margin: 10px 0 8px; min-height: 66px; }
+.again { display: inline-block; padding: 4px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.again:hover { color: var(--red) !important; }
+.slider { display: grid; grid-template-columns: 1fr auto; margin-top: 12px; }
+.slider output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; accent-color: var(--ink); }
+.profile { margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); }
+.profile svg { display: block; width: 100%; margin-top: 6px; }
+.profile p { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 14px; color: var(--dim); }
+.axis { fill: none; stroke: var(--ink); stroke-width: 1; }
+.old { fill: none; stroke: #84918b; stroke-width: 1; }
+.new { fill: none; stroke: var(--red); stroke-width: 2.2; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stats div { padding: 8px 0; }
+.stats dt { font-size: 14px; color: var(--dim); }
+.stats dd { margin: 0; font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.panel h2 { margin: 22px 0 6px; font-size: 18px; }
+.panel ul { margin: 0; padding-left: 17px; }
+.panel li { margin-bottom: 6px; }
+.panel h2 ~ p { margin: 0 0 8px; }
+.panel a { color: var(--water); }
+.key { display: flex; height: 18px; margin: 12px 0 6px; border: 1px solid var(--ink); }
+
+@media (max-width: 860px) {
+  .page { position: static; display: block; }
+  .view { position: sticky; top: 0; height: 56vh; min-height: 340px; border-bottom: 1px solid var(--ink); z-index: 1; background: var(--sky); }
+  .panel { border-left: 0; padding: 18px 16px 28px; }
+  .bar { left: 8px; right: 8px; bottom: 8px; max-width: none; gap: 6px; }
+  .bar button { min-height: 38px; padding: 0 9px; font-size: 15px; }
+  .note { min-height: 0; }
+}
