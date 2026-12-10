@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'float-bits',
+    title: 'Float Bits',
+    description: 'Flip the bits of a half, float or double and read the exact number they store.',
+    category: 'Resources',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/float-bits')),
+  },
+  {
     slug: 'slow-lift',
     title: 'Slow Lift',
     description: 'Takes you up 24 floors in an office lift that stops at every one of them.',
