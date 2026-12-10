@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'space-weather',
+    title: 'Space Weather',
+    description: 'Live Kp index, solar wind and alerts from NOAA, refreshed when you open the page.',
+    category: 'News',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/space-weather')),
+  },
+  {
     slug: 'paper-sizes',
     title: 'Paper Sizes',
     description: 'ISO A, B and C sizes next to US Letter and ANSI, drawn to scale in mm, inches and points.',
