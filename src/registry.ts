@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sea-chart',
+    title: 'Sea Chart',
+    description: 'Draws nautical charts of made-up coasts with depths, lights and names, as SVG or PNG.',
+    category: 'Visual',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/sea-chart')),
+  },
+  {
     slug: 'watershed',
     title: 'Watershed',
     description: 'Rain cuts valleys into a 3D block of layered rock while the land slowly rises.',
