@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'phantom-jam',
+    title: 'Phantom Jam',
+    description: 'Cars on a ring road where one tap on the brakes turns into a stop-and-go wave.',
+    category: 'Simulations',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/phantom-jam')),
+  },
+  {
     slug: 'quake-week',
     title: 'Quake Week',
     description: 'This week\'s M2.5+ earthquakes from USGS on a 3D globe, each drawn at its depth.',

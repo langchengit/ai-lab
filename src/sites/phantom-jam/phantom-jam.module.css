@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&display=swap');
+
+/* Reference: highway engineering manuals and road signage. White paper, black, signal amber and red. */
+.page { --paper: #fbfaf6; --ink: #1b1b1b; --dim: #77736a; --rule: #d9d6cc; --amber: #e8a316; --red: #d1281f;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Overpass', system-ui, sans-serif; padding: 56px 24px 48px; }
+.page > * { max-width: 1120px; margin-left: auto; margin-right: auto; }
+.head { border-top: 8px solid var(--ink); padding-top: 14px; }
+.kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.title { font-weight: 800; font-size: clamp(44px, 9vw, 96px); line-height: .9; margin: 10px 0 12px; letter-spacing: -.03em; }
+.lede { margin: 0 0 20px; max-width: 640px; font-size: 18px; line-height: 1.45; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.panel { margin: 0; padding: 12px 0; display: flex; flex-direction: column; min-width: 0; }
+.panel + .panel { border-left: 1px solid var(--ink); padding-left: 16px; }
+.panel:first-child { padding-right: 16px; }
+.ring { width: 100%; aspect-ratio: 1; display: block; }
+.ts { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--ink); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--dim); }
+.legend i { display: inline-block; width: 14px; height: 7px; margin-right: 6px; }
+.cap { font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.5; color: var(--dim); margin-top: 8px; }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 28px; padding: 18px 0; border-bottom: 1px solid var(--ink); }
+.btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+.btns button { font: inherit; font-weight: 700; font-size: 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+  padding: 9px 14px; min-height: 44px; margin: 0 -2px -2px 0; cursor: pointer; }
+.btns button:hover { background: #ecebe4; }
+.btns .primary { background: var(--amber); }
+.btns .primary:hover { background: #f0b53c; }
+.btns .on { background: var(--ink); color: var(--paper); }
+.btns .on:hover { background: var(--ink); }
+.ctl { display: grid; gap: 6px; font-size: 13px; }
+.ctl span { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ctl b { font-weight: 800; }
+.ctl em { font-style: normal; color: var(--dim); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+.ctl input { width: 100%; accent-color: var(--ink); }
+.stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; margin: 0; border-top: 1px solid var(--rule); padding-top: 10px; gap: 8px 40px; }
+.stats dt { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.stats dd { margin: 2px 0 0; font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.notes { padding-top: 20px; }
+.notes > * { max-width: 720px; }
+.notes h2 { font-weight: 800; font-size: 22px; margin: 0 0 8px; }
+.notes p { font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+.notes a { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .page { padding: 56px 16px 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .panel + .panel { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); }
+  .panel:first-child { padding-right: 0; }
+}
