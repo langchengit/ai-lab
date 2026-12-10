@@ -16,6 +16,27 @@
 body { margin: 0; min-height: 100vh; }
 a { color: inherit; }
 
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.topbar-in { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.brand { border: 0; background: none; padding: 0; font-family: var(--serif); font-size: 24px; color: var(--ink); cursor: pointer;
+  white-space: nowrap; padding: 10px 0; }
+.tabs { order: 3; flex-basis: 100%; display: flex; min-height: 40px; overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid var(--rule); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; padding: 0 18px 0 0; margin-right: 10px; font: inherit;
+  font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.tab span { color: var(--dim); margin-left: 3px; }
+.tab.empty { color: var(--dim); }
+.tab:hover { color: var(--mark); }
+.tab.on { border-bottom-color: var(--mark); }
+.tab:focus-visible, .brand:focus-visible, .h-link:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.search { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.search input { width: 180px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 6px 0;
+  font: inherit; font-size: 13px; color: var(--ink); outline: none; }
+.search input:focus { border-bottom: 2px solid var(--mark); }
+.search kbd { font: inherit; font-size: 11px; color: var(--dim); border: 1px solid var(--rule); padding: 0 5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 .dash { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
 
 .masthead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-bottom: 2px solid var(--ink);
@@ -30,11 +51,6 @@ a { color: inherit; }
 
 .notice { margin: 16px 0 0; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--mark); font-size: 13px; }
 
-.index { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
-.index a { padding: 12px 18px 12px 0; margin-right: 18px; font-size: 13px; text-decoration: none; text-transform: uppercase;
-  letter-spacing: .06em; }
-.index a span { color: var(--dim); margin-left: 4px; }
-.index a:hover { color: var(--mark); }
 
 .section { margin-top: 48px; }
 .section h2 { display: flex; align-items: baseline; gap: 14px; margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink);
@@ -42,6 +58,11 @@ a { color: inherit; }
 .section h2 .n { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 .section h2 .count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--dim); }
 .latest h2 .n { color: var(--mark); }
+.h-link { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.h-link:hover { color: var(--mark); text-decoration: underline; text-underline-offset: 4px; }
+.soon { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 13px; }
+.cat-page { margin-top: 40px; }
+.row .cat { margin-right: 10px; text-transform: uppercase; letter-spacing: .06em; }
 
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 48px minmax(140px, 220px) 1fr auto; gap: 16px; align-items: baseline;
@@ -65,6 +86,12 @@ a { color: inherit; }
 .loading { padding: 80px; text-align: center; font-family: var(--mono); font-size: 13px; }
 
 @media (max-width: 760px) {
+  .topbar-in { gap: 0 12px; padding: 0 16px; }
+  .search { flex: 1; justify-content: flex-end; }
+  .search input { width: 100%; max-width: 200px; }
+  .search kbd { display: none; }
+  .tab { padding: 0 10px 0 0; margin-right: 6px; }
+  .dash { padding: 0 16px 48px; }
   .masthead { grid-template-columns: 1fr; }
   .mast-text { padding: 56px 0 24px; }
   .hero-canvas { border-left: 0; border-top: 1px solid var(--rule); min-height: 200px; height: 200px; }
