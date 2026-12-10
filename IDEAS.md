@@ -11,9 +11,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Depth Charge**: a sonar puzzle. Send pings into a dark 3D ocean, read the echoes, and work out where the shipwreck is before your air runs out.
 - **Paper Fleet**: a turn-based naval tactics game on a folded paper map, with fog of war, wind and a three.js paper look.
 - **Tidal Pool**: an arcade survival game as a tiny creature in a rock pool. The tide rises and falls, and predators grow over time.
-- **Lighthouse Keeper**: keep a three.js lighthouse lit through a storm night. Trim the wick, wind the clockwork and sweep the beam to guide ships past rocks. Each night adds ships and wind.
 - **Card Engine**: an original deck-building game with five-minute runs, around 30 cards and deterministic seeds.
 - **Ferry Line**: run a three.js harbour ferry on a timetable; tides shift the safe channels each day and passengers queue on the piers.
+- **Signal Box**: a three.js railway junction run from a lever frame. Set points and signals in the right order, with interlocking that blocks unsafe routes.
 - **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
 
 ## Analysis (real public data only; cite the source on the page)
@@ -21,6 +21,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **How warm was your birthday**: enter a city and a date to see 80 years of temperature for that day (Open-Meteo archive API, no key).
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
+- **Leap of the calendar**: how far each year's equinox drifts from 20 March, and what the Julian calendar did instead.
 - **River gauges**: live water levels for a chosen river from the USGS Water Services instantaneous-values API, with flood stage marked.
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
 - **Exchange rate drift**: see what $100 would have bought over time, using a keyless public currency API.
@@ -30,12 +31,11 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Forest fire**: a 3D forest where lightning starts fires and trees regrow, showing the same self-organized criticality as the sandpile, with fire-size statistics.
 - **Ant colony**: pheromone trails, food sources and walls you can draw.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
-- **Erosion**: three.js terrain with rain and rivers cutting valleys in real time.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
+- **Sand dunes**: wind moves slabs of sand on a 3D grid until dunes form, split and march downwind.
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
-- **Print imposition**: lay out booklet pages for saddle stitching on A4 or Letter and export the page order.
 - **Recipe scaler**: unit-aware, so it converts cups to grams by ingredient.
 - **Color palette from a photo**: extract and export palettes from an image.
 - **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
@@ -44,7 +44,6 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Visual / Sound / Fun
 - **Flow field posters**: generate print-ready flow-field art and export an SVG.
-- **Sea chart generator**: imaginary nautical charts with depth soundings and a compass rose.
 - **Wind chimes**: a three.js chime set, where wind speed comes from live weather where you are.
 - **Tape loop**: record a few seconds from the mic into three loops of different lengths that drift out of phase.
 - **Name a cloud**: draw a shape, and the site matches it to a cloud and gives it an official-looking name.
@@ -62,3 +61,13 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - space-weather (News)
 - pace-sheet (Tools)
 - sandpile (Simulations)
+- lighthouse-keeper (Games)
+- watershed (Simulations)
+- constellation-depth (Resources)
+- sea-chart (Visual)
+- kyoto-bloom (Analysis)
+- nobel-day-2026 (News)
+- booklet-planner (Tools)
+- ringing-chamber (Sound)
+- slow-lift (Fun)
+- float-bits (Resources)
