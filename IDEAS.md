@@ -11,12 +11,13 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Depth Charge**: a sonar puzzle. Send pings into a dark 3D ocean, read the echoes, and work out where the shipwreck is before your air runs out.
 - **Paper Fleet**: a turn-based naval tactics game on a folded paper map, with fog of war, wind and a three.js paper look.
 - **Tidal Pool**: an arcade survival game as a tiny creature in a rock pool. The tide rises and falls, and predators grow over time.
-- **Signal Lost**: a 3D puzzle where you rotate relay towers on a mountain range to bounce a laser signal home, with the light simulated as it passes over the terrain.
 - **Lighthouse Keeper**: keep a three.js lighthouse lit through a storm night. Trim the wick, wind the clockwork and sweep the beam to guide ships past rocks. Each night adds ships and wind.
 - **Card Engine**: an original deck-building game with five-minute runs, around 30 cards and deterministic seeds.
+- **Ferry Line**: run a three.js harbour ferry on a timetable; tides shift the safe channels each day and passengers queue on the piers.
 - **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
 
 ## Analysis (real public data only; cite the source on the page)
+- **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
 - **How warm was your birthday**: enter a city and a date to see 80 years of temperature for that day (Open-Meteo archive API, no key).
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
@@ -26,18 +27,18 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Wikipedia pulse**: the most-edited pages right now, from the Wikimedia recent-changes stream.
 
 ## Simulations
+- **Forest fire**: a 3D forest where lightning starts fires and trees regrow, showing the same self-organized criticality as the sandpile, with fire-size statistics.
 - **Ant colony**: pheromone trails, food sources and walls you can draw.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
 - **Erosion**: three.js terrain with rain and rivers cutting valleys in real time.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
-- **Sandpile**: drop grains on a grid and watch avalanches follow a power law (the Bak-Tang-Wiesenfeld model), with an avalanche-size histogram.
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
+- **Print imposition**: lay out booklet pages for saddle stitching on A4 or Letter and export the page order.
 - **Recipe scaler**: unit-aware, so it converts cups to grams by ingredient.
 - **Color palette from a photo**: extract and export palettes from an image.
 - **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
-- **Pace calculator**: running and cycling splits, with a negative-split planner.
 - **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
 - **Typing tester**: uses passages from real books.
 
@@ -56,3 +57,8 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - phantom-jam (Simulations)
 - step-bench (Sound)
 - excuse-office (Fun)
+- relay-ridge (Games)
+- paper-sizes (Resources)
+- space-weather (News)
+- pace-sheet (Tools)
+- sandpile (Simulations)
