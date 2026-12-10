@@ -149,7 +149,7 @@ export default function LumenLoom() {
     <div className={s.page}>
       <header className={s.head}>
         <h1>Lumen Loom</h1>
-        <p>Draw with light. Every stroke is woven into a spinning mandala.</p>
+        <p>Drag to draw. Each line repeats around the center.</p>
       </header>
       <div className={s.stage} ref={wrapRef}>
         <canvas

@@ -72,7 +72,7 @@ export default function Calculator() {
       </div>
       <aside className={s.history}>
         <h3>History</h3>
-        {history.length === 0 && <p className={s.empty}>Your calculations show up here. Click one to reuse it.</p>}
+        {history.length === 0 && <p className={s.empty}>Nothing yet. Click a past result to use it again.</p>}
         {history.map((h, i) => (
           <button key={i} className={s.hrow} onClick={() => setExpr(h.result)}>
             <span>{h.expr}</span>

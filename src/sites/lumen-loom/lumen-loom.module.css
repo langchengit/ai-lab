@@ -1,20 +1,19 @@
-.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 64px 16px 24px;
-  background: radial-gradient(circle at 50% 0%, #1a1440, #05060b 65%); color: #e8ebf1; box-sizing: border-box; }
-.head { text-align: center; }
-.head h1 { margin: 0; font-size: clamp(28px, 6vw, 44px); letter-spacing: .04em;
-  background: linear-gradient(90deg, #7cc4ff, #c58bff, #ff8fb8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.head p { margin: 6px 0 0; color: #a3abc0; font-size: 15px; }
-.stage { width: min(92vw, 720px); aspect-ratio: 1; border-radius: 24px; overflow: hidden; border: 1px solid #2a2f48;
-  box-shadow: 0 0 80px rgba(124, 100, 255, .25); background: #05060b; }
+.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 64px 16px 32px;
+  background: #0a0a0a; color: #eae6dc; box-sizing: border-box; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.head { width: min(92vw, 720px); display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.head h1 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 0; }
+.head p { margin: 0; color: #8c877c; font-size: 13px; }
+.stage { width: min(92vw, 720px); aspect-ratio: 1; overflow: hidden; border: 1px solid #333; background: #000; }
 .canvas { display: block; touch-action: none; cursor: crosshair; }
-.panel { width: min(92vw, 720px); display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  background: #0f1220; border: 1px solid #262c48; border-radius: 18px; padding: 16px; box-sizing: border-box; }
-.ctl { display: grid; gap: 6px; font-size: 13px; color: #a3abc0; }
-.ctl b { color: #e8ebf1; margin-left: 6px; }
-.ctl input { width: 100%; accent-color: #a77bff; }
-.btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-.btns button { padding: 10px 16px; min-height: 44px; border-radius: 12px; border: 1px solid #323a5c; background: #1a1f36; color: #e8ebf1;
-  font-size: 14px; cursor: pointer; }
-.btns button:hover { background: #242a4a; }
-.btns button:focus-visible, .ctl input:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
-.btns .on { background: #a77bff; border-color: #a77bff; color: #0b0c14; font-weight: 600; }
+.panel { width: min(92vw, 720px); display: grid; gap: 16px 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border: 1px solid #333; border-top: 0; padding: 16px; box-sizing: border-box; }
+.ctl { display: grid; gap: 6px; font-size: 12px; color: #8c877c; text-transform: uppercase; letter-spacing: .06em; }
+.ctl b { color: #eae6dc; margin-left: 6px; font-weight: 500; }
+.ctl input { width: 100%; accent-color: #eae6dc; }
+.btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #333; padding-top: 16px; }
+.btns button { padding: 10px 14px; min-height: 44px; border: 1px solid #444; margin: 0 -1px -1px 0; background: transparent;
+  color: #eae6dc; font: inherit; font-size: 13px; cursor: pointer; }
+.btns button:hover { background: #1a1a1a; }
+.btns button:focus-visible, .ctl input:focus-visible { outline: 2px solid #eae6dc; outline-offset: 2px; }
+.btns .on { background: #eae6dc; color: #0a0a0a; }

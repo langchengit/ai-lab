@@ -1,35 +1,33 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
+// Fixed order. The dashboard shows one section per category in this order.
 export const CATEGORIES = ['Games', 'Tools', 'Resources', 'News', 'Visual', 'Fun'] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export interface Site {
   slug: string // URL path: ai.minglanging.com/<slug>
   title: string
-  description: string
+  description: string // one plain sentence, max 90 characters
   category: Category
-  emoji: string
-  date: string // YYYY-MM-DD, the day it was built
+  date: string // YYYY-MM-DD (America/Toronto), the day it was built
   component: LazyExoticComponent<ComponentType>
 }
 
-// Newest first. The daily job prepends one entry here.
+// Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
     slug: 'lumen-loom',
     title: 'Lumen Loom',
-    description: 'Draw with light and watch every stroke weave into a glowing, symmetric mandala.',
+    description: 'Draw a line and it repeats around the center, up to sixteen times.',
     category: 'Visual',
-    emoji: '🪩',
     date: '2026-12-10',
     component: lazy(() => import('./sites/lumen-loom')),
   },
   {
     slug: 'calculator',
     title: 'Calculator',
-    description: 'A clean keyboard-friendly calculator with running history.',
+    description: 'Works from the keyboard and keeps a list of past results.',
     category: 'Tools',
-    emoji: '🧮',
     date: '2026-12-09',
     component: lazy(() => import('./sites/calculator')),
   },
