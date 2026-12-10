@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'slow-lift',
+    title: 'Slow Lift',
+    description: 'Takes you up 24 floors in an office lift that stops at every one of them.',
+    category: 'Fun',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/slow-lift')),
+  },
+  {
     slug: 'booklet-planner',
     title: 'Booklet Planner',
     description: 'Works out page order, blanks and creep for a booklet you print, fold and staple or sew.',
