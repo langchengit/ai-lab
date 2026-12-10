@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'excuse-office',
+    title: 'Excuse Office',
+    description: 'Fills in an official excuse form for your lapse and stamps a ruling on it.',
+    category: 'Fun',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/excuse-office')),
+  },
+  {
     slug: 'step-bench',
     title: 'Step Bench',
     description: 'A 16-step drum machine with six synthesized voices; the pattern is saved in the link.',

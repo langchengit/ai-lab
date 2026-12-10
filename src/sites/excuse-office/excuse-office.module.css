@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: carbon-set government forms. Pale green stock, dark green rules, typewriter fill-ins, a rubber stamp. */
+.page { --stock: #e9eedf; --rule: #2d4a37; --faint: #a9b8a0; --type: #1d2a5a; --stamp: #c0262d; --desk: #3a3f37;
+  min-height: 100vh; background: var(--desk); padding: 56px 16px 40px; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--rule); }
+.form { max-width: 760px; margin: 0 auto; background: var(--stock); border: 1px solid #000; padding: 22px 28px 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; border-bottom: 3px solid var(--rule); padding-bottom: 10px; flex-wrap: wrap; }
+.dept { display: flex; flex-direction: column; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.dept span:first-child { font-weight: 500; }
+.formno { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; }
+.formno b { font-size: 18px; font-weight: 500; letter-spacing: .04em; }
+.title { font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: clamp(22px, 5vw, 32px); margin: 14px 0 4px; }
+.instr { margin: 0 0 14px; font-size: 12px; }
+
+.part { border-top: 1px solid var(--rule); padding: 10px 0 14px; }
+.part h2 { margin: 0 0 10px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; display: flex; gap: 10px; align-items: baseline; }
+.part h2 span { background: var(--rule); color: var(--stock); padding: 2px 6px; }
+.part h2 em { font-style: normal; text-transform: none; letter-spacing: 0; color: #5d7563; }
+.fields { display: grid; grid-template-columns: 2fr 1fr; gap: 0; border: 1px solid var(--rule); }
+.field { display: flex; flex-direction: column; padding: 6px 8px; min-width: 0; }
+.field + .field { border-left: 1px solid var(--rule); }
+.field span { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.field input { font-family: 'Courier Prime', monospace; font-size: 18px; color: var(--type); background: transparent; border: 0; padding: 4px 0 0; min-width: 0; width: 100%; }
+.field input::placeholder { color: var(--faint); }
+.field input:focus { outline: none; background: #f4f6ec; }
+.field:focus-within { outline: 2px solid var(--type); outline-offset: -2px; }
+
+.boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 16px; }
+.box { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; min-height: 32px; }
+.box input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tick { width: 20px; height: 20px; border: 1px solid var(--rule); display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 22px; line-height: 1; color: var(--type); background: #f4f6ec; flex: none; }
+.box input:focus-visible + .tick { outline: 2px solid var(--type); outline-offset: 2px; }
+
+.typed { font-family: 'Courier Prime', monospace; font-size: 17px; line-height: 30px; color: var(--type); min-height: 150px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 29px, var(--faint) 29px 30px); }
+.typed p { margin: 0; }
+.typed b { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: var(--rule); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+.sign { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 18px; }
+.sign div { display: flex; flex-direction: column; }
+.sig { font-family: 'Courier Prime', monospace; font-size: 20px; font-style: italic; color: var(--type); border-bottom: 1px solid var(--rule); padding: 0 4px 2px; min-height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.under { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+
+.office { background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(45, 74, 55, .06) 8px 9px); padding-left: 8px; padding-right: 8px; }
+.officeRow { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; min-height: 120px; }
+.officeRow dl { margin: 0; display: grid; gap: 8px; }
+.officeRow dt { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.officeRow dd { margin: 0; font-family: 'Courier Prime', monospace; font-size: 18px; color: var(--type); }
+
+.stamp { display: flex; flex-direction: column; align-items: center; padding: 6px 16px 8px; border: 4px double var(--stamp); color: var(--stamp);
+  transform: rotate(-7deg); mix-blend-mode: multiply; opacity: .88; animation: thunk .18s ease-out; margin-right: 8px; max-width: 100%; }
+.stampTop, .stampDate { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.stampMain { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: clamp(20px, 5vw, 28px); text-transform: uppercase; letter-spacing: .04em;
+  border-top: 2px solid var(--stamp); border-bottom: 2px solid var(--stamp); margin: 3px 0; padding: 0 6px; text-align: center; }
+.wait { transform: rotate(4deg); }
+.no { transform: rotate(-12deg); }
+@keyframes thunk { from { transform: rotate(-7deg) scale(1.35); opacity: 0; } to { opacity: .88; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+.actions { display: flex; flex-wrap: wrap; border-top: 3px solid var(--rule); padding-top: 14px; }
+.actions button { font: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; background: var(--stock); color: var(--rule);
+  border: 1px solid var(--rule); padding: 10px 14px; min-height: 44px; margin-right: -1px; cursor: pointer; }
+.actions button:hover { background: #dde4d0; }
+.actions .primary { background: var(--rule); color: var(--stock); }
+.actions .primary:hover { background: #1f3628; }
+button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.disclaimer { max-width: 760px; margin: 12px auto 0; font-size: 11px; color: #b9bfb2; }
+
+@media (max-width: 560px) {
+  .form { padding: 16px 14px 18px; }
+  .fields, .sign { grid-template-columns: 1fr; }
+  .field + .field { border-left: 0; border-top: 1px solid var(--rule); }
+  .typed { font-size: 15px; }
+}
+@media print {
+  .page { background: #fff; padding: 0; }
+  .actions, .disclaimer { display: none; }
+}
