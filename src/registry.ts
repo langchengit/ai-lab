@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'kyoto-bloom',
+    title: 'Kyoto in Bloom',
+    description: 'Plots 838 recorded cherry blossom dates in Kyoto, from the year 812 to 2026.',
+    category: 'Analysis',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/kyoto-bloom')),
+  },
+  {
     slug: 'sea-chart',
     title: 'Sea Chart',
     description: 'Draws nautical charts of made-up coasts with depths, lights and names, as SVG or PNG.',

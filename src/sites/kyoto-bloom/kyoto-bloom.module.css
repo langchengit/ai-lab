@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap');
+
+/* Reference: woodblock prints in two colours, indigo and safflower pink, on a tall hanging sheet. */
+.page { --ground: #f3d9d2; --ink: #1d2c4c; --pink: #c9566c; --rule: #dcb6ae;
+  background: var(--ground); color: var(--ink); min-height: 100vh; padding: 60px 28px 40px; font-family: 'Shippori Mincho', Georgia, serif; font-size: 17px; line-height: 1.55; }
+.head { max-width: 1010px; margin: 0 auto 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: end; border-bottom: 4px solid var(--ink); padding-bottom: 20px; }
+.head h1 { margin: 0; font-size: clamp(46px, 8vw, 86px); line-height: .95; font-weight: 800; letter-spacing: -.02em; }
+.head p { margin: 0; font-size: 19px; line-height: 1.45; }
+.body { max-width: 1010px; margin: 0 auto; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 48px; }
+.side { position: sticky; top: 24px; align-self: start; }
+.side label { display: block; margin-bottom: 6px; }
+.side form div { display: flex; }
+.side input { width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-right: 0; background: none; color: var(--ink); font: 600 20px 'Shippori Mincho', serif; }
+.side button { padding: 0 18px; border: 2px solid var(--ink); background: var(--ink); color: var(--ground); font: 600 16px 'Shippori Mincho', serif; cursor: pointer; }
+.side button:hover { background: #8d2d43; border-color: #8d2d43; }
+.page :focus-visible { outline: 3px solid #8d2d43; outline-offset: 2px; }
+.read { min-height: 142px; margin: 18px 0; }
+.read span, .read b { display: block; }
+.read b { font-size: 33px; line-height: 1.15; font-weight: 800; margin: 2px 0 6px; }
+.side table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.3; }
+.side caption { text-align: left; font-weight: 800; padding-bottom: 4px; }
+.side th, .side td { padding: 3px 0; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.side th:first-child { text-align: left; }
+.small { font-size: 15px; }
+.chart { margin: 0; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.axis { position: sticky; top: 0; height: 36px; z-index: 1; background: var(--ground); border-bottom: 1px solid var(--ink); }
+.axis span { position: absolute; bottom: 5px; transform: translateX(-50%); font-size: 14px; white-space: nowrap; }
+.grid { stroke: var(--rule); fill: none; }
+.year { font: 600 14px 'Shippori Mincho', serif; fill: var(--ink); }
+.petal { fill: #fff6f2; stroke: var(--pink); stroke-width: 1; }
+.recent { fill: #a32f49; stroke: #a32f49; }
+.trend { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.lead { stroke: var(--ink); fill: none; }
+.note { font: 600 15px 'Shippori Mincho', serif; fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 5px; }
+.ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+.chart figcaption { margin-top: 10px; font-size: 15px; }
+.foot { max-width: 1010px; margin: 40px auto 0; padding-top: 18px; border-top: 4px solid var(--ink); }
+.foot h2 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+.foot p { max-width: 720px; margin: 0 0 12px; }
+.foot ul { padding-left: 18px; margin: 0; font-size: 15px; }
+.foot a { color: inherit; }
+@media (max-width: 780px) {
+  .page { padding: 52px 16px 32px; }
+  .head, .body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .side { position: static; }
+  .read { min-height: 0; }
+  .year, .note { font-size: 24px; }
+  .axis { top: 33px; }
+  .axis span { font-size: 12px; }
+}
