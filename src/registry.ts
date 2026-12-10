@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'quake-week',
+    title: 'Quake Week',
+    description: 'This week\'s M2.5+ earthquakes from USGS on a 3D globe, each drawn at its depth.',
+    category: 'Analysis',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/quake-week')),
+  },
+  {
     slug: 'orbital-courier',
     title: 'Orbital Courier',
     description: 'Fly a cargo ship through eight solar systems and use gravity to save fuel.',

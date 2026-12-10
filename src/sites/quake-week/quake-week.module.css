@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Reference: USGS open-file reports and seismograph drum paper. Off-white, black, one red. */
+.page { --paper: #f4f2ec; --ink: #111; --dim: #6b665c; --rule: #cfcac0; --red: #c8321e;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  padding: 56px 24px 48px; }
+.head { max-width: 1180px; margin: 0 auto; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.title { font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: clamp(42px, 8vw, 84px); line-height: .95; margin: 8px 0 12px; letter-spacing: -.02em; }
+.lede { margin: 0; max-width: 680px; font-family: 'Spectral', Georgia, serif; font-size: 18px; line-height: 1.45; }
+
+.grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
+.globeCol { border-right: 1px solid var(--ink); padding: 16px 16px 16px 0; display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; }
+.globe { width: 100%; aspect-ratio: 1; cursor: grab; }
+.globe:active { cursor: grabbing; }
+.readout { min-height: 44px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; line-height: 1.4; }
+.err { color: var(--red); }
+.legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--dim); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius:50%; margin-right: 6px; vertical-align: 0; }
+
+.side { padding: 16px 0 16px 20px; min-width: 0; }
+.figures { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--ink); }
+.figures div { border-bottom: 1px solid var(--rule); padding: 8px 0; }
+.figures span { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.figures b { font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: 30px; }
+.h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 22px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-weight: 500; }
+.fig { margin: 0; }
+.fig svg { display: block; width: 100%; height: auto; font-family: 'IBM Plex Mono', monospace; }
+.fig figcaption { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: baseline; border-bottom: 1px solid var(--rule); }
+.list button { flex: 1; min-width: 0; display: grid; grid-template-columns: 40px 1fr; gap: 0 8px; text-align: left; background: none; border: 0;
+  color: inherit; font: inherit; font-size: 12px; padding: 7px 4px; cursor: pointer; }
+.list button:hover { background: #e9e6dd; }
+.list .on button { background: var(--ink); color: var(--paper); }
+.mag { font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: 18px; grid-row: span 2; }
+.place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { color: var(--dim); font-size: 11px; }
+.on .meta { color: #bdb8ad; }
+.list a { font-size: 11px; color: var(--red); padding: 0 4px 0 8px; white-space: nowrap; }
+.dim { color: var(--dim); font-size: 13px; }
+.source { margin: 20px 0 0; font-size: 11px; line-height: 1.5; color: var(--dim); }
+.source a { color: var(--ink); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
+@media (max-width: 820px) {
+  .page { padding: 56px 16px 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .globeCol { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--ink); position: static; }
+  .side { padding-left: 0; }
+}
