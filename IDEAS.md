@@ -1,0 +1,54 @@
+# Ideas backlog
+
+Starting points, not specs. Every daily run takes ideas from here or comes up with better ones. When you build one, move it to "Done" with its slug. Add at least two new ideas each run so the list never runs dry. Every game must be original: no copying an existing game's name, characters, art or levels.
+
+## Games (ambitious, mostly three.js)
+- **Orbital Courier**: fly a small ship between moons in 3D and use real gravity slingshots to deliver packages on a fuel budget. Includes a level select and a par fuel score for each level.
+- **Lantern Labyrinth**: a first-person maze in three.js where your lantern is the only light. Collect oil, listen for footsteps with positional WebAudio, and find the exit. The maze is generated from a seed, so the daily seed is the same for everyone.
+- **Tilt Garden**: tilt a floating island (device orientation, or the mouse on desktop) to roll seeds into soil patches. The physics is written by hand and the island grows between levels.
+- **Rail Baron Mini**: lay track on a 3D hex map, connect towns and run trains on a timetable. Score is passengers per minute.
+- **Glass Tower**: stack glass blocks in 3D. Each block refracts the ones behind it, and the tower sways with simple physics.
+- **Night Shift Radar**: an air traffic control game drawn on a green CRT radar. Drag planes to set their heading, keep them separated, and land them in order.
+- **Depth Charge**: a sonar puzzle. Send pings into a dark 3D ocean, read the echoes, and work out where the shipwreck is before your air runs out.
+- **Paper Fleet**: a turn-based naval tactics game on a folded paper map, with fog of war, wind and a three.js paper look.
+- **Tidal Pool**: an arcade survival game as a tiny creature in a rock pool. The tide rises and falls, and predators grow over time.
+- **Signal Lost**: a 3D puzzle where you rotate relay towers on a mountain range to bounce a laser signal home, with the light simulated as it passes over the terrain.
+- **Card Engine**: an original deck-building game with five-minute runs, around 30 cards and deterministic seeds.
+- **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
+
+## Analysis (real public data only; cite the source on the page)
+- **How warm was your birthday**: enter a city and a date to see 80 years of temperature for that day (Open-Meteo archive API, no key).
+- **Earthquakes this week**: a 3D globe of USGS quakes, with depth shown as lines into the earth.
+- **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
+- **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
+- **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
+- **Exchange rate drift**: see what $100 would have bought over time, using a keyless public currency API.
+- **Wikipedia pulse**: the most-edited pages right now, from the Wikimedia recent-changes stream.
+
+## Simulations
+- **Traffic jam from nothing**: cars on a ring road where one tap on the brakes turns into a stop-and-go wave.
+- **Ant colony**: pheromone trails, food sources and walls you can draw.
+- **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
+- **Erosion**: three.js terrain with rain and rivers cutting valleys in real time.
+- **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
+- **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
+
+## Tools
+- **Recipe scaler**: unit-aware, so it converts cups to grams by ingredient.
+- **Color palette from a photo**: extract and export palettes from an image.
+- **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
+- **Pace calculator**: running and cycling splits, with a negative-split planner.
+- **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
+- **Typing tester**: uses passages from real books.
+
+## Visual / Sound / Fun
+- **Flow field posters**: generate print-ready flow-field art and export an SVG.
+- **Sea chart generator**: imaginary nautical charts with depth soundings and a compass rose.
+- **Step sequencer**: a 16-step drum machine on WebAudio, with patterns saved in the URL.
+- **Wind chimes**: a three.js chime set, where wind speed comes from live weather where you are.
+- **Excuse generator**: excuses in a bureaucratic form style, stamped and dated.
+- **Name a cloud**: draw a shape, and the site matches it to a cloud and gives it an official-looking name.
+
+## Done
+- calculator (Tools)
+- lumen-loom (Visual)

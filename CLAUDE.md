@@ -6,24 +6,39 @@ New sites every day, built by Claude. Vite + React + TS + three.js. Vercel deplo
 - `src/registry.ts`: every site (`SITES`, newest first) and the fixed `CATEGORIES`. The dashboard and the router both read it.
 - `src/sites/<slug>/index.tsx`: one site, default-exported component, served at `ai.minglanging.com/<slug>`. Styles in `src/sites/<slug>/*.module.css`.
 - `src/Dashboard.tsx`, `src/Hero.tsx`, `src/index.css`, `vercel.json`, `scripts/check.mjs`: don't change these during a daily run.
+- `IDEAS.md`: the ideas backlog. Update it every run.
 - `scripts/check.mjs` (run by `npm run check`): checks the registry, style rules and copy rules, renders every site once, then lints and builds.
 
 ## Daily run: add exactly FIVE new sites
 1. `git pull --rebase`, then `npm ci`.
-2. Read `src/registry.ts` and the folder names in `src/sites/`. Plan five ideas before writing code:
-   - Five different categories if possible, and never more than two in the same one. Favor categories with the fewest sites.
-   - Nothing that repeats or closely resembles an existing site.
+2. Read `src/registry.ts`, the folder names in `src/sites/`, and `IDEAS.md`. Plan five ideas before writing code:
+   - **One of the five is always a Game, and it is the day's centerpiece.** Spend the most effort on it. See "Games" below.
+   - The other four go in four different categories. Favor categories with the fewest sites, and never put more than two sites in one category on the same day.
+   - Nothing that repeats or closely resembles an existing site. Take ideas from `IDEAS.md` or come up with better ones. Afterwards, move the ones you used to its "Done" list and add at least two new ideas.
    - Each one must fit exactly one category. If an idea fits none of them, drop it.
-     - **Games**: original small browser games. Never a recreation of a specific existing game (its name, characters, art or levels).
+     - **Games**: original browser games. Never a recreation of a specific existing game (its name, characters, art or levels).
      - **Tools**: something a person would actually use (converters, generators, timers, formatters, planners).
+     - **Analysis**: interactive charts and data essays built on real public data. Fetch it in the browser from a keyless, CORS-friendly API, or use a small dataset you checked today and committed with its source. Name and link the source on the page. Never make up data. Write any charts yourself with SVG, canvas or three.js.
+     - **Simulations**: systems you can play with, such as physics, ecology, traffic, crowds or orbits. Explain the model in a few plain lines.
      - **Resources**: reference pages, cheat sheets, explainers, interactive learning.
      - **News**: research today's news with WebSearch/WebFetch and write a dated page with a link to each source. Or fetch live data in the browser from a free, keyless, CORS-friendly public API, with a fallback message if it fails. Never invent facts, quotes, numbers or headlines.
      - **Visual**: generative art, 3D scenes, visual toys.
+     - **Sound**: instruments, sequencers and sound toys built on WebAudio. Sound starts only after the user clicks.
      - **Fun**: odd, surprising or silly things that are still well made.
 3. Build each site in its own folder, then prepend its registry entry. Today's date is in America/Toronto, `YYYY-MM-DD`. Every entry needs exactly these fields in this order: `slug, title, description, category, date, component`, with single quotes.
 4. Run `npm run check` after each site. Fix whatever it reports before starting the next one.
 5. Commit each site separately: `Add <Title> (<Category>)`.
 6. **Before pushing**, run `git pull --rebase origin main`, then run `npm run check` once more on the final tree. Push only when it passes. If a site still fails and you can't fix it, delete its folder and registry entry, commit that, and run the check again. Shipping four good sites is better than breaking `main`. Never push with a failing check, and never use `--no-verify` or force-push.
+
+## Games: aim high
+The daily game should feel like a small finished indie game, not a demo.
+- Prefer three.js 3D with real lighting and materials, a camera that moves well, and a consistent art direction such as low-poly, paper, ink or CRT. Strong 2D canvas games are fine when 2D suits the idea better.
+- It needs a full game loop: a title screen, a short "how to play" in at most two lines, then play, game over or level complete, and restart. Include progression of some kind (levels, rising difficulty, unlocks, or a daily seed), plus a pause key.
+- Make it feel good to play: responsive controls with no input lag, screen shake or hit pause where it fits, and particles drawn in the game's own style. Sound effects use WebAudio and are generated in code, with a mute toggle.
+- Save high scores and progress in `localStorage` under `ai-lab:<slug>:`.
+- Support keyboard and mouse, and touch controls on phones. Hold 60fps on a mid-range laptop and stay playable on a phone, so fall back to lower quality if needed.
+- Use a fixed timestep (`dt` capped at about 1/30s) so a backgrounded tab doesn't break the physics. Stop the loop when the component unmounts.
+- Before finishing, play it in your head from start to finish. Check that it can't get stuck, that the difficulty is fair, and that restart resets everything.
 
 ## Design rules (the check enforces the ones marked *)
 The goal is sites that look like a person with taste designed them. They should not look like an AI template.

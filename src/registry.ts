@@ -1,7 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
 // Fixed order. The dashboard shows one section per category in this order.
-export const CATEGORIES = ['Games', 'Tools', 'Resources', 'News', 'Visual', 'Fun'] as const
+export const CATEGORIES = ['Games', 'Tools', 'Analysis', 'Simulations', 'Resources', 'News', 'Visual', 'Sound', 'Fun'] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export interface Site {
