@@ -16,6 +16,15 @@ export interface Site {
 // Newest first. The daily job prepends one entry here.
 export const SITES: Site[] = [
   {
+    slug: 'lumen-loom',
+    title: 'Lumen Loom',
+    description: 'Draw with light and watch every stroke weave into a glowing, symmetric mandala.',
+    category: 'Visual',
+    emoji: '🪩',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/lumen-loom')),
+  },
+  {
     slug: 'calculator',
     title: 'Calculator',
     description: 'A clean keyboard-friendly calculator with running history.',
