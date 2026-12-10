@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'orbital-courier',
+    title: 'Orbital Courier',
+    description: 'Fly a cargo ship through eight solar systems and use gravity to save fuel.',
+    category: 'Games',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/orbital-courier')),
+  },
+  {
     slug: 'lumen-loom',
     title: 'Lumen Loom',
     description: 'Draw a line and it repeats around the center, up to sixteen times.',
