@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'constellation-depth',
+    title: 'Constellations in Depth',
+    description: 'Turns each of the 88 constellations in 3D to show how far apart its stars really are.',
+    category: 'Resources',
+    date: '2026-12-10',
+    component: lazy(() => import('./sites/constellation-depth')),
+  },
+  {
     slug: 'lighthouse-keeper',
     title: 'Lighthouse Keeper',
     description: 'Swing a lighthouse beam through fifteen nights to steer ships past reefs, fog and ice.',
