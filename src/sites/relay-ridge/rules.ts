@@ -248,6 +248,8 @@ export interface GenOpts {
   peaks: number
   decoys: number
   minPar: number
+  traps?: number // spare pieces placed where a wrong turn sends the beam
+  minTurns?: number // every beam turns at least this often before its dish
 }
 
 export function tryGen(o: GenOpts, r: () => number): { rows: string[] } | null {
@@ -286,8 +288,8 @@ export function tryGen(o: GenOpts, r: () => number): { rows: string[] } | null {
     const left = ((hd.d + 3) % 4) as Dir, right = ((hd.d + 1) % 4) as Dir
     const canGo = (d: Dir) => free(x + DX[d], y + DY[d])
     // a head may stop only if some other head can still take the splits that are owed
-    const mayEnd = hd.turns >= 1 && (splitsLeft === 0 || heads.length > 0)
-    if (mayEnd && hd.turns >= 2 + Math.floor(r() * 3) && r() < 0.8) {
+    const mayEnd = hd.turns >= Math.max(1, o.minTurns ?? 1) && (splitsLeft === 0 || heads.length > 0)
+    if (mayEnd && hd.turns >= Math.max(o.minTurns ?? 0, 2 + Math.floor(r() * 3)) && r() < 0.8) {
       g[y][x] = rxChar(hd.c)
       placed++
       continue
@@ -346,7 +348,32 @@ export function tryGen(o: GenOpts, r: () => number): { rows: string[] } | null {
       used.add(y * w + x)
     }
   }
-  put(o.quiet, () => 'q')
+  // cells in line with a piece on the route: a piece turned the wrong way sends the beam here
+  const traps = () => {
+    const out: [number, number][] = []
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!'/\\xXESWN'.includes(g[y][x])) continue
+      for (let d = 0; d < 4; d++) {
+        let a = x + DX[d], b = y + DY[d], k = 0
+        while (a >= 0 && b >= 0 && a < w && b < h && k < 6) {
+          if (free(a, b)) { if (k > 0) out.push([a, b]) } else if (g[b][a] !== '.') break
+          a += DX[d]; b += DY[d]; k++
+        }
+      }
+    }
+    return out
+  }
+  const trap = (n: number, ch: () => string) => {
+    for (let k = 0; k < n; k++) {
+      const t = traps()
+      if (!t.length) return
+      const [x, y] = pick(t)
+      g[y][x] = ch()
+      used.add(y * w + x)
+    }
+  }
+  trap(o.quiet, () => 'q')
+  trap(o.traps ?? 0, () => (o.relays && r() < 0.3 ? pick(['E', 'S', 'W', 'N']) : r() < 0.5 ? '/' : '\\'))
   put(o.decoys, () => (o.relays && r() < 0.3 ? pick(['E', 'S', 'W', 'N']) : r() < 0.5 ? '/' : '\\'))
   put(o.peaks, () => (r() < 0.2 ? '~' : '#'))
   return { rows: g.map((row) => row.join('')) }
@@ -362,11 +389,26 @@ export function generate(o: GenOpts, seed: number): { rows: string[]; board: Boa
     let combos = 1
     for (const ci of board.pieces) combos *= states(board.cells[ci])
     if (combos > 70000) continue
+    // list every winning layout once, then score scrambles against the list
+    const counts = board.pieces.map((ci) => states(board.cells[ci]))
+    const wins: number[][] = []
+    const cur = new Array(counts.length).fill(0)
+    for (let k = 0; k < combos; k++) {
+      let x = k
+      for (let j = 0; j < counts.length; j++) { cur[j] = x % counts[j]; x = (x / counts[j]) | 0 }
+      if (trace(board, cur).solved) wins.push([...cur])
+    }
     let best: { start: State; par: number } | null = null
-    for (let k = 0; k < 3 && (!best || best.par < o.minPar); k++) {
+    for (let k = 0; k < 10 && (!best || best.par < o.minPar); k++) {
       const start = scramble(board, solved, Math.floor(r() * 1e9))
-      const sol = solve(board, start)
-      if (sol && (!best || sol.par > best.par)) best = { start, par: sol.par }
+      if (trace(board, start).solved) continue
+      let par = Infinity
+      for (const wl of wins) {
+        let c = 0
+        for (let j = 0; j < wl.length && c < par; j++) c += cost(board.cells[board.pieces[j]], start[j], wl[j])
+        par = Math.min(par, c)
+      }
+      if (!best || par > best.par) best = { start, par }
     }
     if (!best || best.par < o.minPar) continue
     return { rows: out.rows, board, start: best.start, par: best.par }
@@ -380,15 +422,17 @@ export function generate(o: GenOpts, seed: number): { rows: string[]; board: Boa
 // Endless survey: ridge n of a run gets bigger and adds pieces as it goes.
 export function surveyOpts(n: number): GenOpts {
   return {
-    w: 7 + Math.min(3, Math.floor(n / 3)),
-    h: 6 + Math.min(2, Math.floor(n / 4)),
-    receivers: n < 2 ? 1 : n < 6 ? 2 : 2 + (n % 2),
-    splits: n >= 2,
-    relays: n >= 4,
-    quiet: n >= 5 ? 1 + (n % 2) : 0,
-    filters: n >= 7,
-    peaks: 3 + Math.min(6, n),
-    decoys: 1 + Math.min(4, Math.floor(n / 2)),
-    minPar: Math.min(4, 2 + Math.floor(n / 4)),
+    w: 8 + Math.min(2, Math.floor(n / 3)),
+    h: 7 + Math.min(1, Math.floor(n / 4)),
+    receivers: n < 1 ? 1 : n < 4 ? 2 : 2 + (n % 2),
+    splits: n >= 1,
+    relays: n >= 2,
+    quiet: n >= 3 ? 1 + (n % 2) : 0,
+    filters: n >= 5,
+    peaks: 4 + Math.min(5, n),
+    decoys: 1,
+    traps: 2 + Math.min(3, Math.floor(n / 2)),
+    minTurns: Math.min(4, 2 + Math.floor(n / 3)),
+    minPar: Math.min(7, 4 + Math.floor(n / 2)),
   }
 }

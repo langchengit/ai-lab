@@ -603,7 +603,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, onEvent: (e: GameEvent) 
     load(p: Puzzle, how: 'show' | 'play') {
       board = p.board
       start = p.start
-      st = how === 'show' ? (solve(board, start)?.state ?? [...start]) : [...start]
+      st = how === 'show' ? [...(p.solution ?? solve(board, start)?.state ?? start)] : [...start]
       build()
       segKeys = new Set()
       rev = 0
