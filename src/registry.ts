@@ -40,6 +40,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/birthday-weather')),
   },
   {
+    slug: 'forest-fire',
+    title: 'Forest Fire',
+    description: 'Simulates the Drossel-Schwabl forest-fire model on a 3D grid and plots fire sizes.',
+    category: 'Simulations',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/forest-fire')),
+  },
+  {
     slug: 'wiki-pulse',
     title: 'Wiki Pulse',
     description: 'Shows Wikipedia edits as they happen, counted from the moment you open the page.',
