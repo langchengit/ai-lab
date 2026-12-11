@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+/* Reference: hand-cut paper shadow boxes hung on a gallery wall, with a small printed label beside them. */
+.page {
+  --wall: #38322d; --ink: #ece3d2; --dim: #b3a796; --line: #6c6157; --card: #ebe3d3; --cardink: #2a2320;
+  background: var(--wall); color: var(--ink); min-height: 100vh;
+  padding: 56px 24px 40px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-size: 18px; line-height: 1.35;
+}
+.stage { max-width: 1120px; margin: 0 auto; }
+.box { width: 100%; aspect-ratio: 18.4 / 12.4; touch-action: pan-y; cursor: crosshair; }
+.box canvas { display: block; }
+
+.under { max-width: 1120px; margin: 22px auto 0; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.plate { background: var(--card); color: var(--cardink); padding: 14px 18px 12px; border-top: 3px solid #1d1816; }
+.plate p { margin: 0; font-size: 16px; font-weight: 500; }
+.plate .title { font-size: 23px; font-style: italic; font-weight: 600; line-height: 1.15; margin-bottom: 6px; }
+
+.controls { display: grid; gap: 12px; justify-items: start; }
+.themes { display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
+.controls .themes button { border: 0; border-right: 1px solid var(--line); }
+.controls .themes button:last-child { border-right: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.controls button {
+  font: 600 17px 'Cormorant Garamond', Georgia, serif; color: var(--ink); background: transparent;
+  border: 1px solid var(--line); padding: 6px 14px; min-height: 38px; cursor: pointer;
+}
+.controls button:hover { background: #4a423b; }
+.controls button[aria-pressed='true'] { background: var(--ink); color: var(--cardink); }
+.controls .main { background: var(--ink); color: var(--cardink); border-color: var(--ink); }
+.controls .main:hover { background: #fff8ea; }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+.slider input { width: 200px; accent-color: #d9b37a; }
+.page :focus-visible { outline: 2px solid #f0c67e; outline-offset: 2px; }
+.note { max-width: 1120px; margin: 18px auto 0; color: var(--dim); font-size: 16px; }
+
+@media (max-width: 720px) {
+  .page { padding: 52px 12px 32px; }
+  .under { grid-template-columns: 1fr; gap: 18px; }
+  .slider input { width: 150px; }
+  .controls button { font-size: 16px; padding: 6px 10px; }
+  .controls { justify-items: stretch; }
+  .controls .themes { display: grid; grid-template-columns: 1fr 1fr; }
+  .controls .themes button { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .controls .themes button:nth-child(2n) { border-right: 0; }
+  .controls .themes button:nth-child(n + 3) { border-bottom: 0; }
+  .row button { flex: 0 0 auto; }
+}

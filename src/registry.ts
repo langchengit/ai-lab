@@ -72,6 +72,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/flow-field-posters')),
   },
   {
+    slug: 'shadow-box',
+    title: 'Shadow Box',
+    description: 'Builds a seeded paper-cut diorama of 7 to 10 layers inside a deep box lit from within.',
+    category: 'Visual',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/shadow-box')),
+  },
+  {
     slug: 'tape-loops',
     title: 'Tape Loops',
     description: 'Plays one sound on three tape loops of different lengths that drift in and out of phase.',
