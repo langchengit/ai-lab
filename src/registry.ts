@@ -56,6 +56,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/flow-field-posters')),
   },
   {
+    slug: 'tape-loops',
+    title: 'Tape Loops',
+    description: 'Plays one sound on three tape loops of different lengths that drift in and out of phase.',
+    category: 'Sound',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/tape-loops')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
