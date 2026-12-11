@@ -40,6 +40,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/birthday-weather')),
   },
   {
+    slug: 'wiki-pulse',
+    title: 'Wiki Pulse',
+    description: 'Shows Wikipedia edits as they happen, counted from the moment you open the page.',
+    category: 'News',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/wiki-pulse')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
