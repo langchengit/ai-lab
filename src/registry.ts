@@ -48,6 +48,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/forest-fire')),
   },
   {
+    slug: 'beaufort-scale',
+    title: 'Beaufort Scale',
+    description: 'Shows wind force 0 to 12 with speeds, wave heights and sea and land signs on a 3D sea.',
+    category: 'Resources',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/beaufort-scale')),
+  },
+  {
     slug: 'wiki-pulse',
     title: 'Wiki Pulse',
     description: 'Shows Wikipedia edits as they happen, counted from the moment you open the page.',
