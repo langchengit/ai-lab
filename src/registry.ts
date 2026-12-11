@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'tilt-garden',
+    title: 'Tilt Garden',
+    description: 'Tilt a floating island so every seed rolls at once, and plant each one in its own soil.',
+    category: 'Games',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/tilt-garden')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
