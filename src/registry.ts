@@ -88,6 +88,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/tape-loops')),
   },
   {
+    slug: 'name-a-cloud',
+    title: 'Name a Cloud',
+    description: 'Classifies a cloud you draw into one of the ten WMO genera and issues a certificate.',
+    category: 'Fun',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/name-a-cloud')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
