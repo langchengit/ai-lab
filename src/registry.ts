@@ -24,6 +24,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/tilt-garden')),
   },
   {
+    slug: 'recipe-scaler',
+    title: 'Recipe Scaler',
+    description: 'Scales an ingredient list by factor, servings or what you have, with gram conversions.',
+    category: 'Tools',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/recipe-scaler')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
