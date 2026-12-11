@@ -4,7 +4,6 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Games (ambitious, mostly three.js)
 - **Lantern Labyrinth**: a first-person maze in three.js where your lantern is the only light. Collect oil, listen for footsteps with positional WebAudio, and find the exit. The maze is generated from a seed, so the daily seed is the same for everyone.
-- **Tilt Garden**: tilt a floating island (device orientation, or the mouse on desktop) to roll seeds into soil patches. The physics is written by hand and the island grows between levels.
 - **Rail Baron Mini**: lay track on a 3D hex map, connect towns and run trains on a timetable. Score is passengers per minute.
 - **Glass Tower**: stack glass blocks in 3D. Each block refracts the ones behind it, and the tower sways with simple physics.
 - **Night Shift Radar**: an air traffic control game drawn on a green CRT radar. Drag planes to set their heading, keep them separated, and land them in order.
@@ -16,19 +15,21 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Signal Box**: a three.js railway junction run from a lever frame. Set points and signals in the right order, with interlocking that blocks unsafe routes.
 - **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
 
+- **Kiln Run**: fire a low-poly pottery kiln by feeding wood and opening dampers; hit each glaze's temperature curve without cracking the pots.
+- **Beekeeper's Round**: route a bee across a 3D meadow to pollinate flowers in an order that keeps every hive fed before dusk.
+
 ## Analysis (real public data only; cite the source on the page)
+- **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
-- **How warm was your birthday**: enter a city and a date to see 80 years of temperature for that day (Open-Meteo archive API, no key).
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
 - **Leap of the calendar**: how far each year's equinox drifts from 20 March, and what the Julian calendar did instead.
 - **River gauges**: live water levels for a chosen river from the USGS Water Services instantaneous-values API, with flood stage marked.
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
 - **Exchange rate drift**: see what $100 would have bought over time, using a keyless public currency API.
-- **Wikipedia pulse**: the most-edited pages right now, from the Wikimedia recent-changes stream.
 
 ## Simulations
-- **Forest fire**: a 3D forest where lightning starts fires and trees regrow, showing the same self-organized criticality as the sandpile, with fire-size statistics.
+- **Bird flocking over a field**: boids with a hawk you steer, showing how the flock splits and rejoins.
 - **Ant colony**: pheromone trails, food sources and walls you can draw.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
@@ -36,19 +37,26 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
-- **Recipe scaler**: unit-aware, so it converts cups to grams by ingredient.
+- **Bread hydration calculator**: baker's percentages from flour, water, starter and salt, with a schedule.
 - **Color palette from a photo**: extract and export palettes from an image.
 - **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
 - **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
 - **Typing tester**: uses passages from real books.
 
 ## Visual / Sound / Fun
-- **Flow field posters**: generate print-ready flow-field art and export an SVG.
 - **Wind chimes**: a three.js chime set, where wind speed comes from live weather where you are.
-- **Tape loop**: record a few seconds from the mic into three loops of different lengths that drift out of phase.
-- **Name a cloud**: draw a shape, and the site matches it to a cloud and gives it an official-looking name.
 
 ## Done
+- tilt-garden (Games)
+- recipe-scaler (Tools)
+- birthday-weather (Analysis)
+- wiki-pulse (News)
+- flow-field-posters (Visual)
+- tape-loops (Sound)
+- forest-fire (Simulations)
+- beaufort-scale (Resources)
+- shadow-box (Visual)
+- name-a-cloud (Fun)
 - calculator (Tools)
 - lumen-loom (Visual)
 - orbital-courier (Games)
