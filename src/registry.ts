@@ -48,6 +48,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/wiki-pulse')),
   },
   {
+    slug: 'flow-field-posters',
+    title: 'Flow Field Posters',
+    description: 'Generates flow-field line posters with riso ink layers and exports SVG and PNG.',
+    category: 'Visual',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/flow-field-posters')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',
