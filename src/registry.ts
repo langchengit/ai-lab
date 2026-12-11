@@ -32,6 +32,14 @@ export const SITES: Site[] = [
     component: lazy(() => import('./sites/recipe-scaler')),
   },
   {
+    slug: 'birthday-weather',
+    title: 'Birthday Weather',
+    description: 'Charts the weather on one calendar day for every year since 1940 at any place.',
+    category: 'Analysis',
+    date: '2026-12-11',
+    component: lazy(() => import('./sites/birthday-weather')),
+  },
+  {
     slug: 'float-bits',
     title: 'Float Bits',
     description: 'Flip the bits of a half, float or double and read the exact number they store.',

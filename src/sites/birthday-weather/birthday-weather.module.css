@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* Reference: a printed daily weather report or almanac page. Black ink on off-white paper, one red for warm, one blue-grey for cold, hairline rules, tabular figures. */
+.page { --paper: #f3f0e6; --ink: #1b1a17; --soft: #5d5a52; --rule: #a8a397; --faint: #dcd7c9; --warm: #b0281f; --cold: #3f5a6e; --tint: #e7e2d3;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Old Standard TT', Georgia, serif; font-size: 16px; line-height: 1.45;
+  padding: 56px 24px 56px; }
+.sheet { max-width: 1060px; margin: 0 auto; }
+.num, .page select, .page input, .table, .figs dd, .readout, .kicker, .issue { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; }
+.page :focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+.page a { color: var(--ink); text-underline-offset: 3px; }
+.page a:hover { color: var(--warm); }
+
+.mast { border-top: 6px double var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0 12px; margin-bottom: 18px;
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; }
+.kicker { grid-column: 1 / -1; margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.mast h1 { margin: 0; font-size: clamp(40px, 7vw, 68px); line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+.issue { margin: 0; display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; text-align: right; }
+.issue span:last-child { font-size: 20px; font-weight: 500; }
+
+.controls { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 16px 28px; align-items: start;
+  padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.controls label, .units > span { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.find > div { display: flex; }
+.page input, .page select { height: 40px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 15px; padding: 0 10px; border-radius:0;}
+.find input { flex: 1; min-width: 0; border-right: 0; }
+.page button { font: inherit; cursor: pointer; border-radius:0;}
+.find button, .error button { height: 40px; padding: 0 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; }
+.find button:hover, .error button:hover { background: var(--warm); border-color: var(--warm); }
+.find button:disabled { opacity: .7; cursor: default; }
+.hits { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.hits button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: baseline; text-align: left;
+  padding: 8px 4px; border: 0; border-bottom: 1px solid var(--faint); background: none; color: var(--ink); }
+.hits button:hover { background: var(--tint); }
+.hits button span { font-size: 14px; color: var(--soft); }
+.hits button .num { font-size: 12px; }
+.small { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+.date { display: grid; grid-template-columns: 1fr 88px; gap: 10px; }
+.date select { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+.units div { display: flex; }
+.units button { height: 40px; min-width: 52px; border: 1px solid var(--ink); background: none; color: var(--ink); margin-right: -1px; font-family: 'IBM Plex Mono', monospace; }
+.units button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.notice { margin: 14px 0 0; padding: 8px 12px; border-left: 3px solid var(--ink); background: var(--tint); }
+.status { margin: 28px 0; font-style: italic; color: var(--soft); }
+.error { margin: 24px 0; padding: 14px 16px; border: 1px solid var(--warm); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.error p { margin: 0; max-width: 640px; }
+.error b { color: var(--warm); }
+.cell { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+.cell .num { font-size: 13px; color: var(--ink); }
+
+.chart { margin: 10px 0 0; }
+.readout { min-height: 26px; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-size: 14px; }
+.readout b { font-size: 16px; }
+.hint { font-family: 'Old Standard TT', Georgia, serif; font-style: italic; color: var(--soft); }
+.scroll { overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); touch-action: pan-y; }
+.base { fill: var(--tint); }
+.grid { stroke: var(--faint); stroke-width: 1; }
+.zero { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--ink); stroke-width: 1; }
+.tick { font: 11px 'IBM Plex Mono', monospace; fill: var(--soft); }
+.note { font: italic 12px 'Old Standard TT', Georgia, serif; fill: var(--soft); }
+.span { stroke: #b9b4a6; stroke-width: 1; }
+.dotWarm { fill: var(--warm); }
+.dotCold { fill: var(--cold); }
+.trendWarm, .trendCold { stroke-width: 1.6; }
+.trendWarm { stroke: var(--warm); }
+.trendCold { stroke: var(--cold); }
+.avgWarm, .avgCold { stroke-width: 1; stroke-dasharray: 5 4; }
+.avgWarm { stroke: var(--warm); }
+.avgCold { stroke: var(--cold); }
+.wet { fill: var(--ink); }
+.damp { fill: var(--rule); }
+.cursor { stroke: var(--ink); stroke-width: 1; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-size: 13px; color: var(--soft); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; }
+.kWarm, .kCold { width: 8px; height: 8px; border-radius:50%;}
+.kWarm { background: var(--warm); }
+.kCold { background: var(--cold); }
+.kTrend { width: 20px; border-top: 2px solid var(--ink); }
+.kAvg { width: 20px; border-top: 1px dashed var(--ink); }
+.kWet { width: 6px; height: 12px; background: var(--ink); }
+
+.warm { color: var(--warm); }
+.cold { color: var(--cold); }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 40px; margin-top: 26px; padding-top: 14px; border-top: 3px double var(--ink); }
+.figs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.figs > div { padding: 10px 12px 12px 0; border-bottom: 1px solid var(--rule); }
+.figs > div:nth-child(odd) { border-right: 1px solid var(--rule); }
+.figs > div:nth-child(even) { padding-left: 14px; }
+.figs dt { font-size: 14px; font-weight: 700; }
+.figs dd { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 500; }
+.figs dd small { font-size: 14px; margin-left: 4px; font-weight: 400; }
+.figs .sub { font-family: 'Old Standard TT', Georgia, serif; font-size: 14px; font-style: italic; color: var(--soft); font-weight: 400; }
+.figs .pair { display: flex; gap: 14px; font-size: 24px; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table caption { text-align: left; font: 700 14px 'Old Standard TT', Georgia, serif; padding: 0 0 6px; }
+.table th, .table td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--faint); font-weight: 400; }
+.table thead th { border-bottom: 1px solid var(--ink); font-size: 12px; color: var(--soft); }
+.table th:first-child { text-align: left; padding-left: 0; }
+.table tbody th { font-weight: 500; }
+
+.all { margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 8px; }
+.all summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.all .table { max-width: 520px; margin-top: 8px; }
+
+.notes { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--soft); columns: 3 240px; column-gap: 32px; }
+.notes h2 { margin: 0 0 6px; font-size: 14px; color: var(--ink); column-span: all; }
+.notes p { margin: 0 0 10px; break-inside: avoid; }
+
+@media (max-width: 820px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .find { grid-column: 1 / -1; }
+  .lower { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .page { padding: 52px 14px 40px; }
+  .mast { grid-template-columns: 1fr; }
+  .issue { align-items: flex-start; text-align: left; }
+  .controls { grid-template-columns: 1fr; }
+  .figs dd { font-size: 24px; }
+  .figs .pair { font-size: 19px; }
+  .hits button { grid-template-columns: 1fr; }
+  .chart svg { min-width: 620px; }
+}
