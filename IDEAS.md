@@ -12,41 +12,49 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Tidal Pool**: an arcade survival game as a tiny creature in a rock pool. The tide rises and falls, and predators grow over time.
 - **Card Engine**: an original deck-building game with five-minute runs, around 30 cards and deterministic seeds.
 - **Ferry Line**: run a three.js harbour ferry on a timetable; tides shift the safe channels each day and passengers queue on the piers.
-- **Signal Box**: a three.js railway junction run from a lever frame. Set points and signals in the right order, with interlocking that blocks unsafe routes.
 - **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
 
 - **Kiln Run**: fire a low-poly pottery kiln by feeding wood and opening dampers; hit each glaze's temperature curve without cracking the pots.
 - **Beekeeper's Round**: route a bee across a 3D meadow to pollinate flowers in an order that keeps every hive fed before dusk.
 
 ## Analysis (real public data only; cite the source on the page)
+- **Snow depth league**: daily snow depth for a set of mountain towns from the Open-Meteo archive, ranked week by week since 1950.
+- **Tide tables**: NOAA CO-OPS tide predictions for any US station, drawn as a year of high and low water.
 - **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
 - **Leap of the calendar**: how far each year's equinox drifts from 20 March, and what the Julian calendar did instead.
-- **River gauges**: live water levels for a chosen river from the USGS Water Services instantaneous-values API, with flood stage marked.
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
-- **Exchange rate drift**: see what $100 would have bought over time, using a keyless public currency API.
 
 ## Simulations
 - **Bird flocking over a field**: boids with a hawk you steer, showing how the flock splits and rejoins.
-- **Ant colony**: pheromone trails, food sources and walls you can draw.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 - **Sand dunes**: wind moves slabs of sand on a 3D grid until dunes form, split and march downwind.
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
-- **Bread hydration calculator**: baker's percentages from flour, water, starter and salt, with a schedule.
 - **Color palette from a photo**: extract and export palettes from an image.
 - **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
 - **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
 - **Typing tester**: uses passages from real books.
 
 ## Visual / Sound / Fun
-- **Wind chimes**: a three.js chime set, where wind speed comes from live weather where you are.
+- **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
+- **Lost property office**: hand in an object and the clerk shelves it in a 3D room of other people's lost things.
 
 ## Done
+- signal-box (Games)
+- bakers-percent (Tools)
+- river-discharge (Analysis)
+- currency-drift (Analysis)
+- ant-trails (Simulations)
+- projection-room (Resources)
+- launch-board (News)
+- marbled-paper (Visual)
+- wind-chimes (Sound)
+- tea-leaves (Fun)
 - tilt-garden (Games)
 - recipe-scaler (Tools)
 - birthday-weather (Analysis)
