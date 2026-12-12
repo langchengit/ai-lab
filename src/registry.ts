@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'wind-chimes',
+    title: 'Wind Chimes',
+    description: 'Rings a 3D set of wind chimes from a wind slider or your local wind, with a cut list.',
+    category: 'Sound',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/wind-chimes')),
+  },
+  {
     slug: 'tea-leaves',
     title: 'Tea Leaves',
     description: 'Swirl and drain a cup of loose tea, then read the clumps by an old fortune-telling key.',
