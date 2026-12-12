@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: a hydrographic survey report or water-supply paper. White stock, blue-black ink, one ochre accent, serif text, typewriter figures. */
+.page { --paper: #fcfcfa; --ink: #15202b; --soft: #4b5865; --rule: #8e9aa5; --faint: #dde2e6; --wash: #e6ebef; --band: #b9c6d1; --ochre: #b0761a;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.5;
+  padding: 56px 24px 64px; }
+.sheet { max-width: 1060px; margin: 0 auto; }
+.mono, .num, .series, .page input, .readout, .big, .table dd, .tick, .unitNote, .fig, .units button { font-family: 'Courier Prime', 'Courier New', monospace; font-variant-numeric: tabular-nums; }
+.page :focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.page a { color: var(--ink); text-underline-offset: 3px; }
+.page a:hover { color: var(--ochre); }
+.page h2 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; }
+
+.mast { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0 14px; margin-bottom: 20px;
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 24px; }
+.series { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--soft); }
+.mast h1 { margin: 0; font-size: clamp(40px, 7vw, 66px); line-height: 1; font-weight: 600; letter-spacing: -.015em; }
+.station { margin: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.station span:first-child { font-size: 20px; font-style: italic; }
+.station .mono { font-size: 13px; color: var(--soft); }
+
+.controls { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 36px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.stations table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.stations th { text-align: left; font-size: 12px; font-weight: 400; font-style: italic; color: var(--soft); border-bottom: 1px solid var(--ink); padding: 2px 6px 4px 0; }
+.stations td { border-bottom: 1px solid var(--faint); padding: 0 6px 0 0; height: 34px; }
+.stations .num { text-align: right; font-size: 13px; }
+.stations tr.on td { background: var(--wash); }
+.stations tr.on td:first-child { box-sizing: border-box; border-left: 3px solid var(--ochre); }
+.page button { font: inherit; cursor: pointer; border-radius:0; color: var(--ink); }
+.stations td button { border: 0; background: none; padding: 6px 6px; text-align: left; width: 100%; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.stations td button:hover { color: var(--ochre); }
+.stations td button[aria-pressed='true'] { text-decoration: none; }
+
+.side { display: grid; gap: 16px; align-content: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.pair label { font-size: 13px; font-style: italic; color: var(--soft); }
+.page input { display: block; width: 100%; box-sizing: border-box; height: 38px; margin-top: 3px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 15px; padding: 0 8px; border-radius:0; }
+.custom button[type='submit'], .error button { height: 38px; padding: 0 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
+.custom button[type='submit']:hover, .error button:hover { background: var(--ochre); border-color: var(--ochre); }
+.units div { display: flex; }
+.units button { height: 38px; min-width: 72px; border: 1px solid var(--ink); background: none; margin-right: -1px; font-size: 15px; }
+.units button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.note { margin: 0; font-size: 14px; color: var(--soft); border-left: 2px solid var(--ochre); padding-left: 10px; }
+.small { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+
+.status { margin: 28px 0; font-style: italic; color: var(--soft); }
+.error { margin: 24px 0; padding: 14px 16px; border: 1px solid var(--ochre); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.error p { margin: 0; max-width: 680px; }
+.error b { color: var(--ochre); }
+.cell { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+.cell .mono { color: var(--ink); }
+
+.figures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0; margin: 18px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.peak { padding: 12px 20px 14px 0; border-right: 1px solid var(--rule); }
+.peak h2 { color: var(--ochre); }
+.big { margin: 0; font-size: clamp(34px, 5.4vw, 52px); line-height: 1.05; font-weight: 700; }
+.big small { font-size: 16px; font-weight: 400; }
+.peak .mono { margin: 4px 0 0; font-size: 14px; }
+.table { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.table div { padding: 10px 0 10px 18px; border-bottom: 1px solid var(--faint); }
+.table div:nth-last-child(-n+2) { border-bottom: 0; }
+.table dt { font-size: 13px; font-style: italic; color: var(--soft); }
+.table dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+.table dd small { font-size: 13px; font-weight: 400; color: var(--soft); }
+
+.block { margin-top: 34px; }
+.block h2 { font-size: 15px; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.fig { font-weight: 700; margin-right: 10px; color: var(--ochre); }
+.lede { margin: 0 0 8px; max-width: 760px; font-size: 15px; }
+
+.chart { margin: 0; }
+.readout { min-height: 26px; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; font-size: 14px; }
+.readout b { font-size: 16px; }
+.readout .cur { color: var(--ochre); font-weight: 700; }
+.hint { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; color: var(--soft); }
+.scroll { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 620px; height: auto; touch-action: pan-y; }
+.grid { stroke: var(--faint); stroke-width: 1; }
+.axis { stroke: var(--ink); stroke-width: 1; }
+.tick { font-size: 12px; fill: var(--soft); }
+.unitNote { font-size: 12px; fill: var(--ink); }
+.bandOuter { fill: var(--wash); stroke: var(--band); stroke-width: .6; }
+.bandInner { fill: var(--band); }
+.median { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 0; opacity: .8; }
+.prev { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.now { fill: none; stroke: var(--ochre); stroke-width: 2.4; stroke-linejoin: round; }
+.cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
+.bar { fill: var(--band); }
+.barMark { fill: var(--ink); }
+.barHot { fill: var(--ochre); }
+.meanLine { stroke: var(--ochre); stroke-width: 1.5; stroke-dasharray: 6 3; }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 13px; color: var(--soft); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; width: 18px; height: 10px; }
+.kOuter { background: var(--wash); border: 1px solid var(--band); }
+.kInner { background: var(--band); }
+.kMedian { height: 0 !important; border-top: 1px solid var(--ink); }
+.kPrev { height: 0 !important; border-top: 1.5px dashed var(--ink); }
+.kNow { height: 0 !important; border-top: 3px solid var(--ochre); }
+.kBar { background: var(--band); }
+.kMark { background: var(--ink); }
+.kMean { height: 0 !important; border-top: 2px dashed var(--ochre); }
+
+.source { margin-top: 40px; padding-top: 10px; border-top: 3px solid var(--ink); font-size: 14px; color: var(--soft); max-width: 820px; }
+.source p { margin: 0 0 8px; }
+
+@media (max-width: 760px) {
+  .page { padding: 56px 16px 48px; }
+  .mast { grid-template-columns: 1fr; }
+  .station { align-items: flex-start; text-align: left; }
+  .controls { grid-template-columns: 1fr; }
+  .figures { grid-template-columns: 1fr; }
+  .peak { border-right: 0; border-bottom: 1px solid var(--rule); padding-right: 0; }
+  .table div { padding-left: 0; padding-right: 10px; }
+}
