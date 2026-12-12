@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap');
+
+/* Reference: a plate from a USGS projection manual. Off-white sheet, black ink, one red. */
+.page {
+  --paper: #f3efe4; --sheet: #fbf8f0; --ink: #1b1a17; --soft: #57534a; --rule: #a59f90; --red: #b8261b;
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: 'Libre Caslon Text', Georgia, serif; font-size: 15px; line-height: 1.5;
+  padding: 0 28px 40px; max-width: 1280px; margin: 0 auto; box-sizing: border-box;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.page button, .page input { font: inherit; color: inherit; }
+.page a { color: var(--ink); text-underline-offset: 3px; }
+
+.label, .kicker, .fam, .plateTag span, .range span, .seg button, .check, .plain, .compare thead th {
+  font-family: 'Alegreya Sans SC', 'Libre Caslon Text', serif; font-weight: 500; letter-spacing: .06em;
+}
+
+.head { padding: 60px 0 16px; border-bottom: 1px solid var(--ink); display: grid; grid-template-columns: auto 1fr; gap: 2px 44px; align-items: end; position: relative; }
+.head::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; border-bottom: 1px solid var(--red); }
+.kicker { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--soft); }
+.head h1 { margin: 0; font-size: clamp(38px, 6.4vw, 66px); line-height: 1; font-weight: 400; letter-spacing: -.01em; }
+.lede { margin: 0; max-width: 560px; color: var(--soft); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; margin-top: 26px; border: 1px solid var(--ink); background: var(--sheet); }
+.plateCol { border-right: 1px solid var(--ink); min-width: 0; display: flex; flex-direction: column; }
+.plate { position: relative; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--ink); background: var(--sheet); }
+.canvas { position: absolute; inset: 0; touch-action: pan-y; cursor: crosshair; }
+.canvas canvas { display: block; width: 100%; height: 100%; }
+.plateTag { position: absolute; left: 12px; bottom: 8px; margin: 0; font-style: italic; pointer-events: none; }
+.plateTag span { font-style: normal; color: var(--red); margin-right: 6px; }
+.plateNote { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: 12px; color: var(--soft); pointer-events: none; }
+.fail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; margin: 0; text-align: center; color: var(--soft); }
+
+.controls { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 14px 22px; padding: 14px 16px 16px; align-items: end; }
+.seg { display: flex; border: 1px solid var(--ink); align-self: end; }
+.seg button { border: 0; background: var(--sheet); padding: 6px 14px; cursor: pointer; font-size: 15px; }
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.range { display: grid; gap: 4px; min-width: 0; }
+.range span { font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+.range b { font: 400 13px 'Libre Caslon Text', serif; font-variant-numeric: tabular-nums; color: var(--soft); white-space: nowrap; }
+.range input { width: 100%; accent-color: var(--red); margin: 0; }
+.range input:disabled { opacity: .4; }
+.row { grid-column: 1 / -1; display: flex; gap: 22px; align-items: center; border-top: 1px solid var(--rule); padding-top: 10px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.check input { accent-color: var(--red); width: 16px; height: 16px; margin: 0; }
+.plain { border: 1px solid var(--ink); background: transparent; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+.plain:hover, .seg button:hover { text-decoration: underline; }
+
+.side { display: flex; flex-direction: column; min-width: 0; }
+.label { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.side > section { padding: 14px 16px; border-bottom: 1px solid var(--ink); }
+.side > section:last-child { border-bottom: 0; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list li { border-bottom: 1px solid var(--rule); }
+.list button { width: 100%; display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: baseline; padding: 5px 2px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.list button:hover .nm { text-decoration: underline; }
+.list button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.list button[aria-pressed='true'] .pr, .list button[aria-pressed='true'] .no { color: var(--sheet); }
+.no { font-variant-numeric: tabular-nums; color: var(--red); font-size: 13px; }
+.nm { font-size: 14px; }
+.pr { font-family: 'Alegreya Sans SC', serif; font-size: 13px; color: var(--soft); letter-spacing: .05em; }
+
+.card h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.2; }
+.fam { margin: 2px 0 10px; color: var(--red); font-size: 14px; }
+.card dl { margin: 0; display: grid; grid-template-columns: 82px 1fr; gap: 6px 10px; font-size: 13.5px; line-height: 1.45; }
+.card dt { font-family: 'Alegreya Sans SC', serif; color: var(--soft); letter-spacing: .05em; }
+.card dd { margin: 0; }
+
+.readout { min-height: 200px; padding: 14px 16px; border-top: 1px solid var(--ink); }
+.empty { margin: 0; color: var(--soft); font-style: italic; font-size: 14px; }
+.readGrid { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; }
+.readGrid table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.readGrid th { text-align: left; font-weight: 400; color: var(--soft); padding: 3px 6px 3px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+.readGrid td { text-align: right; padding: 3px 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.dim { color: var(--soft); font-size: 12.5px; }
+.readout > .dim { margin: 8px 0 0; font-style: italic; }
+.ell { margin: 0; }
+.ell svg { display: block; width: 112px; height: 112px; }
+.ell figcaption { font-size: 11.5px; color: var(--soft); line-height: 1.3; margin-top: 2px; }
+.ref { fill: none; stroke: var(--ink); stroke-width: .8; stroke-dasharray: 2 2; }
+.ellFill { fill: var(--red); fill-opacity: .85; stroke: var(--ink); stroke-width: .6; }
+
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--ink); }
+.notes p { margin: 0 0 10px; max-width: 560px; }
+.tableWrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+.compare caption { text-align: left; font-style: italic; color: var(--soft); font-size: 13px; padding-bottom: 6px; }
+.compare th, .compare td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.compare thead th { border-bottom: 1px solid var(--ink); border-top: 1px solid var(--ink); font-size: 14px; font-weight: 700; }
+.compare td:nth-child(3), .compare td:nth-child(4), .compare thead th:nth-child(3), .compare thead th:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
+.compare tbody th { font-weight: 400; }
+.on th, .on td { color: var(--red); }
+
+.foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--soft); max-width: 820px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .plateCol { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .controls { grid-template-columns: auto 1fr; }
+  .notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 0 16px 32px; }
+  .head { grid-template-columns: 1fr; padding-top: 56px; }
+  .plate { aspect-ratio: 4 / 3; }
+  .plateNote { display: none; }
+  .controls { grid-template-columns: 1fr; }
+  .card dl { grid-template-columns: 1fr; gap: 2px; }
+  .card dd { margin-bottom: 6px; }
+  .readGrid { grid-template-columns: 1fr; }
+}

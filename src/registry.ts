@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'projection-room',
+    title: 'Projection Room',
+    description: 'Unrolls a globe into ten map projections and measures distortion with Tissot circles.',
+    category: 'Resources',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/projection-room')),
+  },
+  {
     slug: 'wind-chimes',
     title: 'Wind Chimes',
     description: 'Rings a 3D set of wind chimes from a wind slider or your local wind, with a cut list.',
