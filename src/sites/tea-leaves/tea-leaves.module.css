@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Limelight&family=Sorts+Mill+Goudy:ital@0;1&display=swap');
+
+/* Reference: a 1920s parlour-game booklet. Cream stock, deep green and rust ink, a deco display face over an old-style serif. */
+.page { --paper: #efe6d0; --ink: #1f4a3a; --rust: #a1452a; --text: #2c2a22; --rule: #b9ad8f; --tint: #e5dabd;
+  min-height: 100vh; background: var(--paper); color: var(--text); font-family: 'Sorts Mill Goudy', Georgia, serif; font-size: 18px; line-height: 1.4;
+  padding: 60px 28px 40px; }
+.page button { font: inherit; cursor: pointer; }
+.page :focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+
+.head { max-width: 1180px; margin: 0 auto 28px; text-align: center; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink); padding: 14px 0 16px; }
+.series { margin: 0; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--rust); }
+.head h1 { margin: 4px 0 6px; font: 400 clamp(44px, 8vw, 84px)/1 'Limelight', Georgia, serif; color: var(--ink); letter-spacing: .04em; }
+.lede { margin: 0 auto; max-width: 560px; font-style: italic; }
+
+.grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.h2 { margin: 0 0 12px; font: 400 20px/1.1 'Limelight', Georgia, serif; color: var(--ink); letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+
+.plate { min-width: 0; }
+.cup { display: block; width: 100%; max-width: 620px; aspect-ratio: 1; margin: 0 auto; touch-action: none; cursor: grab; border: 1px solid var(--ink); }
+.cup:active { cursor: grabbing; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.count { margin: 0 auto 0 0; font: 400 16px 'Limelight', Georgia, serif; color: var(--rust); letter-spacing: .06em; min-width: 120px; }
+.controls button { min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 18px; }
+.controls button:hover:not(:disabled) { background: var(--tint); }
+.controls button:disabled { color: #8d877a; border-color: var(--rule); cursor: default; }
+.page .go { background: var(--ink); color: var(--paper); }
+.page .controls .go:hover:not(:disabled) { background: #163729; }
+.page .controls .go:disabled { background: transparent; }
+.model { margin: 12px 0 0; font-size: 15px; font-style: italic; color: #5a5446; }
+
+.side { min-width: 0; }
+.steps { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: st; }
+.steps li { counter-increment: st; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--rule); }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: 9px; width: 28px; height: 28px; border: 1px solid var(--ink); border-radius:50%;
+  display: flex; align-items: center; justify-content: center; font: 400 15px 'Limelight', Georgia, serif; color: var(--ink); }
+.steps li.now::before { background: var(--ink); color: var(--paper); }
+.steps b { font-weight: 400; color: var(--rust); }
+
+.card { border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -6px; padding: 20px 22px 16px; background: #f6f0df; margin-bottom: 24px; }
+.cardHead { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust);
+  border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 6px; }
+.signs { margin: 0; padding: 0; list-style: none; }
+.signs li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.signs li:last-child { border-bottom: 0; }
+.num { width: 28px; height: 28px; border-radius:50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center;
+  font: 400 15px 'Limelight', Georgia, serif; margin-top: 2px; }
+.signs h3 { margin: 0; font: 400 22px/1.2 'Limelight', Georgia, serif; color: var(--ink); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.signs h3 small { font: italic 15px 'Sorts Mill Goudy', Georgia, serif; color: #6b6455; }
+.signs p { margin: 2px 0 0; }
+.signs .when { color: var(--rust); font-style: italic; }
+.clear { margin: 14px 0; font-style: italic; }
+.cardFoot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 14px; font-style: italic; color: #6b6455; }
+
+.key { width: 100%; border-collapse: collapse; font-size: 16px; }
+.key caption { text-align: left; font: 400 14px 'Limelight', Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); padding-bottom: 6px; }
+.key th, .key td { text-align: left; padding: 6px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+.key th { font-weight: 400; width: 46%; padding-right: 12px; color: var(--ink); }
+.key td { font-style: italic; }
+
+.foot { max-width: 1180px; margin: 40px auto 0; border-top: 4px double var(--ink); padding-top: 12px; font-size: 15px; color: #5a5446; text-align: center; }
+.foot p { margin: 0 auto; max-width: 680px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .page { padding: 56px 14px 32px; font-size: 17px; }
+  .controls button { flex: 1 1 auto; }
+  .count { flex-basis: 100%; }
+  .card { padding: 16px 14px 12px; }
+}
