@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'launch-board',
+    title: 'Launch Board',
+    description: 'Lists upcoming and recent orbital rocket launches with live countdowns and pad maps.',
+    category: 'News',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/launch-board')),
+  },
+  {
     slug: 'tilt-garden',
     title: 'Tilt Garden',
     description: 'Tilt a floating island so every seed rolls at once, and plant each one in its own soil.',
