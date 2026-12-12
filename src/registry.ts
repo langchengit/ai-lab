@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'bakers-percent',
+    title: 'Baker\'s Percent',
+    description: 'Works out bread formulas in baker\'s percent and grams, with a timed bake schedule.',
+    category: 'Tools',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/bakers-percent')),
+  },
+  {
     slug: 'river-discharge',
     title: 'River Discharge',
     description: 'Charts daily flow since 1984 for big rivers, with this year against the usual range.',
