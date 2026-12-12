@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'ant-trails',
+    title: 'Ant Trails',
+    description: 'Simulates ants laying scent trails between nest and food, with walls you draw and mazes.',
+    category: 'Simulations',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/ant-trails')),
+  },
+  {
     slug: 'projection-room',
     title: 'Projection Room',
     description: 'Unrolls a globe into ten map projections and measures distortion with Tissot circles.',
