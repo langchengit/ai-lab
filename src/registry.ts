@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'marbled-paper',
+    title: 'Marbled Paper',
+    description: 'Floats ink drops on a virtual bath and combs them into marbled paper patterns.',
+    category: 'Visual',
+    date: '2026-12-12',
+    component: lazy(() => import('./sites/marbled-paper')),
+  },
+  {
     slug: 'currency-drift',
     title: 'Currency Drift',
     description: 'Charts ECB exchange rates since 1999 and marks the largest one-month moves.',
