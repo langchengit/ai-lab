@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'roadbook-rally',
+    title: 'Roadbook Rally',
+    description: 'Drive 14 rally stages in 3D while a co-driver reads the pace notes out loud.',
+    category: 'Games',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/roadbook-rally')),
+  },
+  {
     slug: 'photo-palette',
     title: 'Photo Palette',
     description: 'Pulls 2 to 12 main colours from a photo and exports them as CSS, JSON or a GIMP palette.',
