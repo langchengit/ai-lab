@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* Reference: printers' ink formula books and spot-colour swatch guides. White coated stock, black type, numbered chips. */
+.page { --paper: #f7f5ef; --ink: #141414; --dim: #6b6862; --rule: #d6d2c8; --acc: #e0401f;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, monospace; padding: 52px 16px 40px; }
+.head { max-width: 1100px; margin: 0 auto 18px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.h1 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(42px, 8vw, 72px); line-height: .95; margin: 4px 0 6px; text-transform: uppercase; letter-spacing: -.01em; }
+.lede { margin: 0; font-size: 13px; }
+.grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+.drop { position: relative; border: 1px solid var(--ink); background: #ebe8df; min-height: 240px; display: grid; place-items: center; }
+.drop[data-drag='1'] { outline: 3px dashed var(--acc); outline-offset: -8px; }
+.imgWrap { position: relative; width: 100%; }
+.drop[data-has='0'] .imgWrap { display: none; }
+.src, .over { display: block; width: 100%; height: auto; }
+.over { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.empty { padding: 24px; text-align: center; font-size: 13px; color: var(--dim); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+button, select, .fileBtn { font: inherit; font-size: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius:0; padding: 8px 12px; min-height: 38px; cursor: pointer; }
+button:hover, .fileBtn:hover { background: var(--ink); color: var(--paper); }
+.fileBtn { display: inline-flex; align-items: center; background: var(--ink); color: var(--paper); }
+.fileBtn:hover { background: var(--acc); border-color: var(--acc); }
+.fileBtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fileBtn:focus-within, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.field input[type='range'] { accent-color: var(--ink); width: 180px; }
+.dim { font-size: 11px; color: var(--dim); line-height: 1.5; }
+.err { color: var(--acc); font-size: 12px; }
+.strip { display: flex; height: 26px; border: 1px solid var(--ink); }
+.strip span { display: block; }
+.chips { list-style: none; margin: 14px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.chip { border: 1px solid var(--ink); background: #fff; }
+.swatch { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; height: 96px; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 8px; font-weight: 600; }
+.swatch:hover { background: inherit; color: inherit; }
+.swatch span:last-child { font-family: 'Archivo Narrow', sans-serif; font-size: 22px; }
+.meta { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px 8px; font-size: 10.5px; color: var(--dim); }
+.meta b { color: var(--ink); font-size: 13px; font-weight: 600; }
+.export { border-top: 2px solid var(--ink); margin-top: 14px; padding-top: 10px; }
+.tabs { display: flex; flex-wrap: wrap; }
+.tabs button + button { margin-left: -1px; }
+.tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+.code { margin: 8px 0 0; background: #fff; border: 1px solid var(--rule); padding: 10px; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; white-space: pre; }
+.foot { max-width: 1100px; margin: 28px auto 0; font-size: 11px; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 10px; line-height: 1.6; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }

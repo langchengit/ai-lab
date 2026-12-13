@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'photo-palette',
+    title: 'Photo Palette',
+    description: 'Pulls 2 to 12 main colours from a photo and exports them as CSS, JSON or a GIMP palette.',
+    category: 'Tools',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/photo-palette')),
+  },
+  {
     slug: 'weather-rock',
     title: 'Weather Rock',
     description: 'A rock on a string that reports live weather for any town, by the old roadside rules.',
