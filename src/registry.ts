@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'weather-rock',
+    title: 'Weather Rock',
+    description: 'A rock on a string that reports live weather for any town, by the old roadside rules.',
+    category: 'Fun',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/weather-rock')),
+  },
+  {
     slug: 'glass-harp',
     title: 'Glass Harp',
     description: 'Rub the rims of eight 3D wine glasses and pour water to tune them to a scale.',

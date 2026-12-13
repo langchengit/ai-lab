@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: hand-painted roadside "weather rock" signs at cottage-country gift shops. Pine board, white paint, red. */
+.page { --paper: #efe8d6; --wood: #6b4527; --wood2: #5a391f; --paint: #f3ead6; --red: #b3342a; --ink: #2a2018;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Courier Prime', ui-monospace, monospace; padding: 52px 16px 40px; }
+.layout { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.yard { border: 2px solid var(--ink); background: #e9e2cf; }
+.svg { display: block; width: 100%; height: auto; }
+.rain line { stroke: #6f8fa0; stroke-width: 2; }
+.where { margin: 0; padding: 8px 10px; border-top: 2px solid var(--ink); font-size: 13px; }
+.board { background: repeating-linear-gradient(180deg, var(--wood) 0 54px, var(--wood2) 54px 56px); color: var(--paint); border: 2px solid var(--ink); padding: 22px 22px 18px; }
+.h1 { font-family: 'Rye', serif; font-weight: 400; font-size: clamp(36px, 6vw, 54px); line-height: 1; margin: 0; color: var(--paint); }
+.sub { margin: 6px 0 16px; font-size: 14px; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--paint); }
+.rules li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 2px; border-bottom: 1px dashed #f3ead680; font-family: 'Rye', serif; font-size: 17px; }
+.rules li[data-on='1'] { background: var(--paint); color: var(--red); padding-left: 8px; padding-right: 8px; }
+.means { font-family: 'Courier Prime', monospace; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.means::before { content: '= '; }
+.err { margin: 14px 0 0; background: var(--paint); color: var(--red); padding: 8px 10px; font-size: 14px; }
+.panel { max-width: 980px; margin: 20px auto 0; }
+.places { display: flex; flex-wrap: wrap; gap: 6px; }
+button, input { font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius:0; padding: 7px 11px; min-height: 40px; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.search { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.label { font-weight: 700; margin-right: 4px; }
+.search input { flex: 1 1 160px; min-width: 0; }
+.found { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.found button { width: 100%; text-align: left; border-width: 1px; }
+.readings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 16px 0 10px; }
+.readings div { padding: 8px 8px 8px 0; }
+.readings dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6e6151; }
+.readings dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; }
+.small { font-size: 13px; line-height: 1.6; color: #5c5143; max-width: 760px; }
+.small a { color: var(--ink); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
