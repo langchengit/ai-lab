@@ -50,6 +50,8 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Lost property office**: hand in an object and the clerk shelves it in a 3D room of other people's lost things.
 
 ## Done
+- floppy-hoops (Games): one button drives a floppy two-player team; a new court rule every point
+- roadbook-rally (Games): a co-driver reads pace notes aloud while the HUD is a printed roadbook
 - tide-ferry (Games)
 - geminids-2026 (News)
 - glass-harp (Sound)
