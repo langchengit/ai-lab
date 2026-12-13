@@ -62,15 +62,44 @@ export function createGame(host: HTMLElement, sfx: Sfx, input: Input, onEvent: (
 
   // ---------- gym ----------
   const W = HALF * 2 + 3
-  const plankA = lam(WOOD), plankB = lam('#bf8a4f')
+  // the floor is shiny enough to turn into ice when a point plays on the ice twist
+  const phong = (c: string) => k(new THREE.MeshPhongMaterial({ color: c, flatShading: true, specular: '#1a1410', shininess: 6 }))
+  const plankA = phong(WOOD), plankB = phong('#bf8a4f'), apron = phong('#a8794a')
   for (let i = 0; i < 12; i++) mesh(boxG(W, 0.3, 0.75), i % 2 ? plankA : plankB, 0, -0.15, -4.4 + i * 0.75, false)
-  mesh(boxG(160, 0.3, 120), lam('#a8794a'), 0, -0.17, 64.6, false)
+  mesh(boxG(160, 0.3, 120), apron, 0, -0.17, 64.6, false)
+  const keyMats: THREE.MeshLambertMaterial[] = []
+  // skate scratches, only shown on ice
+  const scratches = new THREE.Group()
+  const scratchMat = k(new THREE.MeshBasicMaterial({ color: '#f7fbfd' }))
+  for (let i = 0; i < 26; i++) {
+    const len = 0.8 + Math.random() * 2.6
+    const sc = new THREE.Mesh(boxG(len, 0.005, 0.035), scratchMat)
+    sc.position.set((Math.random() - 0.5) * (W - 2), 0.004, -3.8 + Math.random() * 7.6)
+    sc.rotation.y = (Math.random() - 0.5) * 1.2
+    scratches.add(sc)
+  }
+  scratches.visible = false
+  scene.add(scratches)
+  const FLOOR = {
+    wood: { line: PAPER, a: WOOD, b: '#bf8a4f', apron: '#a8794a', keys: ['#2f5d78', '#a8432c'], spec: '#1a1410', shine: 6, bg: '#d9cfb8' },
+    ice: { line: '#6f9bb0', a: '#e3f1f6', b: '#d5e9f0', apron: '#bcd6df', keys: ['#8fb4c9', '#d29a90'], spec: '#ffffff', shine: 90, bg: '#d3dde0' },
+  }
+  function setFloor(kind: keyof typeof FLOOR) {
+    const f = FLOOR[kind]
+    plankA.color.set(f.a); plankB.color.set(f.b); apron.color.set(f.apron)
+    for (const m of [plankA, plankB, apron]) { m.specular.set(f.spec); m.shininess = f.shine }
+    keyMats.forEach((m, i) => m.color.set(f.keys[i]))
+    scratches.visible = kind === 'ice'
+    line.color.set(f.line)
+    ;(scene.background as THREE.Color).set(f.bg)
+  }
   const line = lam(PAPER)
   mesh(boxG(0.08, 0.02, 7.6), line, 0, 0.01, 0, false)
   for (const sx of [-1, 1]) {
     mesh(boxG(0.08, 0.02, 7.6), line, sx * HALF, 0.01, 0, false)
     // each end is painted in the colour of the side that shoots at it
     const key = lam(sx > 0 ? '#a8432c' : '#2f5d78')
+    keyMats.push(key)
     mesh(boxG(4.2, 0.02, 3.6), key, sx * (HALF - 2.1), 0.012, 0, false)
     mesh(boxG(0.08, 0.025, 3.6), line, sx * (HALF - 4.2), 0.015, 0, false)
   }
@@ -284,6 +313,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, input: Input, onEvent: (
     w.touch = [setup.cpu[0] == null ? HUMAN.touch : SKILLS[setup.cpu[0]].touch, setup.cpu[1] == null ? HUMAN.touch : SKILLS[setup.cpu[1]].touch]
     w.scatter = [setup.cpu[0] == null ? HUMAN.scatter : SKILLS[setup.cpu[0]].scatter, setup.cpu[1] == null ? HUMAN.scatter : SKILLS[setup.cpu[1]].scatter]
     brains = [newBrain(), newBrain()]
+    setFloor(keys.includes('ice') ? 'ice' : 'wood')
     buildDolls(w)
     buildRims(w)
     ball.scale.setScalar(w.m.ballR)
