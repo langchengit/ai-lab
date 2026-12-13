@@ -233,7 +233,7 @@ export default function FloppyHoops() {
           </div>
           <p className={s.turn}>Turn your phone sideways to see the whole court.</p>
           <p className={s.keys}>
-            {level === DUO ? 'Player one: W or the left half. Player two: ↑ or the right half.' : 'W, ↑, space, or hold the court'}
+            {level === DUO ? 'Red: W or the left half, shoots right. Blue: ↑ or the right half, shoots left.' : 'Red shoots right → · W, ↑, space, or hold the court'}
           </p>
         </div>
       )}
@@ -244,9 +244,9 @@ export default function FloppyHoops() {
             <p className={s.kicker}>Season programme · {SEASON.length} games</p>
             <h1 className={s.title}>Floppy Hoops</h1>
             <p className={s.how}>
-              One button moves both your players. Tap it to hop, hold it to raise an arm, let go to shoot. A hold of about half a second arcs it in.
+              One button moves both your players. Tap to hop. You play red and shoot at the red basket on the right. With the ball, hold and let go to shoot: a longer hold throws a higher arc, and about half a second drops in.
               <br />
-              Players sway while they stand. Press as they lean forward to go forward, as they lean back to go back.
+              Without the ball, jump at the carrier to knock it loose or get a hand on it to steal it, and jump under their shot to block it. Players sway while standing, so press as they lean the way you want to go.
             </p>
             <ol className={s.games}>
               {SEASON.map((g, i) => (

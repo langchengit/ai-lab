@@ -11,7 +11,7 @@ export interface GameDef {
 }
 
 export const SEASON: GameDef[] = [
-  { name: 'Hall B Herons', mods: [], skill: 0, to: 4, note: 'Tap to hop. Hold to raise your arm, let go to shoot. Watch the sway.' },
+  { name: 'Hall B Herons', mods: [], skill: 0, to: 4, note: 'Tap to hop. With the ball, hold and let go to shoot. Jump at the carrier to steal.' },
   { name: 'Night School', tag: 'big ball', mods: ['big-ball'], skill: 0, to: 4, note: 'The ball is twice the size. Easy to grab, harder to sink.' },
   { name: 'The Long Johns', tag: 'long arms', mods: ['long-arms'], skill: 1, to: 4, note: 'Longer arms reach further and steal from further away.' },
   { name: 'Rink Rats', tag: 'ice floor', mods: ['ice'], skill: 1, to: 4, note: 'Feet slide on landing. Every hop carries on further.' },

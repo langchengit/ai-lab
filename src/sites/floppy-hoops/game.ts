@@ -69,7 +69,8 @@ export function createGame(host: HTMLElement, sfx: Sfx, input: Input, onEvent: (
   mesh(boxG(0.08, 0.02, 7.6), line, 0, 0.01, 0, false)
   for (const sx of [-1, 1]) {
     mesh(boxG(0.08, 0.02, 7.6), line, sx * HALF, 0.01, 0, false)
-    const key = lam(sx < 0 ? '#a8432c' : '#2f5d78')
+    // each end is painted in the colour of the side that shoots at it
+    const key = lam(sx > 0 ? '#a8432c' : '#2f5d78')
     mesh(boxG(4.2, 0.02, 3.6), key, sx * (HALF - 2.1), 0.012, 0, false)
     mesh(boxG(0.08, 0.025, 3.6), line, sx * (HALF - 4.2), 0.015, 0, false)
   }
@@ -111,7 +112,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, input: Input, onEvent: (
     board.position.set(side * BOARD_X + side * 0.05, 0.475, 0)
     board.castShadow = true
     g.add(board)
-    const sq = new THREE.Mesh(boxG(0.11, 0.5, 0.7), lam(INK))
+    const sq = new THREE.Mesh(boxG(0.11, 0.5, 0.7), lam(side > 0 ? HOME : AWAY))
     sq.position.set(side * BOARD_X + side * 0.05, 0.35, 0)
     g.add(sq)
     const sqIn = new THREE.Mesh(boxG(0.12, 0.38, 0.58), boardMat)

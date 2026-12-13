@@ -103,8 +103,15 @@ const SWAY = 0.4
 const SWAY_W = 3.3
 /** A holder's arm rises this fast (rad/s); let go once it passes MIN_SHOT to shoot. */
 export const HOLD_RAISE = 3.6
+function clamp(v: number, a: number, b: number) { return v < a ? a : v > b ? b : v }
 export const MIN_SHOT = 0.5
-const STEAL = 0.25
+/** Chance that an opponent's hand on the ball takes it; a miss leaves that hand out for STEAL_CD. */
+const STEAL = 0.4
+const STEAL_CD = 0.35
+/** A player who just caught the ball can't lose it to a hand for this long. */
+const SAFE = 0.45
+/** Arc of a shot above the horizontal, from how far the arm got raised. About 1.05 rad drops in best. */
+export const arcFor = (arm: number) => clamp(0.7 + 0.25 * arm, 0.8, 1.3)
 const facing = (p: Player) => (p.team === 0 ? 1 : -1)
 
 export function rng(seed: number) {
@@ -168,7 +175,6 @@ function handOf(p: Player, m: Mods) {
   return { x: b.shX + (dx * Math.cos(a) - dy * Math.sin(a)) * L, y: b.shY + (dx * Math.sin(a) + dy * Math.cos(a)) * L }
 }
 
-const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 
 export function step(w: World, dt: number, ev: Ev[]) {
   const m = w.m
@@ -267,6 +273,17 @@ export function step(w: World, dt: number, ev: Ev[]) {
             A.w -= nx * jimp * (isHeadA ? 0.9 : 0.35)
             B.w += nx * jimp * (isHeadB ? 0.9 : 0.35)
             if (jimp > 2.5) ev.push({ k: 'bump', v: jimp, x: (ax + bx) / 2, y: (ay + by) / 2 })
+            const bh = w.ball.held
+            if (jimp > 3 && A.team !== B.team && w.ball.air > SAFE && (bh === i || bh === j)) {
+              const hit = bh === i ? -1 : 1
+              w.ball.held = -1
+              w.ball.air = 0.3
+              w.ball.last = (bh === i ? B : A).team
+              w.ball.vx = hit * nx * 3 + (w.rng() - 0.5)
+              w.ball.vy = 3.5
+              w.players[bh].cd = 0.4
+              ev.push({ k: 'grab', p: bh === i ? j : i, steal: true })
+            }
           }
         }
     }
@@ -291,18 +308,17 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
     b.y = p.hy
     b.vx = p.hvx; b.vy = p.hvy
     b.spin = 0
-    // letting go of the button with the arm raised shoots along the arm's swing
+    // letting go of the button with the arm raised shoots, always toward the basket being attacked.
+    // How long the button was held sets the arc; leaning or a bad arc costs accuracy.
     const key = w.keys[p.team]
     if (!key && p.fresh && p.arm >= MIN_SHOT && p.fallen <= 0) {
-      const bp = bodyPoints(p, m.size)
-      const a = f * p.arm
-      const dx = -bp.ax, dy = -bp.ay
-      // tangent of the swing
-      const tx = -(dx * Math.sin(a) + dy * Math.cos(a)) * f, ty = (dx * Math.cos(a) - dy * Math.sin(a)) * f
-      const ux = p.vx * 0.55, uy = p.vy * 0.45
+      const arc = arcFor(p.arm) + (w.rng() - 0.5) * 0.12 * (1 + Math.abs(p.th))
+      const tx = f * Math.cos(arc), ty = Math.sin(arc)
+      const ux = p.vx * 0.3, uy = p.vy * 0.3
       const ideal = aimSpeed(w, b.x, b.y, tx, ty, ux, uy, f)
       const judged = m.throwSpeed + (ideal - m.throwSpeed) * w.touch[p.team]
-      const sp = judged * (1 + (w.rng() - 0.5) * 2 * w.scatter[p.team])
+      const err = w.scatter[p.team] + 0.05 * Math.abs(p.th) + 0.05 * Math.abs(arcFor(p.arm) - 1.05)
+      const sp = judged * (1 + (w.rng() - 0.5) * 2 * err)
       b.vx = tx * sp + ux
       b.vy = ty * sp + uy
       b.spin = -f * 9
@@ -312,14 +328,15 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
       p.cd = 0.35
       ev.push({ k: 'throw', p: w.players.indexOf(p) })
     } else {
-      // a defender swinging an arm through the ball takes it
-      for (let i = 0; i < w.players.length; i++) {
+      // an opponent's hand on the ball can rip it away; their body barging in can too
+      for (let i = 0; b.air > SAFE && i < w.players.length; i++) {
         const q = w.players[i]
-        if (q.team === p.team || q.cd > 0 || q.fallen > 0 || q.armV <= 0) continue
-        if (Math.hypot(q.hx - b.x, q.hy - b.y) < r + 0.32 * m.size) {
-          // one try per swing: miss and that arm has to come round again
-          if (w.rng() > STEAL) { q.cd = 0.45; continue }
+        if (q.team === p.team || q.cd > 0 || q.fallen > 0) continue
+        const reach = r + (q.arm > 0.6 ? 0.42 : 0.3) * m.size
+        if (Math.hypot(q.hx - b.x, q.hy - b.y) < reach) {
+          if (w.rng() > STEAL) { q.cd = STEAL_CD; continue }
           b.held = i
+          b.air = 0
           q.fresh = false
           b.last = q.team
           p.cd = 0.5
@@ -389,7 +406,7 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
   for (let i = 0; i < w.players.length; i++) {
     const p = w.players[i]
     // a fresh shot clears the crowd around the shooter, and never hits the shooter's own side
-    if (b.air < 0.18 || (b.air < 0.5 && b.last === p.team)) continue
+    if (b.air < 0.06 || (b.air < 0.5 && b.last === p.team)) continue
     const bp = bodyPoints(p, m.size)
     for (const [cx, cy, cr] of [[bp.torsoX, bp.torsoY, bp.torsoR], [bp.headX, bp.headY, bp.headR]]) {
       const dx = b.x - cx, dy = b.y - cy
@@ -415,12 +432,14 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
   for (let i = 0; i < w.players.length; i++) {
     const p = w.players[i]
     if (p.cd > 0 || p.fallen > 0) continue
-    if (b.air < 0.2 && p.team !== b.last) continue
+    if (b.air < 0.3 && p.team === b.last) continue
     const d = Math.hypot(p.hx - b.x, p.hy - b.y)
-    if (d < r + 0.3 * m.size && d < bd) { bd = d; best = i }
+    const reach = r + (p.arm > 0.6 && p.team !== b.last ? 0.45 : 0.3) * m.size
+    if (d < reach && d < bd) { bd = d; best = i }
   }
   if (best >= 0) {
     b.held = best
+    b.air = 0
     w.players[best].fresh = false
     b.last = w.players[best].team
     w.rimTouched = false
