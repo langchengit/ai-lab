@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'glass-harp',
+    title: 'Glass Harp',
+    description: 'Rub the rims of eight 3D wine glasses and pour water to tune them to a scale.',
+    category: 'Sound',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/glass-harp')),
+  },
+  {
     slug: 'geminids-2026',
     title: 'Geminids Tonight',
     description: 'The 2026 Geminid peak from six sources, with a planner for when to look from your city.',

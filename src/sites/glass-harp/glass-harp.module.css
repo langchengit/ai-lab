@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* Reference: engraved plates in Victorian acoustics books (Tyndall, Helmholtz). Cream plate paper, iron-gall ink, one red. */
+.page { --paper: #efe8d6; --ink: #2a2620; --red: #a8321f; --dim: #6e6558; --rule: #c8bda5;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 52px 0 40px; }
+.head { max-width: 980px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: end;
+  border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.h1 { font-family: 'IM Fell English', serif; font-weight: 400; font-size: clamp(40px, 8vw, 64px); line-height: 1; margin: 0; }
+.lede { margin: 0; font-size: 13px; line-height: 1.55; max-width: 520px; }
+.stage { height: min(52vh, 460px); min-height: 280px; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.desk { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 0; }
+.group { display: flex; }
+.group button + button { margin-left: -1px; }
+button, select { font: inherit; font-size: 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius:0; padding: 8px 12px; min-height: 38px; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--paper); }
+button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.primary { background: var(--red); border-color: var(--red); color: var(--paper); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+input[type='range'] { accent-color: var(--ink); width: 100%; min-width: 90px; }
+.glasses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); border-bottom: 1px solid var(--ink); }
+.glass { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-right: 1px solid var(--rule); }
+.glass:last-child { border-right: 0; }
+.glass[data-on='1'] .note { color: var(--red); }
+.key { font-size: 10px; color: var(--dim); }
+.note { font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1; }
+.cents, .hz, .pct { font-size: 11px; color: var(--dim); }
+.water { margin: 6px 0 2px; }
+.water input { min-width: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.notes { max-width: 680px; margin: 28px auto 0; padding: 0 16px; font-size: 13px; line-height: 1.7; }
+.h2 { font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; margin: 0 0 8px; border-bottom: 1px solid var(--ink); }
+@media (max-width: 760px) {
+  .head { grid-template-columns: 1fr; gap: 8px; }
+  .glasses { grid-template-columns: repeat(4, 1fr); }
+  .glass:nth-child(4) { border-right: 0; }
+  .glass:nth-child(-n+4) { border-bottom: 1px solid var(--rule); }
+}
