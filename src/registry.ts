@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'geminids-2026',
+    title: 'Geminids Tonight',
+    description: 'The 2026 Geminid peak from six sources, with a planner for when to look from your city.',
+    category: 'News',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/geminids-2026')),
+  },
+  {
     slug: 'tide-ferry',
     title: 'Tide Ferry',
     description: 'Run a small ferry between island piers while the tide floods and drains the shallows.',
