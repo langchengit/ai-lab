@@ -11,11 +11,12 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Paper Fleet**: a turn-based naval tactics game on a folded paper map, with fog of war, wind and a three.js paper look.
 - **Tidal Pool**: an arcade survival game as a tiny creature in a rock pool. The tide rises and falls, and predators grow over time.
 - **Card Engine**: an original deck-building game with five-minute runs, around 30 cards and deterministic seeds.
-- **Ferry Line**: run a three.js harbour ferry on a timetable; tides shift the safe channels each day and passengers queue on the piers.
 - **Ice Fishing Idle**: a calm idle game where you cut holes, tune lines, upgrade the hut and watch the season change.
 
 - **Kiln Run**: fire a low-poly pottery kiln by feeding wood and opening dampers; hit each glaze's temperature curve without cracking the pots.
 - **Beekeeper's Round**: route a bee across a 3D meadow to pollinate flowers in an order that keeps every hive fed before dusk.
+- **Snowplough Night**: clear a low-poly town's streets before the morning rush while snow keeps falling; plough routes as a planning puzzle with a live clock.
+- **Kite Line**: fly a kite on a 3D hillside in real gusty wind physics, dodging trees and threading it through rings.
 
 ## Analysis (real public data only; cite the source on the page)
 - **Snow depth league**: daily snow depth for a set of mountain towns from the Open-Meteo archive, ranked week by week since 1950.
@@ -27,6 +28,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Leap of the calendar**: how far each year's equinox drifts from 20 March, and what the Julian calendar did instead.
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
 
+- **Meteor shower calendar**: every major shower of the year with IMO dates, ZHR and the Moon's phase at each peak, computed in the browser.
+- **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
+
 ## Simulations
 - **Bird flocking over a field**: boids with a hawk you steer, showing how the flock splits and rejoins.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
@@ -35,16 +39,22 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
-- **Color palette from a photo**: extract and export palettes from an image.
 - **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
 - **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
 - **Typing tester**: uses passages from real books.
 
 ## Visual / Sound / Fun
+- **Musical saw**: bend a 3D saw blade and bow it; pitch follows the bend, with vibrato from a slider.
+- **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
 - **Lost property office**: hand in an object and the clerk shelves it in a 3D room of other people's lost things.
 
 ## Done
+- tide-ferry (Games)
+- geminids-2026 (News)
+- glass-harp (Sound)
+- weather-rock (Fun)
+- photo-palette (Tools)
 - signal-box (Games)
 - bakers-percent (Tools)
 - river-discharge (Analysis)
