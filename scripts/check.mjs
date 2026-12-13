@@ -26,6 +26,15 @@ for (const [, slug, title, desc, cat, date, imp] of entries) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`registry: slug "${slug}" must be lowercase kebab-case`)
   if (imp !== slug) fail(`registry: "${slug}" imports ./sites/${imp}`)
   if (!existsSync(join(root, 'src/sites', slug, 'index.tsx'))) fail(`registry: src/sites/${slug}/index.tsx is missing`)
+  const logo = join(root, 'src/sites', slug, 'logo.svg')
+  if (!existsSync(logo)) fail(`logo: src/sites/${slug}/logo.svg is missing (see CLAUDE.md "Logos")`)
+  else {
+    const l = readFileSync(logo, 'utf8')
+    if (!/^<svg[^>]*viewBox="0 0 64 64"/.test(l)) fail(`logo: ${slug}/logo.svg must start with <svg ... viewBox="0 0 64 64">`)
+    if (/\b(rx|ry)="(?!0")|<(text|image|filter|linearGradient|radialGradient)\b|href="http/.test(l.replace(/<ellipse[^>]*>/g, '')))
+      fail(`logo: ${slug}/logo.svg uses text, images, filters, gradients or rounded rects`)
+    if (l.length > 4000) fail(`logo: ${slug}/logo.svg is ${l.length} bytes (keep it under 4000)`)
+  }
   if (!cats.includes(cat)) fail(`registry: "${slug}" has unknown category "${cat}" (use one of ${cats.join(', ')})`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(`registry: "${slug}" date "${date}" is not YYYY-MM-DD`)
   if (date > prevDate) fail(`registry: "${slug}" (${date}) is out of order; SITES must be newest first`)

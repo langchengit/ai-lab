@@ -5,6 +5,7 @@ New sites every day, built by Claude. Vite + React + TS + three.js. Vercel deplo
 ## Layout
 - `src/registry.ts`: every site (`SITES`, newest first) and the fixed `CATEGORIES`. The dashboard and the router both read it.
 - `src/sites/<slug>/index.tsx`: one site, default-exported component, served at `ai.minglanging.com/<slug>`. Styles in `src/sites/<slug>/*.module.css`.
+- `src/sites/<slug>/logo.svg`: the site's logo, shown on the dashboard row and as the tab icon on its page. See "Logos".
 - `src/Dashboard.tsx`, `src/Hero.tsx`, `src/index.css`, `vercel.json`, `scripts/check.mjs`: don't change these during a daily run.
 - `IDEAS.md`: the ideas backlog. Update it every run.
 - `scripts/check.mjs` (run by `npm run check`): checks the registry, style rules and copy rules, renders every site once, then lints and builds.
@@ -25,7 +26,7 @@ New sites every day, built by Claude. Vite + React + TS + three.js. Vercel deplo
      - **Visual**: generative art, 3D scenes, visual toys.
      - **Sound**: instruments, sequencers and sound toys built on WebAudio. Sound starts only after the user clicks.
      - **Fun**: odd, surprising or silly things that are still well made.
-3. Build each site in its own folder, then prepend its registry entry. Today's date is in America/Toronto, `YYYY-MM-DD`. Every entry needs exactly these fields in this order: `slug, title, description, category, date, component`, with single quotes.
+3. Build each site in its own folder with a `logo.svg` (see "Logos"), then prepend its registry entry. Today's date is in America/Toronto, `YYYY-MM-DD`. Every entry needs exactly these fields in this order: `slug, title, description, category, date, component`, with single quotes.
 4. Run `npm run check` after each site. Fix whatever it reports before starting the next one.
 5. Commit each site separately: `Add <Title> (<Category>)`.
 6. **Before pushing**, run `git pull --rebase origin main`, then run `npm run check` once more on the final tree. Push only when it passes. If a site still fails and you can't fix it, delete its folder and registry entry, commit that, and run the check again. Shipping four good sites is better than breaking `main`. Never push with a failing check, and never use `--no-verify` or force-push.
@@ -55,6 +56,14 @@ The goal is sites that look like a person with taste designed them. They should 
 - *Never touch `window`, `document`, canvas or WebGL at module top level or during render. Only inside effects and handlers.
 - Make it responsive down to 360px wide and accessible: real buttons and labels, visible focus, readable contrast. Keep the top-left corner (about 120×36px) clear for the fixed "← AI Lab" button.
 - Don't add npm dependencies beyond `three` unless there is no other way. No API keys, trackers, ads or analytics.
+
+## Logos (the check enforces the ones marked *)
+Every site has a minimal mark in the style of a startup logo: one bold idea that still reads at 16px.
+- *`src/sites/<slug>/logo.svg`, hand-written SVG starting `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">`, under 4 KB.
+- First element is a full square tile: `<rect width="64" height="64" fill="..."/>`. Square corners, no border.
+- *Flat shapes only: rect, circle, ellipse, polygon, polyline, line, path. No text, letters, images, filters, gradients or rounded rects.
+- One symbol for the site's core idea (a bell, a wind barb, a stopwatch), not a literal scene. Two or three colours at most: tile colour, paper `#ece8df` and optionally one accent.
+- Palette to pick the tile from: ink `#161616`, vermillion `#c2410c`, ochre `#d49a2a`, navy `#1b2a4a`, teal `#0f6e73`, green `#1f6f4a`, cobalt `#2856a3`, red `#b3261e`, brown `#6b4226`, sky `#3a7ca5`, pink `#d95f76`, slate `#3a5a6b`. Don't use paper as the tile colour, since it disappears on the dashboard. Avoid giving it the same tile colour and symbol as a neighbouring site.
 
 ## Copy rules (the check enforces the ones marked *)
 Write like a person explaining a thing they made to a friend: short, specific, plain.

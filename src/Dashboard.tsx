@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CATEGORIES, SITES, type Category, type Site } from './registry'
+import { logoFor } from './logos'
 
 const Hero = lazy(() => import('./Hero'))
 const PER_SECTION = 8
@@ -18,6 +19,7 @@ function Row({ site }: { site: Site }) {
     <li>
       <Link to={`/${site.slug}`} className="row">
         <span className="n">{String(num(site)).padStart(3, '0')}</span>
+        <img className="logo" src={logoFor(site.slug)} alt="" width={32} height={32} />
         <span className="t">{site.title}</span>
         <span className="d">{site.description}</span>
         <span className="date">
