@@ -13,7 +13,8 @@
     "solve:relay": "node --experimental-strip-types scripts/solve-relay.ts",
     "solve:lighthouse": "node --experimental-strip-types scripts/solve-lighthouse.ts",
     "solve:tilt": "node --experimental-strip-types scripts/solve-tilt.ts",
-    "solve:signal": "node --experimental-strip-types scripts/solve-signal.ts"
+    "solve:signal": "node --experimental-strip-types scripts/solve-signal.ts",
+    "solve:tide": "node --experimental-strip-types scripts/solve-tide.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

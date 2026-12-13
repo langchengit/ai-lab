@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'tide-ferry',
+    title: 'Tide Ferry',
+    description: 'Run a small ferry between island piers while the tide floods and drains the shallows.',
+    category: 'Games',
+    date: '2026-12-13',
+    component: lazy(() => import('./sites/tide-ferry')),
+  },
+  {
     slug: 'signal-box',
     title: 'Signal Box',
     description: 'Work a lever frame to set points and signals and send each train to its own exit.',
