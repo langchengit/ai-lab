@@ -102,7 +102,9 @@ export const ARM_MAX = 2.7
 const SWAY = 0.4
 const SWAY_W = 3.3
 /** A holder's arm rises this fast (rad/s); let go once it passes MIN_SHOT to shoot. */
-export const HOLD_RAISE = 3.6
+export const HOLD_RAISE = 2.6
+/** With the ball, the arm stops here: overhead and a little forward, never behind the head. */
+export const HOLD_MAX = 1.5
 function clamp(v: number, a: number, b: number) { return v < a ? a : v > b ? b : v }
 export const MIN_SHOT = 0.5
 /** Chance that an opponent's hand on the ball takes it; a miss leaves that hand out for STEAL_CD. */
@@ -111,7 +113,7 @@ const STEAL_CD = 0.35
 /** A player who just caught the ball can't lose it to a hand for this long. */
 const SAFE = 0.45
 /** Arc of a shot above the horizontal, from how far the arm got raised. About 1.05 rad drops in best. */
-export const arcFor = (arm: number) => clamp(0.7 + 0.25 * arm, 0.8, 1.3)
+export const arcFor = (arm: number) => clamp(0.75 + 0.3 * arm, 0.85, 1.2)
 const facing = (p: Player) => (p.team === 0 ? 1 : -1)
 
 export function rng(seed: number) {
@@ -203,7 +205,7 @@ export function step(w: World, dt: number, ev: Ev[]) {
     const holding = w.ball.held === i
     if (holding && pressed[p.team]) p.fresh = true
     p.armV = key && p.fallen <= 0 ? (holding ? HOLD_RAISE : 10) : -7
-    p.arm = clamp(p.arm + p.armV * dt, 0, holding ? ARM_MAX - 0.4 : ARM_MAX)
+    p.arm = clamp(p.arm + p.armV * dt, 0, holding ? HOLD_MAX : ARM_MAX)
     if ((p.arm === 0 && p.armV < 0) || (p.arm === ARM_MAX && p.armV > 0)) p.armV = 0
 
     p.vy -= m.gravity * dt
@@ -317,7 +319,7 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
       const ux = p.vx * 0.3, uy = p.vy * 0.3
       const ideal = aimSpeed(w, b.x, b.y, tx, ty, ux, uy, f)
       const judged = m.throwSpeed + (ideal - m.throwSpeed) * w.touch[p.team]
-      const err = w.scatter[p.team] + 0.05 * Math.abs(p.th) + 0.05 * Math.abs(arcFor(p.arm) - 1.05)
+      const err = w.scatter[p.team] + 0.05 * Math.abs(p.th) + 0.08 * Math.abs(arcFor(p.arm) - 1.05)
       const sp = judged * (1 + (w.rng() - 0.5) * 2 * err)
       b.vx = tx * sp + ux
       b.vy = ty * sp + uy
@@ -337,7 +339,8 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
           if (w.rng() > STEAL) { q.cd = STEAL_CD; continue }
           b.held = i
           b.air = 0
-          q.fresh = false
+          q.fresh = w.keys[q.team]
+          if (q.arm > HOLD_MAX) q.arm = HOLD_MAX
           b.last = q.team
           p.cd = 0.5
           ev.push({ k: 'grab', p: i, steal: true })
@@ -440,7 +443,8 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
   if (best >= 0) {
     b.held = best
     b.air = 0
-    w.players[best].fresh = false
+    w.players[best].fresh = w.keys[w.players[best].team]
+    if (w.players[best].arm > HOLD_MAX) w.players[best].arm = HOLD_MAX
     b.last = w.players[best].team
     w.rimTouched = false
     ev.push({ k: 'grab', p: best, steal: false })
@@ -527,8 +531,8 @@ export function think(w: World, team: 0 | 1, sk: Skill, br: Brain, dt: number): 
     if (holder.fallen > 0) return false
     if ((dist > 1.6 && dist < range && Math.abs(lean) < 0.35) || (pressure && dist > 1.2 && dist < range + 0.8)) {
       go = r() < sk.aim || pressure
-      // arm angle at release sets the arc; about 1.4 rad drops in best, worse players spray it
-      const want = (dist < 3.5 ? 1.55 : 1.4) + (r() - 0.5) * (1 - sk.aim) * 1.6
+      // arm angle at release sets the arc (see arcFor); about 1.0 rad drops in best, worse players spray it
+      const want = (dist < 3.5 ? 1.1 : 1.0) + (r() - 0.5) * (1 - sk.aim) * 1.4
       hold = Math.max(MIN_SHOT + 0.02, want) / HOLD_RAISE
     } else if (holder.grounded && (dist <= 1.6 ? lean < 0.12 : lean > -0.12)) {
       // too close: hop back out; otherwise hop in
