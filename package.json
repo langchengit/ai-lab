@@ -15,7 +15,8 @@
     "solve:tilt": "node --experimental-strip-types scripts/solve-tilt.ts",
     "solve:signal": "node --experimental-strip-types scripts/solve-signal.ts",
     "solve:tide": "node --experimental-strip-types scripts/solve-tide.ts",
-    "solve:rally": "node --experimental-strip-types scripts/solve-rally.ts"
+    "solve:rally": "node --experimental-strip-types scripts/solve-rally.ts",
+    "solve:hoops": "node --experimental-strip-types scripts/solve-hoops.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
