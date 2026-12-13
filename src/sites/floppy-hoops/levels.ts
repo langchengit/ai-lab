@@ -23,7 +23,7 @@ export const SEASON: GameDef[] = [
   { name: 'Big Barn', tag: 'giants', mods: ['giants'], skill: 3, to: 4, note: 'Everyone is a third bigger and the court feels small.' },
   { name: 'The Triplets', tag: 'three a side', mods: ['three'], skill: 2, to: 4, note: 'Three players each. One button still moves all of yours.' },
   { name: 'Anvil Club', tag: 'heavy ball', mods: ['heavy'], skill: 3, to: 4, note: 'A dead ball. It hardly bounces and flies short.' },
-  { name: 'Junk Drawer', tag: 'random', mods: 'random', pool: ['big-ball', 'long-arms', 'ice', 'bouncy', 'moon', 'tall-hoops', 'wind', 'moving-hoops', 'giants'], skill: 3, to: 5,
+  { name: 'Junk Drawer', tag: 'random', mods: 'random', pool: ['big-ball', 'long-arms', 'ice', 'bouncy', 'moon', 'tall-hoops', 'wind', 'moving-hoops', 'giants'], skill: 2, to: 5,
     note: 'A new twist every point, drawn from the ones you have played.' },
   { name: 'Champions of Nothing', mods: 'random', pool: ['big-ball', 'tiny-ball', 'long-arms', 'ice', 'bouncy', 'moon', 'tall-hoops', 'wind', 'moving-hoops', 'giants', 'three', 'heavy', 'springs'],
     skill: 4, to: 5, note: 'Final. Any twist, every point, against the best side in the league.' },

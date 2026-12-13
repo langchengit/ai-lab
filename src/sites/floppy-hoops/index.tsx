@@ -45,6 +45,7 @@ export default function FloppyHoops() {
   const [score, setScore] = useState<[number, number]>([0, 0])
   const [labels, setLabels] = useState<string[]>([])
   const [card, setCard] = useState(0)
+  const [stuck, setStuck] = useState(false)
   const [flash, setFlash] = useState<{ team: 0 | 1; swish: boolean; n: number } | null>(null)
   const [result, setResult] = useState<{ winner: 0 | 1; score: [number, number]; best: boolean } | null>(null)
   const [streak, setStreak] = useState(() => Number(read('streak')) || 0)
@@ -56,7 +57,8 @@ export default function FloppyHoops() {
   const onEvent = useCallback((e: GameEvent) => {
     if (e.type === 'point') {
       setScore(e.score)
-      if (e.labels.length || e.score[0] + e.score[1] === 0) { setLabels(e.labels); setCard((c) => c + 1) }
+      if (e.labels[0] === 'stuck') { setStuck(true); setCard((c) => c + 1) }
+      else if (e.labels.length || e.score[0] + e.score[1] === 0) { setStuck(false); setLabels(e.labels); setCard((c) => c + 1) }
     } else if (e.type === 'score') {
       setScore(e.score)
       setFlash({ team: e.team, swish: e.swish, n: Date.now() })
@@ -218,8 +220,8 @@ export default function FloppyHoops() {
           </div>
           {card > 0 && (
             <div className={s.card} key={card}>
-              <span className={s.cardK}>Next point</span>
-              <span className={s.cardV}>{labels.length ? labels.join(' + ') : 'Plain court'}</span>
+              <span className={s.cardK}>{stuck ? 'Ball stuck' : 'Next point'}</span>
+              <span className={s.cardV}>{stuck ? 'Jump ball' : labels.length ? labels.join(' + ') : 'Plain court'}</span>
             </div>
           )}
           {flash && (

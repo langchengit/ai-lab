@@ -350,7 +350,7 @@ export function createGame(host: HTMLElement, sfx: Sfx, input: Input, onEvent: (
         ev.length = 0
         step(w, STEP, ev)
         for (const e of ev) handle(e)
-        if (ev.some((e) => e.k === 'stall') && mode !== 'attract') { buildDolls(w); onEvent({ type: 'point', labels: [], score: [w.score[0], w.score[1]] }) }
+        if (ev.some((e) => e.k === 'stall') && mode !== 'attract') { buildDolls(w); onEvent({ type: 'point', labels: ['stuck'], score: [w.score[0], w.score[1]] }) }
       }
       if (mode === 'attract' && attractReset > 0) {
         attractReset -= dt

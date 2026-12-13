@@ -88,7 +88,7 @@ export interface World {
   ball: Ball
   score: [number, number]
   t: number
-  since: number
+  since: number // seconds since anyone held or touched the ball
   keys: [boolean, boolean]
   prev: [boolean, boolean]
   rng: () => number
@@ -102,6 +102,8 @@ export const ARM_MAX = 2.7
 const SWAY = 0.4
 const SWAY_W = 3.3
 /** A holder's arm rises this fast (rad/s); let go once it passes MIN_SHOT to shoot. */
+/** A loose ball nobody has touched for this long counts as stuck and gets dropped again at centre court. */
+const STUCK = 10
 export const HOLD_RAISE = 2.6
 /** With the ball, the arm stops here: overhead and a little forward, never behind the head. */
 export const HOLD_MAX = 1.5
@@ -182,6 +184,7 @@ export function step(w: World, dt: number, ev: Ev[]) {
   const m = w.m
   w.t += dt
   w.since += dt
+  const evStart = ev.length
   const s = m.size
   const pressed: [boolean, boolean] = [w.keys[0] && !w.prev[0], w.keys[1] && !w.prev[1]]
 
@@ -266,6 +269,9 @@ export function step(w: World, dt: number, ev: Ev[]) {
           const nx = dx / d, ny = dy / d
           A.x -= nx * ov * 0.5; A.y -= ny * ov * 0.25
           B.x += nx * ov * 0.5; B.y += ny * ov * 0.25
+          // whoever is on top can jump off the one underneath
+          if (ny > 0.5) { B.coyote = 0.12; if (B.vy < 0) B.vy *= 0.5 }
+          else if (ny < -0.5) { A.coyote = 0.12; if (A.vy < 0) A.vy *= 0.5 }
           const rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny
           if (rv < 0) {
             const jimp = -rv * 0.65
@@ -293,7 +299,10 @@ export function step(w: World, dt: number, ev: Ev[]) {
   ballStep(w, dt, ev)
   w.prev[0] = w.keys[0]
   w.prev[1] = w.keys[1]
-  if (w.since > 18) { ev.push({ k: 'stall' }); resetPoint(w, w.m) }
+  // play only restarts when the ball is stuck: loose and untouched for a long time
+  if (w.ball.held >= 0) w.since = 0
+  else for (let k = evStart; k < ev.length; k++) { const e = ev[k]; if (e.k === 'grab' || e.k === 'throw' || e.k === 'touch') w.since = 0 }
+  if (w.since > STUCK) { ev.push({ k: 'stall' }); resetPoint(w, w.m) }
 }
 
 function ballStep(w: World, dt: number, ev: Ev[]) {
@@ -439,6 +448,8 @@ function ballStep(w: World, dt: number, ev: Ev[]) {
     const d = Math.hypot(p.hx - b.x, p.hy - b.y)
     const reach = r + (p.arm > 0.6 && p.team !== b.last ? 0.45 : 0.3) * m.size
     if (d < reach && d < bd) { bd = d; best = i }
+    // a slow ball near the floor gets scooped up by anyone standing on it or hopping low over it
+    else if (b.y < 1.2 && Math.hypot(b.vx, b.vy) < 4 && Math.abs(p.x - b.x) < 0.5 * m.size + r && bodyPoints(p, m.size).footY < b.y + r + 0.5 && d + 1 < bd) { bd = d + 1; best = i }
   }
   if (best >= 0) {
     b.held = best
@@ -507,11 +518,13 @@ export const SKILLS: Skill[] = [
 /** Stands in for a good human in the solver: decent timing and the full shot judgement every player gets. */
 export const BOT: Skill = { react: 0.25, miss: 0.05, aim: 0.95, touch: 1, scatter: 0.015 }
 export const HUMAN = { touch: 1, scatter: 0.015 }
-export interface Brain { hold: number; wait: number }
-export const newBrain = (): Brain => ({ hold: 0, wait: 0 })
+export interface Brain { hold: number; wait: number; had: number }
+export const newBrain = (): Brain => ({ hold: 0, wait: 0, had: 0 })
 
 /** Decides whether a team's single button is held this step. */
 export function think(w: World, team: 0 | 1, sk: Skill, br: Brain, dt: number): boolean {
+  const own = w.ball.held >= 0 && w.players[w.ball.held].team === team
+  br.had = own ? br.had + dt : 0
   if (br.hold > 0) { br.hold -= dt; return true }
   if (br.wait > 0) { br.wait -= dt; return false }
   const f = team === 0 ? 1 : -1
@@ -529,7 +542,7 @@ export function think(w: World, team: 0 | 1, sk: Skill, br: Brain, dt: number): 
     const pressure = w.players.some((q) => q.team !== team && Math.abs(q.x - holder.x) < 1.4)
     const range = w.m.rimY > 4 ? 6.4 : 7.6
     if (holder.fallen > 0) return false
-    if ((dist > 1.6 && dist < range && Math.abs(lean) < 0.35) || (pressure && dist > 1.2 && dist < range + 0.8)) {
+    if ((dist > 1.6 && dist < range && Math.abs(lean) < 0.35) || (pressure && dist > 1.2 && dist < range + 0.8) || br.had > 3) {
       go = r() < sk.aim || pressure
       // arm angle at release sets the arc (see arcFor); about 1.0 rad drops in best, worse players spray it
       const want = (dist < 3.5 ? 1.1 : 1.0) + (r() - 0.5) * (1 - sk.aim) * 1.4
