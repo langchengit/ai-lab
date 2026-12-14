@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Reference: a music-hall playbill. Cream stock, black and red letterpress, wood type headings. */
+.page {
+  --paper: #efe5cf; --ink: #1e1812; --soft: #5b4c3b; --red: #a8321f; --brass: #b0832b; --rule: #a8977a;
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: 'Old Standard TT', Georgia, serif; font-size: 17px; line-height: 1.45;
+  padding: 56px 24px 48px; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.page button, .page input { font: inherit; color: inherit; }
+
+.bill { text-align: center; border-top: 6px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 4px 0 14px; position: relative; }
+.bill::before { content: ''; display: block; border-top: 1px solid var(--ink); margin-bottom: 10px; }
+.top { display: flex; justify-content: center; gap: 0; margin: 0 0 6px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+.top span { padding: 0 16px; }
+.top span + span { border-left: 1px solid var(--ink); }
+.bill h1 { margin: 0; font: 400 clamp(48px, 11vw, 124px)/.92 'Alfa Slab One', serif; letter-spacing: .01em; color: var(--red); text-transform: uppercase; }
+.sub { margin: 8px 0 0; font-style: italic; font-size: clamp(17px, 2.4vw, 22px); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; margin-top: 18px; border: 1px solid var(--ink); }
+.stageWrap { border-right: 1px solid var(--ink); min-width: 0; }
+.stage { position: relative; aspect-ratio: 16 / 11; background: #eadcc0; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; border-bottom: 1px solid var(--ink); }
+.canvas { position: absolute; inset: 0; }
+.canvas canvas { display: block; width: 100%; height: 100%; }
+.hint { position: absolute; left: 0; bottom: 0; margin: 0; padding: 4px 10px; background: var(--ink); color: var(--paper); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-style: italic; }
+.meter { position: absolute; right: 12px; top: 12px; bottom: 40px; width: 14px; border: 1px solid var(--ink); background: var(--paper); pointer-events: none; }
+.meter span { position: absolute; top: -1px; right: 20px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.meter i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); }
+
+.explain { padding: 14px 20px 18px; display: grid; grid-template-columns: 170px 1fr; gap: 4px 20px; }
+.explain h2 { grid-row: span 2; margin: 2px 0 0; font: 400 20px/1.1 'Alfa Slab One', serif; text-transform: uppercase; }
+.explain p { margin: 0; max-width: 62ch; }
+
+.panel { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.tuner { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.gauge { width: 100%; max-width: 240px; margin: 0 auto; display: block; color: var(--ink); }
+.needle { stroke: var(--red); stroke-width: 3; }
+.pivot { fill: var(--ink); }
+.read { display: flex; align-items: baseline; justify-content: center; gap: 14px; font-variant-numeric: tabular-nums; }
+.read b { font: 400 40px/1 'Alfa Slab One', serif; min-width: 3.2ch; text-align: center; }
+.read span { font-size: 15px; color: var(--soft); min-width: 7ch; }
+
+.row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.row button { white-space: nowrap; }
+.bow, .mute { border: 2px solid var(--ink); background: var(--paper); padding: 10px 14px; cursor: pointer; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.page .bow { background: var(--ink); color: var(--paper); }
+.page .bow.on { background: var(--red); border-color: var(--red); }
+.page .mute[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.bow:hover, .mute:hover { border-color: var(--red); }
+
+.field { display: grid; gap: 2px; }
+.field > span { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.field em { font-style: italic; letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.field input[type='range'] { width: 100%; accent-color: var(--red); margin: 4px 0; }
+
+.snap, .group { border: 0; border-top: 1px solid var(--ink); margin: 0; padding: 8px 0 0; min-width: 0; }
+.snap legend, .group legend { padding: 0 8px 0 0; font: 400 15px 'Alfa Slab One', serif; text-transform: uppercase; letter-spacing: .04em; }
+.group { display: grid; gap: 8px; }
+.snap > div { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); margin-top: 4px; }
+.snap label { position: relative; padding: 7px 8px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); cursor: pointer; font-size: 15px; text-align: center; }
+.snap input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.snap label:has(input:focus-visible) { outline: 3px solid var(--red); outline-offset: -3px; }
+.picked { background: var(--ink); color: var(--paper); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; }
+.check input { accent-color: var(--red); width: 16px; height: 16px; margin: 0; }
+
+.keys { width: 100%; border-collapse: collapse; font-size: 15px; }
+.keys caption { text-align: left; font: 400 15px 'Alfa Slab One', serif; text-transform: uppercase; padding: 0 0 4px; border-top: 1px solid var(--ink); padding-top: 8px; }
+.keys th, .keys td { border-top: 1px solid var(--rule); padding: 4px 0; text-align: left; }
+.keys th { font-weight: 700; width: 42%; }
+.range { margin: 0; font-size: 14px; font-style: italic; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .stageWrap { border-right: 0; border-bottom: 1px solid var(--ink); }
+}
+@media (max-width: 560px) {
+  .page { padding: 52px 14px 40px; font-size: 16px; }
+  .top span { padding: 0 8px; letter-spacing: .14em; font-size: 11px; }
+  .stage { aspect-ratio: 1 / 1; }
+  .explain { grid-template-columns: 1fr; padding: 12px 14px 14px; }
+  .explain h2 { grid-row: auto; }
+  .panel { padding: 14px; }
+}

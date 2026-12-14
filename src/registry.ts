@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'musical-saw',
+    title: 'Musical Saw',
+    description: 'Bend and bow a 3D musical saw, with vibrato, hall reverb and a tuning needle.',
+    category: 'Sound',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/musical-saw')),
+  },
+  {
     slug: 'lost-property',
     title: 'Lost Property',
     description: 'Hand in a found object and a deadpan clerk logs it, shelves it and issues a claim ticket.',
