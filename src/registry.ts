@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'contour-model',
+    title: 'Contour Model',
+    description: 'Builds a seeded terrain as a stacked board model and exports its laser-cutting sheet.',
+    category: 'Visual',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/contour-model')),
+  },
+  {
     slug: 'musical-saw',
     title: 'Musical Saw',
     description: 'Bend and bow a 3D musical saw, with vibrato, hall reverb and a tuning needle.',
