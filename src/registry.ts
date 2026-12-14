@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'regex-bench',
+    title: 'Regex Bench',
+    description: 'Tests JavaScript regex with live matches, capture groups, replace and a plain reading.',
+    category: 'Tools',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/regex-bench')),
+  },
+  {
     slug: 'snow-depth-league',
     title: 'Snow Depth League',
     description: 'Ranks 11 ski towns by modelled snow depth on a chosen day, with every season since 1950.',
