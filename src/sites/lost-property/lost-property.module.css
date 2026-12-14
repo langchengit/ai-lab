@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Barlow+Condensed:wght@500;600;700&display=swap');
+
+/* Reference: a 1950s municipal transit lost property office. Buff ledger stock, blue ruling,
+   a red margin line, red rubber stamps, typewritten entries and enamel signage. */
+.page {
+  --buff: #f1e8d0; --stock: #f8f2e2; --ink: #24201a; --soft: #5e5446; --rule: #8fa8bf; --faint: #c9d4dc;
+  --red: #b8322a; --green: #2f4a3a; --wood: #6b4226;
+  min-height: 100vh; background: var(--buff); color: var(--ink);
+  font-family: 'Special Elite', 'Courier New', monospace; font-size: 15px; line-height: 1.45;
+  padding: 0 24px 40px; max-width: 1280px; margin: 0 auto; box-sizing: border-box;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.page button, .page input, .page select { font: inherit; color: inherit; }
+
+/* Masthead */
+.mast { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 60px 0 16px; border-bottom: 4px solid var(--green); }
+.kicker { grid-column: 1 / -1; margin: 0; font: 600 14px 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.kicker span { color: var(--soft); margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--soft); }
+.mast h1 { margin: 0; font: 700 clamp(48px, 9vw, 104px)/.88 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .01em; color: var(--green); }
+.hours { align-self: end; display: grid; justify-items: end; font: 500 15px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; border: 2px solid var(--green); padding: 6px 10px; color: var(--green); }
+.hours b { font-size: 26px; font-weight: 700; background: var(--green); color: var(--stock); padding: 0 8px; margin-bottom: 4px; }
+.lede { grid-column: 1 / -1; margin: 6px 0 0; max-width: 680px; color: var(--soft); }
+
+/* Desk */
+.desk { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+.left { display: grid; gap: 22px; }
+
+.form { background: var(--stock); border: 1px solid var(--ink); border-left: 3px double var(--red); padding: 14px 16px 16px; }
+.formNo { margin: 0 0 12px; display: flex; justify-content: space-between; gap: 8px; font: 600 13px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.formNo span { color: var(--soft); }
+.field { display: grid; gap: 2px; margin-bottom: 14px; }
+.field span { font: 600 13px 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.field input, .field select {
+  width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: 6px 2px; font-size: 18px;
+  border-radius:0; appearance: none;
+}
+.field select { cursor: pointer; padding-right: 22px;
+  background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 8px center / 7px 7px no-repeat; }
+.field input::placeholder { color: #a69c88; }
+.field input:focus-visible, .field select:focus-visible { outline: none; border-bottom: 2px solid var(--red); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+.stampBtn {
+  border: 3px solid var(--red); background: transparent; color: var(--red); padding: 6px 16px 5px; cursor: pointer;
+  font: 700 20px 'Barlow Condensed', sans-serif !important; letter-spacing: .12em; text-transform: uppercase;
+}
+.stampBtn:hover:not(:disabled) { background: var(--red); color: var(--stock); }
+.stampBtn:disabled { opacity: .45; cursor: not-allowed; }
+.plain { border: 1px solid var(--ink); background: var(--stock); padding: 6px 12px; cursor: pointer; font-size: 14px; }
+.plain:hover { background: var(--ink); color: var(--stock); }
+
+/* Claim ticket */
+.ticketArea { min-width: 0; }
+.ticket { display: grid; grid-template-columns: 96px 1fr; background: #f4dfa8; border: 1px solid var(--ink); position: relative; }
+.stub { position: relative; padding: 10px 10px 10px 10px; border-right: 2px dashed var(--ink); display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.25; word-break: break-word; }
+.stub b { font-size: 13px; color: var(--red); word-break: normal; }
+.stub::before, .stub::after { content: ''; position: absolute; right: -9px; width: 16px; height: 16px; border-radius:50%; background: var(--buff); border: 1px solid var(--ink); }
+.stub::before { top: -9px; }
+.stub::after { bottom: -9px; }
+.small { font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.main { position: relative; padding: 12px 14px 12px 16px; min-width: 0; overflow: hidden; }
+.tHead { margin: 0; font: 700 14px/1.15 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.tHead span { font-weight: 500; color: var(--soft); }
+.tTitle { margin: 8px 0 8px; padding: 4px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font: 600 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.tTitle b { font-family: 'Special Elite', monospace; color: var(--red); letter-spacing: 0; }
+.tFields { margin: 0; display: grid; gap: 0; }
+.tFields div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; border-bottom: 1px dotted var(--soft); padding: 3px 0; }
+.tFields dt { font: 600 12px/1.6 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.tFields dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.fine { margin: 8px 0 0; font-size: 11px; line-height: 1.35; color: var(--soft); max-width: calc(100% - 128px); min-height: 44px; }
+.stamp {
+  position: absolute; right: 12px; bottom: 14px; transform: rotate(-11deg); border: 3px solid var(--red); color: var(--red);
+  padding: 2px 8px 3px; display: grid; justify-items: center; opacity: .82; pointer-events: none; mix-blend-mode: multiply;
+  font: 700 22px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase;
+}
+.stamp small { font: 12px 'Special Elite', monospace; letter-spacing: 0; text-transform: none; border-top: 1px solid var(--red); margin-top: 2px; padding-top: 1px; }
+.tActions { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.none { margin: 0; padding: 14px 16px; border: 1px dashed var(--soft); color: var(--soft); }
+
+/* Room */
+.room { margin: 0; border: 1px solid var(--ink); background: #e4d8bc; position: sticky; top: 12px; }
+.canvas { position: relative; aspect-ratio: 16 / 11; }
+.canvas canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.room figcaption { padding: 6px 10px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--soft); background: var(--stock); }
+
+/* Ledger */
+.ledger { margin-top: 32px; background: var(--stock); border: 1px solid var(--ink); padding: 0 0 12px; }
+.ledgerHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px 8px; border-bottom: 3px double var(--ink); }
+.ledgerHead h2 { margin: 0; font: 700 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--green); }
+.ledgerHead span { color: var(--soft); font-size: 13px; }
+.empty { margin: 0; padding: 16px 14px 4px 56px; color: var(--soft); border-left: 0; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); padding: 8px 10px 4px; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+.table td { padding: 7px 10px; border-bottom: 1px solid var(--rule); border-left: 1px solid var(--faint); vertical-align: top; }
+.table td:first-child, .table th:first-child { border-left: 0; padding-left: 14px; }
+.table td:nth-child(2), .table th:nth-child(2) { border-right: 2px solid var(--red); }
+.table td:nth-child(2) { border-right: 2px solid var(--red); white-space: nowrap; }
+.art { font-weight: 400; color: var(--ink); }
+.remark { color: #2c3a66; min-width: 220px; }
+.sel td { background: #f4e5b6; }
+.refBtn { justify-self: start; border: 0; background: none; padding: 0; cursor: pointer; color: var(--red); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.writeOff { margin: 12px 14px 0; border: 0; background: none; padding: 0; color: var(--soft); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.writeOff:hover { color: var(--red); }
+
+.foot { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--soft); font-size: 12px; color: var(--soft); }
+
+@media (max-width: 860px) {
+  .desk { grid-template-columns: 1fr; }
+  .room { position: static; order: -1; }
+  .left { order: 0; }
+  .desk > .room { grid-row: 2; }
+  .canvas { aspect-ratio: 1 / 1; }
+}
+
+@media (max-width: 760px) {
+  .page { padding: 0 16px 32px; }
+  .mast { grid-template-columns: 1fr; padding-top: 52px; }
+  .hours { justify-items: start; grid-auto-flow: column; align-items: center; gap: 10px; }
+  .hours b { margin: 0; font-size: 22px; }
+  .hours span { white-space: nowrap; font-size: 13px; }
+  .kicker span { display: block; margin: 0; padding: 0; border: 0; }
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { border-bottom: 1px solid var(--ink); padding: 8px 14px; }
+  .table td { border: 0 !important; padding: 2px 0 !important; display: grid; grid-template-columns: 92px 1fr; gap: 8px; white-space: normal !important; min-width: 0; }
+  .table td::before { content: attr(data-l); font: 600 12px/1.7 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+}
+
+@media (max-width: 400px) {
+  .ticket { grid-template-columns: 74px 1fr; }
+  .stub { font-size: 11px; padding: 10px 8px; }
+  .stub b { font-size: 12px; }
+  .fine { max-width: calc(100% - 96px); }
+  .tFields div { grid-template-columns: 76px 1fr; }
+  .stamp { font-size: 18px; right: 6px; }
+}
+
+@media print {
+  :global(body) * { visibility: hidden; }
+  .ticket, .ticket * { visibility: visible; }
+  .ticket { position: absolute; left: 0; top: 0; width: 15cm; }
+  .stub::before, .stub::after { background: #fff; }
+}

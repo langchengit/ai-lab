@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lost-property',
+    title: 'Lost Property',
+    description: 'Hand in a found object and a deadpan clerk logs it, shelves it and issues a claim ticket.',
+    category: 'Fun',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/lost-property')),
+  },
+  {
     slug: 'floppy-hoops',
     title: 'Floppy Hoops',
     description: 'One-button floppy basketball: 14 games, a new court twist each point, two players.',
