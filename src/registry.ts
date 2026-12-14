@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'science-week',
+    title: 'Science This Week',
+    description: 'Summaries of eight science stories from 7 to 11 December 2026, with links to every source.',
+    category: 'News',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/science-week')),
+  },
+  {
     slug: 'contour-model',
     title: 'Contour Model',
     description: 'Builds a seeded terrain as a stacked board model and exports its laser-cutting sheet.',
