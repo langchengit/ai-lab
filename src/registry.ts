@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'meeting-meter',
+    title: 'Meeting Meter',
+    description: 'Runs a taxi meter on a meeting\'s cost from each attendee\'s pay, then prints a receipt.',
+    category: 'Tools',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/meeting-meter')),
+  },
+  {
     slug: 'regex-bench',
     title: 'Regex Bench',
     description: 'Tests JavaScript regex with live matches, capture groups, replace and a plain reading.',
