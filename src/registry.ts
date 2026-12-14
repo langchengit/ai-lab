@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'murmuration',
+    title: 'Murmuration',
+    description: 'Starlings flock over a winter field by watching their seven nearest neighbours.',
+    category: 'Simulations',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/murmuration')),
+  },
+  {
     slug: 'signal-flags',
     title: 'Signal Flags',
     description: 'Draws all 40 maritime signal flags with meanings, a hoist builder and a quiz.',

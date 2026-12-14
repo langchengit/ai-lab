@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* Reference: a hand-coloured natural history plate in an old ornithology field guide. */
+.page {
+  --paper: #efe8d8; --ink: #2a2118; --sepia: #6b5338; --rule: #b4a283; --red: #8f3420; --tint: #e5dcc7;
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.45;
+  padding: 0 28px 56px; max-width: 1280px; margin: 0 auto; box-sizing: border-box;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.page button, .page input { font: inherit; color: inherit; }
+.page a { color: var(--red); text-underline-offset: 3px; }
+.page h2 { margin: 0 0 10px; font: 400 13px 'EB Garamond', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--sepia); border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+
+.head { padding: 64px 0 18px; text-align: center; border-bottom: 1px solid var(--ink); }
+.kicker { margin: 0; font: italic 400 15px 'IM Fell English', serif; color: var(--sepia); letter-spacing: .06em; }
+.kicker span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--rule); font-style: normal; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; }
+.head h1 { margin: 4px 0 8px; font: 400 clamp(44px, 8vw, 84px)/1 'IM Fell English', serif; letter-spacing: .01em; }
+.lede { margin: 0 auto; max-width: 640px; font-style: italic; color: var(--sepia); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; margin-top: 26px; align-items: start; }
+
+.plate { margin: 0; padding: 8px; border: 1px solid var(--ink); outline: 1px solid var(--rule); outline-offset: 4px; background: var(--paper); }
+.view { position: relative; aspect-ratio: 16 / 10; background: #e6d7bb; overflow: hidden; }
+.view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.steer canvas { cursor: crosshair; touch-action: none; }
+.fail, .calm { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; margin: 0; padding: 8px 10px; background: var(--paper); border: 1px solid var(--ink); font-size: 15px; }
+.plate figcaption { padding: 10px 4px 2px; font-size: 15px; color: var(--sepia); text-align: center; }
+.plate figcaption b { font-weight: 400; font-family: 'IM Fell English', serif; color: var(--ink); margin-right: 4px; }
+
+.side { display: grid; gap: 22px; }
+.census dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+.census dl div { padding: 6px 0 7px; border-bottom: 1px solid var(--rule); }
+.census dl div:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: 10px; }
+.census dl div:nth-child(even) { padding-left: 12px; }
+.census dt { font-size: 13px; font-style: italic; color: var(--sepia); }
+.census dd { margin: 0; font: 500 26px/1.1 'EB Garamond', serif; font-variant-numeric: lining-nums tabular-nums; }
+.small { margin: 8px 0 0; font-size: 14px; color: var(--sepia); font-style: italic; }
+
+.controls { display: grid; gap: 12px; }
+.controls h2 { margin-bottom: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+.page button { border: 1px solid var(--ink); background: transparent; padding: 5px 11px; cursor: pointer; font-size: 15px; }
+.page button:hover { background: var(--tint); }
+.page .primary { background: var(--ink); color: var(--paper); min-width: 72px; }
+.page .primary:hover { background: var(--sepia); }
+.seg { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.seg legend { float: left; width: 64px; padding: 0; font-style: italic; color: var(--sepia); font-size: 15px; }
+.seg button { margin-left: -1px; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font-size: 15px; }
+.slider output { font-variant-numeric: lining-nums tabular-nums; color: var(--sepia); }
+.slider input { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--ink); }
+
+.model { margin-top: 34px; border-top: 1px solid var(--ink); padding-top: 18px; max-width: 820px; }
+.model ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.model li::marker { font-family: 'IM Fell English', serif; color: var(--sepia); }
+.model b { font-weight: 600; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .page { padding: 0 16px 40px; }
+  .side { grid-template-columns: 1fr; }
+  .view { aspect-ratio: 4 / 5; }
+  .plate { padding: 5px; }
+}
