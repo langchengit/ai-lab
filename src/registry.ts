@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'snow-depth-league',
+    title: 'Snow Depth League',
+    description: 'Ranks 11 ski towns by modelled snow depth on a chosen day, with every season since 1950.',
+    category: 'Analysis',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/snow-depth-league')),
+  },
+  {
     slug: 'murmuration',
     title: 'Murmuration',
     description: 'Starlings flock over a winter field by watching their seven nearest neighbours.',
