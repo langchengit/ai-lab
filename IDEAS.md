@@ -18,8 +18,11 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Snowplough Night**: clear a low-poly town's streets before the morning rush while snow keeps falling; plough routes as a planning puzzle with a live clock.
 - **Kite Line**: fly a kite on a 3D hillside in real gusty wind physics, dodging trees and threading it through rings.
 
+- **Plumb Line hook** (built 2026-12-14): a rhythm game where the beat is the trowel. A late brick lands past its mark, the next course is bedded on it, so a sloppy song leaves a leaning wall that has to survive a gust; you play early on purpose to pull it back.
+- **Night Ferry Purser**: a stealth game on a low-poly car ferry at night. You are a stowaway moving between cabins while the purser's torch sweeps the corridors; engine noise masks footsteps only when the ship rolls.
+- **Sheepdog Trials**: herd a flock with a single whistle that has four pitches (come by, away, walk up, lie down); the sheep run flocking rules, and courses are scored like real trials.
+
 ## Analysis (real public data only; cite the source on the page)
-- **Snow depth league**: daily snow depth for a set of mountain towns from the Open-Meteo archive, ranked week by week since 1950.
 - **Tide tables**: NOAA CO-OPS tide predictions for any US station, drawn as a year of high and low water.
 - **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
@@ -32,24 +35,31 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
-- **Bird flocking over a field**: boids with a hawk you steer, showing how the flock splits and rejoins.
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 - **Sand dunes**: wind moves slabs of sand on a 3D grid until dunes form, split and march downwind.
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
-- **Meeting cost timer**: enter the headcount and rough salaries to see the cost tick up.
-- **Regex workbench**: test cases, a plain-English explanation and a cheat sheet.
+- **Grout and tile calculator**: tile count, waste, grout volume and a drawn layout for any room shape.
+- **Time zone meeting finder**: pick cities and see the working-hour overlap on one ruled strip.
 - **Typing tester**: uses passages from real books.
 
 ## Visual / Sound / Fun
-- **Musical saw**: bend a 3D saw blade and bow it; pitch follows the bend, with vibrato from a slider.
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
-- **Lost property office**: hand in an object and the clerk shelves it in a 3D room of other people's lost things.
 
 ## Done
+- plumb-line (Games): a rhythm game where late bricks make the wall lean and the next course sits on them
+- meeting-meter (Tools)
+- regex-bench (Tools)
+- snow-depth-league (Analysis)
+- murmuration (Simulations)
+- signal-flags (Resources)
+- science-week (News)
+- contour-model (Visual)
+- musical-saw (Sound)
+- lost-property (Fun)
 - floppy-hoops (Games): one button drives a floppy two-player team; a new court rule every point
 - roadbook-rally (Games): a co-driver reads pace notes aloud while the HUD is a printed roadbook
 - tide-ferry (Games)
