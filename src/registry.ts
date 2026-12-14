@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'signal-flags',
+    title: 'Signal Flags',
+    description: 'Draws all 40 maritime signal flags with meanings, a hoist builder and a quiz.',
+    category: 'Resources',
+    date: '2026-12-14',
+    component: lazy(() => import('./sites/signal-flags')),
+  },
+  {
     slug: 'science-week',
     title: 'Science This Week',
     description: 'Summaries of eight science stories from 7 to 11 December 2026, with links to every source.',
