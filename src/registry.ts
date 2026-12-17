@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sandwich-section',
+    title: 'Sandwich Section',
+    description: 'Draws your sandwich as an engineering cross-section, then bite-tests it for slips.',
+    category: 'Fun',
+    date: '2026-12-17',
+    component: lazy(() => import('./sites/sandwich-section')),
+  },
+  {
     slug: 'strip-box',
     title: 'Strip Box',
     description: 'A music box you program by punching a paper strip, played by a motor or a crank you turn.',
