@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'come-by',
+    title: 'Come By',
+    description: 'Work a flock through gates and into a pen with four whistles. 14 courses and a daily one.',
+    category: 'Games',
+    date: '2026-12-17',
+    component: lazy(() => import('./sites/come-by')),
+  },
+  {
     slug: 'plumb-line',
     title: 'Plumb Line',
     description: 'Lay brick walls to a beat. Late bricks make the wall lean. 14 walls and a daily wall.',

@@ -20,7 +20,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 - **Plumb Line hook** (built 2026-12-14): a rhythm game where the beat is the trowel. A late brick lands past its mark, the next course is bedded on it, so a sloppy song leaves a leaning wall that has to survive a gust; you play early on purpose to pull it back.
 - **Night Ferry Purser**: a stealth game on a low-poly car ferry at night. You are a stowaway moving between cabins while the purser's torch sweeps the corridors; engine noise masks footsteps only when the ship rolls.
-- **Sheepdog Trials**: herd a flock with a single whistle that has four pitches (come by, away, walk up, lie down); the sheep run flocking rules, and courses are scored like real trials.
+- **Come By hook** (built 2026-12-17): you never touch the dog or the sheep. Four whistles steer a dog that obeys a beat late, the flock runs on flocking rules, and the score sheet is a trial judge's: gates, splits and the pen.
+- **Quarry Signal**: a party game for two on one keyboard. One player is a blaster who can only see the fuse timer; the other sees the quarry floor and calls the shot with a horn code.
+- **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
 ## Analysis (real public data only; cite the source on the page)
 - **Tide tables**: NOAA CO-OPS tide predictions for any US station, drawn as a year of high and low water.
@@ -37,7 +39,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 ## Simulations
 - **Crowd evacuation**: draw exits and obstacles, then watch the flow and the bottlenecks.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
-- **Sand dunes**: wind moves slabs of sand on a 3D grid until dunes form, split and march downwind.
+- **Tidal bore**: a river mouth in 3D where a rising tide steepens into a travelling wave; channel width and depth sliders.
 - **Orrery**: the solar system to scale (with a toggle for when scale makes it useless), with real orbital elements.
 
 ## Tools
@@ -48,8 +50,15 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 ## Visual / Sound / Fun
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
+- **Fold a map**: try to refold a road map along its real crease pattern; a fun page about why it never goes back.
+- **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- come-by (Games): four whistles steer a dog that works the flock for you, a beat late
+- dune-field (Simulations)
+- sidewall (Resources)
+- strip-box (Sound)
+- sandwich-section (Fun)
 - plumb-line (Games): a rhythm game where late bricks make the wall lean and the next course sits on them
 - meeting-meter (Tools)
 - regex-bench (Tools)
