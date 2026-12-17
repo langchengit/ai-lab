@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sidewall',
+    title: 'Sidewall',
+    description: 'Reads a tyre size code back to you, with load and speed tables, date codes and size swaps.',
+    category: 'Resources',
+    date: '2026-12-17',
+    component: lazy(() => import('./sites/sidewall')),
+  },
+  {
     slug: 'dune-field',
     title: 'Dune Field',
     description: 'Grows sand dunes in 3D from Werner\'s slab model, with controls for sand supply and wind.',

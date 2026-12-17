@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a 1960s tyre dealer's service manual. Newsprint, black rubber, one yellow for the moulded lettering. */
+.page { --paper: #f1ede2; --ink: #151515; --rubber: #232323; --yellow: #e0a81e; --mark: #c2410c; --dim: #625e55; --rule: #c9c2b2;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px;
+  padding: 56px 16px 40px; }
+.head, .inputs, .block, .foot, .bad { max-width: 980px; margin-left: auto; margin-right: auto; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mark); }
+.title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(64px, 14vw, 128px); line-height: .85; margin: 4px 0 8px; text-transform: uppercase; letter-spacing: -.01em; }
+.lede { max-width: 62ch; margin: 0 0 20px; line-height: 1.55; border-top: 3px solid var(--ink); padding-top: 10px; }
+
+.inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.field input { font: inherit; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .03em; padding: 6px 10px;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); width: 100%; box-sizing: border-box; text-transform: uppercase; }
+.field input[aria-invalid='true'] { border-color: var(--mark); }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.examples { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.examples span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-right: 4px; }
+.examples button { font: inherit; font-size: 12px; background: none; color: var(--ink); border: 1px solid var(--ink); padding: 5px 8px; cursor: pointer; }
+.examples button:hover, .examples button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.tyre { margin: 18px -16px 0; background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.tyre svg { display: block; width: 100%; height: auto; max-height: 340px; }
+.rubber { fill: var(--rubber); }
+.rim { fill: #b9b4a8; stroke: var(--ink); stroke-width: 2; }
+.tread { stroke: #3a3a3a; stroke-width: 6; }
+.mould { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 58px; letter-spacing: 4px; fill: var(--yellow); }
+.mould[data-ok='0'] { fill: #8a8378; }
+.mouldSmall { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 3px; fill: #8f8a80; }
+
+.block { margin-top: 28px; }
+.h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; text-transform: uppercase; margin: 0 0 8px; border-bottom: 3px solid var(--ink); padding-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.p { line-height: 1.6; max-width: 70ch; margin: 0 0 10px; }
+.bad { color: var(--mark); margin-top: 20px; line-height: 1.5; }
+.num { display: inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align: center; background: var(--ink); color: var(--yellow); font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; margin-right: 6px; }
+
+.decode { width: 100%; border-collapse: collapse; }
+.decode th, .decode td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.decode th { font-weight: 600; white-space: nowrap; width: 1%; }
+.decode .val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; white-space: nowrap; width: 1%; padding-right: 18px; line-height: 1.1; }
+.figs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0 0; border: 2px solid var(--ink); }
+.figs div { padding: 8px 10px; border-right: 1px solid var(--ink); }
+.figs div:last-child { border-right: 0; }
+.figs dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.figs dd { margin: 2px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; }
+.block .field { max-width: 360px; margin-bottom: 4px; }
+
+.marks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; }
+.marks div { border-bottom: 1px solid var(--rule); padding: 8px 0; }
+.marks dt { font-weight: 600; }
+.marks dd { margin: 2px 0 0; line-height: 1.5; color: #333; }
+
+.loadGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.li { display: flex; justify-content: space-between; padding: 4px 8px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.li span:first-child { font-weight: 600; }
+.li[data-on='1'], .speed tr[data-on='1'] td { background: var(--yellow); }
+.speed { border-collapse: collapse; min-width: 280px; font-variant-numeric: tabular-nums; }
+.speed th, .speed td { border: 1px solid var(--ink); padding: 4px 14px; text-align: right; }
+.speed th { background: var(--ink); color: var(--paper); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.speed td:first-child { text-align: center; font-weight: 600; }
+.foot { margin-top: 32px; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 12px; color: var(--dim); }
+
+@media (min-width: 760px) { .speed { float: none; } }
+@media (max-width: 680px) {
+  .inputs { grid-template-columns: 1fr; }
+  .decode tr { display: grid; grid-template-columns: auto 1fr; }
+  .decode td:last-child { grid-column: 1 / -1; padding-top: 0; }
+  .decode th, .decode .val { width: auto; border-bottom: 0; }
+  .figs { grid-template-columns: 1fr 1fr; }
+  .figs div:nth-child(2) { border-right: 0; }
+  .figs div:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+  .marks { grid-template-columns: 1fr; }
+  .mould { font-size: 64px; }
+}
