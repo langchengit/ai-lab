@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap');
+
+/* Reference: a plate from a 1940s physical geography monograph. Cream stock, sepia ink, one rust accent. */
+.page { --paper: #efe7d6; --ink: #1f1a14; --rust: #9c4a1e; --dim: #6c604f; --rule: #cbbd9f;
+  position: fixed; inset: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans Condensed', system-ui, sans-serif;
+  display: grid; grid-template-columns: 1fr 340px; }
+.stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; }
+.stage canvas { display: block; }
+.panel { border-left: 1px solid var(--ink); padding: 56px 20px 20px; overflow-y: auto; background: var(--paper); }
+.plate { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+.title { font-family: 'Spectral', serif; font-weight: 800; font-size: 44px; line-height: 1; margin: 4px 0 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.lede { font-family: 'Spectral', serif; font-size: 16px; line-height: 1.45; margin: 0 0 16px; }
+.group { border: 0; padding: 0; margin: 0 0 12px; }
+.group legend, .row > span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 0; margin-bottom: 6px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); }
+.seg button, .actions button { font: inherit; font-size: 13px; background: var(--paper); color: var(--ink); border: 0; border-right: 1px solid var(--ink); padding: 8px 4px; min-height: 38px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.seg button:hover:not([aria-pressed='true']), .actions button:hover { background: #e2d7bf; }
+.note { font-family: 'Spectral', serif; font-style: italic; font-size: 14px; line-height: 1.4; margin: 8px 0 0; color: var(--dim); min-height: 3.6em; }
+.row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; margin: 0 0 12px; }
+.row > span { grid-column: 1 / -1; margin: 0; }
+.row input { width: 100%; accent-color: var(--rust); }
+.row output { font-variant-numeric: tabular-nums; font-size: 13px; min-width: 72px; text-align: right; }
+.actions { display: flex; border: 1px solid var(--ink); margin: 4px 0 16px; }
+.actions button { flex: 1; }
+.actions button:last-child { border-right: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 18px; border-top: 1px solid var(--ink); }
+.stats div { border-bottom: 1px solid var(--rule); padding: 6px 0; }
+.stats dt { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.stats dd { margin: 0; font-family: 'Spectral', serif; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
+.h2 { font-family: 'Spectral', serif; font-weight: 600; font-size: 20px; margin: 0 0 6px; }
+.rules { margin: 0 0 12px; padding-left: 20px; font-family: 'Spectral', serif; font-size: 14px; line-height: 1.45; }
+.rules li { margin-bottom: 4px; }
+.small { font-size: 12px; line-height: 1.5; color: var(--dim); margin: 0; }
+.small a { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .page { position: static; min-height: 100vh; display: block; }
+  .stage { height: 62vh; }
+  .panel { border-left: 0; border-top: 1px solid var(--ink); padding: 18px 16px 24px; }
+  .title { font-size: 36px; }
+}

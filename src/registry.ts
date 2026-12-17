@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'dune-field',
+    title: 'Dune Field',
+    description: 'Grows sand dunes in 3D from Werner\'s slab model, with controls for sand supply and wind.',
+    category: 'Simulations',
+    date: '2026-12-17',
+    component: lazy(() => import('./sites/dune-field')),
+  },
+  {
     slug: 'come-by',
     title: 'Come By',
     description: 'Work a flock through gates and into a pen with four whistles. 14 courses and a daily one.',
