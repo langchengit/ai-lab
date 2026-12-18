@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'overlap',
+    title: 'Overlap',
+    description: 'Lines up working hours in up to eight cities and ranks the best times to meet.',
+    category: 'Tools',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/overlap')),
+  },
+  {
     slug: 'keeling-sawtooth',
     title: 'Keeling Sawtooth',
     description: 'Charts the Mauna Loa CO2 record, its yearly seasonal swing and its growth rate by year.',
