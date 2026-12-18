@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'wire-gauge',
+    title: 'Wire Gauge',
+    description: 'Works out each AWG size from its formula, drawn at true size, with voltage drop.',
+    category: 'Resources',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/wire-gauge')),
+  },
+  {
     slug: 'climate-week-51',
     title: 'Climate and energy, week 51',
     description: 'Seven climate and energy stories from 13 to 18 December 2026, each linked to its sources.',
