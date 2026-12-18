@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lathe-plate',
+    title: 'Lathe Plate',
+    description: 'Generates a catalogue plate of nine turned vessels you can open, spin and reshape.',
+    category: 'Visual',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/lathe-plate')),
+  },
+  {
     slug: 'endless-stair',
     title: 'Endless Stair',
     description: 'Plays Shepard tones and the Risset glissando, a pitch that seems to rise forever.',
