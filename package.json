@@ -18,7 +18,8 @@
     "solve:rally": "node --experimental-strip-types scripts/solve-rally.ts",
     "solve:hoops": "node --experimental-strip-types scripts/solve-hoops.ts",
     "solve:plumb": "node --experimental-strip-types scripts/solve-plumb.ts",
-    "solve:comeby": "node --experimental-strip-types scripts/solve-comeby.ts"
+    "solve:comeby": "node --experimental-strip-types scripts/solve-comeby.ts",
+    "solve:crossing": "node --experimental-strip-types scripts/solve-crossing.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

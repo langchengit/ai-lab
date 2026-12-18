@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'night-crossing',
+    title: 'Night Crossing',
+    description: 'Stow away on a night ferry and move when the hull creaks. 14 decks and a nightly run.',
+    category: 'Games',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/night-crossing')),
+  },
+  {
     slug: 'overlap',
     title: 'Overlap',
     description: 'Lines up working hours in up to eight cities and ranks the best times to meet.',
