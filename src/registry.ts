@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'endless-stair',
+    title: 'Endless Stair',
+    description: 'Plays Shepard tones and the Risset glissando, a pitch that seems to rise forever.',
+    category: 'Sound',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/endless-stair')),
+  },
+  {
     slug: 'home-waters',
     title: 'Home Waters',
     description: 'Reads out a coastal-style sea area forecast for the rooms of your house, new each day.',
