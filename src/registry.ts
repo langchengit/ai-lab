@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'home-waters',
+    title: 'Home Waters',
+    description: 'Reads out a coastal-style sea area forecast for the rooms of your house, new each day.',
+    category: 'Fun',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/home-waters')),
+  },
+  {
     slug: 'sandwich-section',
     title: 'Sandwich Section',
     description: 'Draws your sandwich as an engineering cross-section, then bite-tests it for slips.',
