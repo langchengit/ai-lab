@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'climate-week-51',
+    title: 'Climate and energy, week 51',
+    description: 'Seven climate and energy stories from 13 to 18 December 2026, each linked to its sources.',
+    category: 'News',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/climate-week-51')),
+  },
+  {
     slug: 'lathe-plate',
     title: 'Lathe Plate',
     description: 'Generates a catalogue plate of nine turned vessels you can open, spin and reshape.',
