@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'henry-hub',
+    title: 'Henry Hub',
+    description: 'Charts every daily US natural gas spot price since 1997, with seasons and volatility.',
+    category: 'Analysis',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/henry-hub')),
+  },
+  {
     slug: 'brass-orrery',
     title: 'Brass Orrery',
     description: 'Places the planets on a 3D brass orrery for any date from 1800 to 2050, from JPL elements.',
