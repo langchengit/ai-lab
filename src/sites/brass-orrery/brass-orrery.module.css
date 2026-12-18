@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;600&display=swap');
+
+/* Reference: an 18th-century brass orrery photographed on a dark walnut plinth, captioned like an engraved astronomical plate. */
+.page { --ground: #17110b; --paper: #e9dcc0; --dim: #b3a07e; --brass: #d0a24f; --rule: #4a3a26; --hover: #2a2016;
+  position: fixed; inset: 0; background: var(--ground); color: var(--paper);
+  font-family: 'EB Garamond', Georgia, serif; display: grid; grid-template-columns: 1fr 380px; }
+.stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; }
+.gl { position: absolute; inset: 0; }
+.gl canvas { display: block; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px;
+  color: var(--paper); white-space: nowrap; padding: 0 2px; }
+.eqTag { color: var(--brass); font-style: normal; font-size: 13px; letter-spacing: .04em; }
+.nogl { position: absolute; top: 60px; left: 20px; right: 20px; margin: 0; font-style: italic; }
+.caption { position: absolute; left: 20px; bottom: 16px; right: 20px; display: flex; flex-direction: column; gap: 2px;
+  pointer-events: none; border-top: 1px solid var(--rule); padding-top: 8px; max-width: 520px; }
+.capSmall { font-size: 13px; color: var(--dim); font-style: italic; }
+.capDate { font-family: 'IM Fell English', serif; font-size: 34px; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+
+.panel { border-left: 1px solid var(--rule); padding: 56px 22px 24px; overflow-y: auto; background: #1d160e; }
+.plate { margin: 0; font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: var(--brass); }
+.title { font-family: 'IM Fell English', serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: .01em;
+  margin: 2px 0 10px; padding-bottom: 10px; border-bottom: 3px double var(--brass); }
+.lede { font-size: 17px; line-height: 1.4; margin: 0 0 18px; }
+.cap { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim);
+  padding: 0; margin: 0 0 6px; font-weight: 400; text-align: left; }
+.group { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.dateRow { display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--brass); }
+.dateRow input { font: inherit; font-size: 16px; background: transparent; color: var(--paper); border: 0;
+  border-right: 1px solid var(--brass); padding: 6px 8px; min-height: 38px; color-scheme: dark; min-width: 0; }
+button { font: inherit; font-size: 15px; background: transparent; color: var(--paper); border: 0; cursor: pointer; min-height: 38px; padding: 6px 12px; }
+button:hover { background: var(--hover); }
+button[aria-pressed='true'] { background: var(--brass); color: #17110b; }
+.scrub { width: 100%; margin: 12px 0 0; accent-color: var(--brass); }
+.scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); font-variant-numeric: lining-nums; }
+.seg7, .seg2 { display: grid; border: 1px solid var(--brass); }
+.seg7 { grid-template-columns: repeat(7, 1fr); }
+.seg2 { grid-template-columns: 1fr 1fr; }
+.seg7 button, .seg2 button { border-right: 1px solid var(--brass); padding: 6px 2px; font-size: 14px; }
+.seg7 button:last-child, .seg2 button:last-child { border-right: 0; }
+.checks { border: 0; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.checks legend { grid-column: 1 / -1; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 28px; cursor: pointer; }
+.checks input { accent-color: var(--brass); width: 16px; height: 16px; margin: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; font-size: 15px; margin: 0; }
+.table th, .table td { padding: 4px 0 4px 10px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.table thead th { font-size: 12px; color: var(--dim); font-style: italic; border-bottom: 1px solid var(--brass); }
+.table th:first-child { text-align: left; padding-left: 0; }
+.table tbody th { font-family: 'IM Fell English', serif; }
+.small { font-size: 13px; font-style: italic; color: var(--dim); margin: 6px 0 18px; }
+.model { border-top: 1px solid var(--brass); padding-top: 10px; margin: 0 0 16px; }
+.model h2 { margin-bottom: 6px; }
+.model p { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.source { font-size: 14px; line-height: 1.4; color: var(--dim); margin: 0; border-top: 1px solid var(--rule); padding-top: 10px; }
+.source a { color: var(--brass); }
+
+@media (max-width: 860px) {
+  .page { position: static; min-height: 100vh; display: block; }
+  .stage { height: 64vh; min-height: 360px; }
+  .panel { border-left: 0; border-top: 1px solid var(--rule); padding: 18px 16px 28px; }
+  .title { font-size: 38px; }
+  .capDate { font-size: 26px; }
+  .caption { left: 16px; right: 16px; bottom: 10px; }
+}

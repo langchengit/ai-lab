@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'brass-orrery',
+    title: 'Brass Orrery',
+    description: 'Places the planets on a 3D brass orrery for any date from 1800 to 2050, from JPL elements.',
+    category: 'Simulations',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/brass-orrery')),
+  },
+  {
     slug: 'wire-gauge',
     title: 'Wire Gauge',
     description: 'Works out each AWG size from its formula, drawn at true size, with voltage drop.',
