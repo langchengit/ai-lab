@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'keeling-sawtooth',
+    title: 'Keeling Sawtooth',
+    description: 'Charts the Mauna Loa CO2 record, its yearly seasonal swing and its growth rate by year.',
+    category: 'Analysis',
+    date: '2026-12-18',
+    component: lazy(() => import('./sites/keeling-sawtooth')),
+  },
+  {
     slug: 'henry-hub',
     title: 'Henry Hub',
     description: 'Charts every daily US natural gas spot price since 1997, with seasons and volatility.',
