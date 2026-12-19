@@ -19,7 +19,8 @@
     "solve:hoops": "node --experimental-strip-types scripts/solve-hoops.ts",
     "solve:plumb": "node --experimental-strip-types scripts/solve-plumb.ts",
     "solve:comeby": "node --experimental-strip-types scripts/solve-comeby.ts",
-    "solve:crossing": "node --experimental-strip-types scripts/solve-crossing.ts"
+    "solve:crossing": "node --experimental-strip-types scripts/solve-crossing.ts",
+    "solve:stoke": "node --experimental-strip-types scripts/solve-stoke.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

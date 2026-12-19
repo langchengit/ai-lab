@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'stoke',
+    title: 'Stoke',
+    description: 'Fire a wood kiln by its chart, feeding the fire ahead of a pen that lags. 12 firings.',
+    category: 'Games',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/stoke')),
+  },
+  {
     slug: 'night-crossing',
     title: 'Night Crossing',
     description: 'Stow away on a night ferry and move when the hull creaks. 14 decks and a nightly run.',
