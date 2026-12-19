@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'warning-board',
+    title: 'Warning Board',
+    description: 'Lists every US weather warning and advisory in force right now, by state and by type.',
+    category: 'News',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/warning-board')),
+  },
+  {
     slug: 'glacier-ledger',
     title: 'Glacier Ledger',
     description: 'Charts the yearly ice balance of 61 reference glaciers since 1915, glacier by glacier.',
