@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'miura-fold',
+    title: 'Miura Fold',
+    description: 'Folds a sheet of Miura-ori creases in 3D, with its crease pattern and how far it shrinks.',
+    category: 'Visual',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/miura-fold')),
+  },
+  {
     slug: 'exit-drill',
     title: 'Exit Drill',
     description: 'Simulates a crowd leaving a room you draw, and times how long it takes to clear.',

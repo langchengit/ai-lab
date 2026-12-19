@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Azeret+Mono:wght@400;500&display=swap');
+
+/* Reference: an origami tessellation diagram sheet, crease lines in red and blue on cartridge paper, beside a model photographed under a raking lamp. */
+.page { --paper: #f1ebdc; --ink: #161616; --red: #c2410c; --blue: #2856a3; --dim: #5f5848; --rule: #d6ccb5;
+  position: fixed; inset: 0; background: #22252a; color: var(--ink); font-family: 'Fraunces', Georgia, serif; display: grid; grid-template-columns: 1fr 340px; }
+.stage { position: relative; min-width: 0; min-height: 0; touch-action: none; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.no3d { position: absolute; left: 16px; top: 60px; margin: 0; background: var(--paper); border: 1px solid var(--ink); padding: 10px; }
+.panel { background: var(--paper); border-left: 2px solid var(--ink); overflow-y: auto; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+.kicker { margin: 0; font-family: 'Azeret Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.title { margin: 0; font-size: 52px; line-height: .95; font-weight: 700; letter-spacing: -.01em; }
+.lede { margin: 0; font-size: 16px; line-height: 1.45; }
+.field { display: flex; flex-direction: column; gap: 2px; font-family: 'Azeret Mono', monospace; font-size: 12px; color: var(--dim); }
+.field b { color: var(--ink); font-weight: 500; }
+.field input { width: 100%; accent-color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.papers { display: grid; grid-template-columns: 1fr 1fr; }
+.papers button { display: flex; align-items: center; gap: 8px; font: inherit; font-family: 'Azeret Mono', monospace; font-size: 12px; padding: 7px 8px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; margin: 0 -1px -1px 0; }
+.papers button.on { background: var(--ink); color: var(--paper); }
+.papers i { width: 14px; height: 14px; border: 1px solid var(--ink); display: inline-block; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.check input { margin: 3px 0 0; accent-color: var(--ink); }
+.nums { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.nums div { padding: 6px 0; }
+.nums dt { font-family: 'Azeret Mono', monospace; font-size: 10px; text-transform: uppercase; color: var(--dim); }
+.nums dd { margin: 0; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.small { margin: 0; font-size: 13px; line-height: 1.45; color: var(--dim); }
+.cp { margin: 0; }
+.cp svg { display: block; width: 100%; height: auto; max-height: 220px; }
+.cp figcaption { font-family: 'Azeret Mono', monospace; font-size: 11px; color: var(--dim); margin-top: 4px; }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 820px) {
+  .page { position: static; display: block; min-height: 100vh; }
+  .stage { height: 58vh; }
+  .panel { border-left: 0; border-top: 2px solid var(--ink); }
+}
