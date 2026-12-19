@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'exit-drill',
+    title: 'Exit Drill',
+    description: 'Simulates a crowd leaving a room you draw, and times how long it takes to clear.',
+    category: 'Simulations',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/exit-drill')),
+  },
+  {
     slug: 'warning-board',
     title: 'Warning Board',
     description: 'Lists every US weather warning and advisory in force right now, by state and by type.',
