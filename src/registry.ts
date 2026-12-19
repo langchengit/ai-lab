@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'thumb-piano',
+    title: 'Thumb Piano',
+    description: 'A 17-tine kalimba you can pluck and retune by dragging each tine to a new length.',
+    category: 'Sound',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/thumb-piano')),
+  },
+  {
     slug: 'miura-fold',
     title: 'Miura Fold',
     description: 'Folds a sheet of Miura-ori creases in 3D, with its crease pattern and how far it shrinks.',

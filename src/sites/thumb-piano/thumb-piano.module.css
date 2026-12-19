@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Sometype+Mono:wght@400;500&display=swap');
+
+/* Reference: a luthier's measured drawing of an instrument, on brown wrapping paper with white pencil. */
+.page { --paper: #b98f5f; --dark: #3b2a1c; --wood: #8a5a33; --woodLine: #6b4226; --steel: #d9dcdc; --cream: #f3ead9; --ink: #1e1611; --red: #b3261e;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; padding: 56px 16px 48px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .bar, .board, .foot { max-width: 760px; margin-left: auto; margin-right: auto; }
+.head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.kicker { margin: 0; font-family: 'Sometype Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
+.title { margin: 2px 0 8px; font-weight: 800; font-size: clamp(48px, 10vw, 96px); line-height: .9; letter-spacing: -.03em; }
+.lede { margin: 0; font-size: 17px; line-height: 1.45; max-width: 56ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; padding: 14px 0; }
+.field { display: flex; flex-direction: column; gap: 3px; }
+.field span { font-family: 'Sometype Mono', monospace; font-size: 12px; text-transform: uppercase; }
+.field select { font: inherit; font-size: 15px; padding: 6px 8px; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; padding-bottom: 6px; }
+.check input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
+.keysHint { margin: 0 0 6px; font-family: 'Sometype Mono', monospace; font-size: 12px; }
+.board { background: var(--dark); border: 2px solid var(--ink); padding: 8px; }
+.board svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wood { fill: var(--wood); stroke: var(--woodLine); stroke-width: 2; }
+.hole { fill: var(--dark); }
+.bridge { fill: #2a2a2a; }
+.bar2 { fill: #555; }
+.tine { cursor: ns-resize; outline: none; }
+.hit { fill: transparent; }
+.steel { fill: var(--steel); stroke: #7d8282; stroke-width: 1; }
+.tine:focus-visible .steel, .tine[data-ring='1'] .steel { fill: var(--cream); stroke: var(--red); stroke-width: 2; }
+.note { font-family: 'Sometype Mono', monospace; font-size: 13px; font-weight: 500; fill: var(--cream); text-anchor: middle; }
+.hz { font-family: 'Sometype Mono', monospace; font-size: 9px; fill: var(--cream); text-anchor: middle; }
+.foot { margin-top: 14px; font-size: 15px; line-height: 1.55; }
+.page :focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
