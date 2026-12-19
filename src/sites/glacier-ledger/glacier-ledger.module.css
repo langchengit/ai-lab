@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,700&family=Overpass+Mono:wght@400;600&display=swap');
+
+/* Reference: an accountant's ledger book, pale green ruled paper with red and blue ink. */
+.page { --paper: #eef0e4; --sheet: #f6f7ef; --ink: #1d2320; --red: #9e1b16; --blue: #2856a3; --rule: #b9c4ad; --dim: #59625a;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Newsreader', Georgia, serif; padding: 56px 16px 56px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .facts, .panel { max-width: 1060px; margin-left: auto; margin-right: auto; }
+.head { border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+.kicker { margin: 0; font-family: 'Overpass Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.title { margin: 6px 0 8px; font-size: clamp(44px, 8vw, 84px); line-height: .95; font-weight: 700; }
+.lede { margin: 0; font-size: 19px; line-height: 1.45; max-width: 62ch; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--ink); }
+@media (max-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.facts div { padding: 14px 14px 14px 0; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; }
+.facts div:last-child { border-right: 0; }
+.facts b { font-family: 'Overpass Mono', monospace; font-weight: 600; font-size: 28px; color: var(--red); font-variant-numeric: tabular-nums; }
+.facts span { font-size: 15px; line-height: 1.35; }
+
+.panel { padding: 18px 0 8px; border-bottom: 1px solid var(--rule); }
+.h2 { margin: 0 0 8px; font-family: 'Overpass Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.chart { display: block; width: 100%; height: auto; background: var(--sheet); border: 1px solid var(--rule); }
+.grid { stroke: var(--rule); stroke-width: .6; }
+.zero { stroke: var(--ink); stroke-width: 1; }
+.axis { font-family: 'Overpass Mono', monospace; font-size: 10px; fill: var(--dim); }
+.mean { fill: none; stroke: var(--red); stroke-width: 2.2; }
+.pick { fill: none; stroke: var(--blue); stroke-width: 1.6; }
+.dot { fill: var(--red); }
+.pickNote { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
+.pickNote button { font: inherit; font-family: 'Overpass Mono', monospace; font-size: 12px; text-transform: uppercase; background: none; border: 1px solid var(--ink); color: var(--ink); padding: 2px 8px; cursor: pointer; }
+.note { margin: 0 0 8px; font-size: 15px; color: var(--dim); }
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); }
+.ledger { display: block; }
+.reg { font-family: 'Overpass Mono', monospace; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; fill: var(--red); }
+.gname { font-family: 'Overpass Mono', monospace; font-size: 7.5px; fill: var(--ink); }
+.hit { fill: transparent; }
+.row { cursor: pointer; }
+.row:hover .hit { fill: rgba(40, 86, 163, .08); }
+.rowOn { cursor: pointer; }
+.rowOn .hit { fill: rgba(40, 86, 163, .18); }
+.rowOn .gname { font-weight: 600; fill: var(--blue); }
+.select { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 15px; }
+.select select { font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); max-width: 100%; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 6px; font-family: 'Overpass Mono', monospace; font-size: 11px; color: var(--dim); align-items: center; }
+.key span { display: inline-flex; align-items: center; gap: 4px; }
+.key i { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--rule); }
+.body { font-size: 17px; line-height: 1.6; max-width: 70ch; margin: 0 0 12px; }
+.src { font-size: 14px; color: var(--dim); max-width: 80ch; margin: 0 0 10px; }
+.src a { color: var(--ink); }
+.page :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'glacier-ledger',
+    title: 'Glacier Ledger',
+    description: 'Charts the yearly ice balance of 61 reference glaciers since 1915, glacier by glacier.',
+    category: 'Analysis',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/glacier-ledger')),
+  },
+  {
     slug: 'ships-bell',
     title: 'Ship\'s Bell',
     description: 'Explains the watches and bells kept at sea, and strikes the right count for your time.',
