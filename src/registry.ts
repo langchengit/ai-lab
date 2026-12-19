@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'permit-office',
+    title: 'Permit Office',
+    description: 'Issues a stamped permit, with conditions and a fee, for any small thing you want to do.',
+    category: 'Fun',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/permit-office')),
+  },
+  {
     slug: 'snow-plate',
     title: 'Snow Plate',
     description: 'Grows twelve snow crystals with Reiter\'s hexagonal model and mounts them as a plate.',

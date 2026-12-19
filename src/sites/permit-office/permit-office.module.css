@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo+Narrow:wght@400;700&display=swap');
+
+/* Reference: a council carbon-copy form, pink and grey, with a typed entry and a rubber stamp. */
+.page { --desk: #d8d2c4; --form: #f6eaea; --pink: #e9c9cc; --ink: #1d1b1a; --red: #b3261e; --navy: #1b2a4a; --green: #1f6f4a; --dim: #6c5f5d; --rule: #c9a9ad;
+  min-height: 100vh; background: var(--desk); color: var(--ink); font-family: 'Archivo Narrow', sans-serif; padding: 56px 16px 48px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .form, .sheet, .after { max-width: 760px; margin-left: auto; margin-right: auto; }
+.head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.title { margin: 2px 0 8px; font-weight: 700; font-size: clamp(48px, 10vw, 92px); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; }
+.lede { margin: 0; font-size: 18px; line-height: 1.4; max-width: 56ch; }
+.form { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 10px; align-items: end; padding: 16px 0; }
+@media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.field input { font: inherit; font-family: 'Special Elite', monospace; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 17px; padding: 8px 10px; border: 1px solid var(--ink); background: var(--form); color: var(--ink); }
+.file { font: inherit; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; padding: 10px 16px; background: var(--ink); color: var(--form); border: 1px solid var(--ink); cursor: pointer; }
+.file:hover { background: var(--red); border-color: var(--red); }
+.examples { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+.examples button { font: inherit; font-family: 'Special Elite', monospace; font-size: 13px; padding: 3px 8px; border: 1px dashed var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.examples button:hover { background: var(--form); }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.sheet { position: relative; background: var(--form); border: 1px solid var(--ink); margin-top: 8px; overflow: hidden; }
+.band { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--pink); border-bottom: 2px solid var(--ink); padding: 8px 14px; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.grid { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.grid div { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); padding: 6px 14px 8px; min-width: 0; }
+.grid .wide { grid-column: 1 / -1; border-right: 0; }
+.grid dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+.grid dd { margin: 2px 0 0; font-family: 'Special Elite', monospace; font-size: 18px; color: var(--navy); overflow-wrap: anywhere; }
+.conds { padding: 10px 14px 4px; }
+.conds h2 { margin: 6px 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+.conds p, .conds li { font-family: 'Special Elite', monospace; font-size: 16px; line-height: 1.5; color: var(--navy); }
+.conds p { margin: 0 0 6px; }
+.conds ol { margin: 0; padding-left: 22px; }
+.sign { display: flex; align-items: flex-end; gap: 12px; padding: 6px 14px 4px; font-size: 12px; text-transform: uppercase; color: var(--dim); }
+.sign svg { width: 180px; height: 45px; border-bottom: 1px solid var(--ink); }
+.stamp { position: absolute; width: min(300px, 70%); height: auto; pointer-events: none; opacity: .9; mix-blend-mode: multiply; color: var(--red); }
+.stamp[data-tone='ok'] { color: var(--green); }
+.stamp[data-tone='part'] { color: var(--navy); }
+.stampText { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; letter-spacing: .04em; }
+.stampSmall { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; letter-spacing: .12em; }
+.carbon { margin: 0; padding: 8px 14px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--dim); }
+.after { display: flex; gap: 0; margin-top: 12px; }
+.after button { font: inherit; font-weight: 700; font-size: 14px; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; margin-right: -1px; }
+.after button:hover { background: var(--ink); color: var(--form); }
+@media print {
+  .page { background: #fff; padding: 0; }
+  .head, .form, .after { display: none; }
+}
