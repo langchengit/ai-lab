@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'snow-plate',
+    title: 'Snow Plate',
+    description: 'Grows twelve snow crystals with Reiter\'s hexagonal model and mounts them as a plate.',
+    category: 'Visual',
+    date: '2026-12-19',
+    component: lazy(() => import('./sites/snow-plate')),
+  },
+  {
     slug: 'thumb-piano',
     title: 'Thumb Piano',
     description: 'A 17-tine kalimba you can pluck and retune by dragging each tine to a new length.',
