@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Spline+Sans+Mono:wght@400;500&display=swap');
+
+/* Reference: a 1960s tile maker's catalogue and quantity sheet. Glazed white, cobalt print, black rules, grout grey. */
+.page { --paper: #f4f2ec; --white: #fbfaf6; --ink: #161616; --cobalt: #2856a3; --grout: #b9b3a6; --dim: #5d5a52; --verm: #c2410c;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Libre Franklin', sans-serif; padding: 56px 16px 48px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .grid { max-width: 1160px; margin: 0 auto; }
+.head { border-bottom: 3px solid var(--ink); padding-bottom: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+.kicker { grid-column: 1 / -1; margin: 0; font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt); }
+.title { margin: 0; font-weight: 800; font-size: clamp(48px, 9vw, 92px); line-height: .9; letter-spacing: -.03em; }
+.lede { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.45; }
+@media (max-width: 720px) { .head { grid-template-columns: 1fr; } }
+
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 0; margin-top: 22px; border: 1px solid var(--ink); background: var(--white); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.form { padding: 16px 18px 20px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 860px) { .form { border-right: 0; border-bottom: 1px solid var(--ink); } }
+.h2 { margin: 8px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 10px; }
+.units { display: flex; }
+.units button { flex: 1; font: inherit; font-size: 13px; font-weight: 600; padding: 8px; background: var(--white); color: var(--ink); border: 1px solid var(--ink); cursor: pointer; margin-left: -1px; }
+.units button.on { background: var(--cobalt); color: var(--white); border-color: var(--cobalt); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field > span:first-child { font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+.inputRow { display: flex; align-items: stretch; border: 1px solid var(--ink); background: var(--paper); }
+.inputRow input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font: inherit; font-family: 'Spline Sans Mono', monospace; font-size: 16px; padding: 7px 8px; color: var(--ink); }
+.inputRow em { font-style: normal; font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--dim); padding: 0 8px; display: flex; align-items: center; border-left: 1px solid var(--grout); }
+.field select { font: inherit; font-size: 15px; padding: 7px 8px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; cursor: pointer; }
+.check input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--cobalt); }
+.note { margin: 0; font-size: 12px; color: var(--dim); line-height: 1.4; }
+.page :focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+
+.out { padding: 16px 18px 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.drawing svg { display: block; width: 100%; height: auto; max-height: 62vh; background: var(--paper); }
+.warn { margin: 0; padding: 40px 10px; text-align: center; color: var(--dim); border: 1px dashed var(--grout); }
+.legend { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--dim); }
+.swFull, .swCut, .swLine { display: inline-block; width: 18px; height: 12px; border: 1px solid var(--ink); }
+.swFull { background: var(--white); }
+.swCut { background: repeating-linear-gradient(45deg, #9fb3d6 0 2px, var(--white) 2px 5px); }
+.swLine { border: 0; border-top: 2px dashed var(--verm); height: 0; }
+.sheet { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+@media (max-width: 520px) { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sheet div { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--grout); }
+.sheet dt { font-family: 'Spline Sans Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+.sheet dd { margin: 2px 0 0; font-weight: 800; font-size: 28px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sheet small { display: block; font-size: 12px; color: var(--dim); }
+.sheet .key dd { color: var(--cobalt); }
+.method { margin: 0; font-size: 13px; line-height: 1.5; color: var(--dim); max-width: 75ch; }
