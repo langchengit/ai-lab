@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'hot-spot',
+    title: 'Hot Spot',
+    description: 'Simulates heat spreading through a frying pan on a burner, for five metals.',
+    category: 'Simulations',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/hot-spot')),
+  },
+  {
     slug: 'tide-year',
     title: 'Tide Year',
     description: 'Plots a year of NOAA high and low water predictions for eleven US tide stations.',
