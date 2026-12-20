@@ -3,6 +3,7 @@
 Starting points, not specs. Every daily run takes ideas from here or comes up with better ones. When you build one, move it to "Done" with its slug. Add at least two new ideas each run so the list never runs dry. Every game must be original: no copying an existing game's name, characters, art or levels.
 
 ## Games (ambitious, mostly three.js)
+- **Night Ferry Dispatcher**: a two-player party game where one player loads cars onto a ferry deck by call sign and the other drives them on, and the deck has to stay level.
 - **Lantern Labyrinth**: a first-person maze in three.js where your lantern is the only light. Collect oil, listen for footsteps with positional WebAudio, and find the exit. The maze is generated from a seed, so the daily seed is the same for everyone.
 - **Rail Baron Mini**: lay track on a 3D hex map, connect towns and run trains on a timetable. Score is passengers per minute.
 - **Glass Tower**: stack glass blocks in 3D. Each block refracts the ones behind it, and the tower sways with simple physics.
@@ -20,6 +21,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Plumb Line hook** (built 2026-12-14): a rhythm game where the beat is the trowel. A late brick lands past its mark, the next course is bedded on it, so a sloppy song leaves a leaning wall that has to survive a gust; you play early on purpose to pull it back.
 - **Stoke hook** (built 2026-12-19): you fire a wood kiln by its chart recorder, but wood takes seconds to catch and the pots seconds more to warm, so you always feed the fire for the line ahead of the pen. The damper doubles as a heat cap that turns spare fuel into smoke, which some glazes need and others are stained by.
 - **Night Crossing hook** (built 2026-12-18): a stealth game where the sea is your cover. The ferry rolls on a steady swell, and only while it rolls hard does the hull creak loud enough to hide your footsteps, so you read a roll gauge the way other stealth games read a guard's back.
+- **Even Keel hook** (built 2026-12-20): a stowage game where every box you load leans the ship, and every port you unload at leans her again, so the plan has to stay level now and after each call. A live gauge shows where the needle would go before you drop.
 - **Signal Lamp Duel**: a two-player party game on one keyboard. Each player sends Morse with one key from a ship's bridge; the other has to read it and answer before the convoy passes.
 - **Ropewalk**: a rhythm and timing game in a 3D rope works. Twist three strands at the right tempo as the walk lengthens; a slack beat leaves a soft spot that snaps under the final load test.
 - **Come By hook** (built 2026-12-17): you never touch the dog or the sheep. Four whistles steer a dog that obeys a beat late, the flock runs on flocking rules, and the score sheet is a trial judge's: gates, splits and the pen.
@@ -29,7 +31,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
 ## Analysis (real public data only; cite the source on the page)
-- **Tide tables**: NOAA CO-OPS tide predictions for any US station, drawn as a year of high and low water.
+- **Clock change map**: which places stopped changing their clocks (Alberta did on 1 November 2026), from the IANA tz database, on a timeline and a map.
 - **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
@@ -41,25 +43,36 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
+- **Bread oven**: a wood-fired oven's floor and dome heating and cooling between bakes, with loaves that brown by the heat they get.
+- **Ship stability tank**: a hull cross-section in water where you slide a weight across and see GM, heel and the righting arm curve.
 - **Glacier calving front**: a 2D ice shelf in the sea where tides and meltwater crack off icebergs; sliders for water temperature and ice thickness.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 - **Tidal bore**: a river mouth in 3D where a rising tide steepens into a travelling wave; channel width and depth sliders.
 
 ## Tools
-- **Stair calculator**: rise, going and stringer layout for a flight of stairs that meets common building rules, drawn to scale.
 - **Typing tester**: uses passages from real books.
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
 ## Visual / Sound / Fun
+- **Departure board**: a split-flap board in 3D that flips through made-up but plausible connections, with the real clatter synthesized.
+- **Rose window**: build a rose window ring by ring with tracery rules, then light it at different hours.
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
 - **Fold a map**: try to refold a road map along its real crease pattern; a fun page about why it never goes back.
-- **Lost luggage carousel**: a baggage belt in 3D that turns forever with bags whose tags tell tiny stories; yours never comes.
-- **Typewriter drum kit**: a step sequencer whose voices are synthesized typewriter sounds, key strike, space bar, carriage bell and return.
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- even-keel (Games): every box leans her, every port unloads and leans her again; keep the plan level for all calls
+- stair-layout (Tools)
+- tide-year (Analysis)
+- hot-spot (Simulations)
+- lumber-sizes (Resources)
+- solstice-2026 (News)
+- world-juniors-2027 (News)
+- lead-light (Visual)
+- typewriter-kit (Sound)
+- baggage-claim (Fun)
 - stoke (Games): a kiln firing game where the pen lags the fire, so you stoke for the chart ahead
 - tile-setter (Tools)
 - glacier-ledger (Analysis)
