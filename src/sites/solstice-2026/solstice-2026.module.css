@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Reference: the weather and sky column of a broadsheet, with a night-sky plate. Newsprint, black, one deep night blue and a vermilion for the Tropic. */
+.page { --paper: #f2efe6; --ink: #151515; --night: #14161f; --red: #c2410c; --dim: #5e5a52; --rule: #cdc7b8;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'PT Serif', Georgia, serif; padding: 56px 16px 48px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.mast, .top, .tz, .daylight, .foot { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.mast { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0 14px; text-align: center; }
+.dateline { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.title { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(48px, 11vw, 110px); line-height: .95; margin: 6px 0 8px; }
+.deck { margin: 0 auto; max-width: 60ch; font-size: 19px; font-style: italic; line-height: 1.4; }
+.top { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 0; border-bottom: 1px solid var(--ink); }
+@media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+.globe { background: var(--night); min-height: 360px; height: 100%; }
+@media (max-width: 820px) { .globe { height: 320px; } }
+.events { list-style: none; margin: 0; padding: 0; }
+.event { padding: 14px 0 14px 20px; border-bottom: 1px solid var(--rule); }
+.event:last-child { border-bottom: 0; }
+@media (max-width: 820px) { .event { padding-left: 0; } }
+.when { margin: 0; font-size: 13px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.when b { font-size: 17px; color: var(--ink); }
+.h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; line-height: 1.1; margin: 4px 0 6px; }
+.body { margin: 0; font-size: 16px; line-height: 1.5; }
+.src { margin: 6px 0 0; font-size: 13px; color: var(--dim); }
+.src a, .foot a { color: var(--ink); }
+.tz { font-size: 13px; color: var(--dim); margin-top: 6px; }
+.daylight { margin-top: 22px; border-top: 2px solid var(--ink); padding-top: 10px; }
+.slider { display: flex; flex-direction: column; gap: 4px; max-width: 520px; font-size: 15px; }
+.slider span { display: flex; justify-content: space-between; }
+.slider input { width: 100%; accent-color: var(--red); }
+.bars { display: grid; gap: 8px; margin: 14px 0; max-width: 760px; }
+.bars div { display: grid; grid-template-columns: 100px 1fr 130px; align-items: center; gap: 10px; font-size: 14px; }
+.bars i { display: block; height: 18px; background: var(--night); }
+.bars i[data-june='1'] { background: #d49a2a; }
+.bars b { font-variant-numeric: tabular-nums; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; max-width: 760px; }
+.table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--ink); padding: 4px 8px 4px 0; }
+.table td { border-bottom: 1px solid var(--rule); padding: 0 8px 0 0; font-variant-numeric: tabular-nums; }
+.cityBtn { font: inherit; background: none; border: 0; padding: 7px 0; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.small { font-size: 13px; color: var(--dim); max-width: 70ch; }
+.foot { margin-top: 20px; border-top: 1px solid var(--ink); padding-top: 8px; font-size: 14px; color: var(--dim); max-width: 760px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

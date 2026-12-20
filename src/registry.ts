@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'solstice-2026',
+    title: 'Solstice Week',
+    description: 'The solstice, the Ursids and the closest full moon of 2026, with times in your time zone.',
+    category: 'News',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/solstice-2026')),
+  },
+  {
     slug: 'lumber-sizes',
     title: 'Lumber Sizes',
     description: 'Draws each common lumber size at true scale against its name, with metric and board feet.',
