@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: a 1950s office typewriter, its olive enamel body, and a sheet of bond paper. */
+.page { --body: #4b5a46; --bodyDark: #2f3a2c; --paper: #f5f1e6; --ink: #1a1a1a; --ribbon: #b3261e; --key: #e8e1cf; --dim: #6b6658;
+  min-height: 100vh; background: #d9d2c0; color: var(--ink); font-family: 'Courier Prime', monospace; padding: 56px 16px 48px; box-sizing: border-box; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .machine, .paper, .foot { max-width: 980px; margin-left: auto; margin-right: auto; }
+.title { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: clamp(40px, 9vw, 80px); line-height: 1; margin: 0 0 8px; font-weight: 400; }
+.lede { margin: 0 0 18px; max-width: 62ch; font-size: 16px; line-height: 1.5; }
+.machine { background: var(--body); color: var(--key); border: 2px solid var(--bodyDark); padding: 14px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin-bottom: 14px; }
+.play { font: inherit; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: .1em; min-width: 110px; min-height: 48px; background: var(--ribbon); color: var(--paper); border: 2px solid var(--bodyDark); cursor: pointer; }
+.play[aria-pressed='true'] { background: var(--paper); color: var(--ribbon); }
+.knob { display: flex; flex-direction: column; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; min-width: 140px; }
+.knob span { display: flex; justify-content: space-between; }
+.knob input { accent-color: var(--ribbon); }
+.knob select { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; background: var(--key); color: var(--ink); border: 1px solid var(--bodyDark); padding: 6px; border-radius:0; }
+.clear { font: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; background: transparent; color: inherit; border: 1px solid currentColor; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.sheet { background: var(--paper); color: var(--ink); padding: 10px 10px 12px; overflow-x: auto; }
+.ruler, .row { display: grid; grid-template-columns: 92px repeat(16, minmax(30px, 1fr)); min-width: 600px; }
+.ruler i { font-style: normal; text-align: center; font-size: 11px; color: var(--dim); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.ruler i[data-on='1'] { background: var(--ribbon); color: var(--paper); }
+.name { font-size: 13px; align-self: center; padding-right: 6px; }
+.cell { font-family: 'Special Elite', monospace; font-size: 22px; line-height: 1; height: 40px; border: 0; border-right: 1px dotted #c8c0aa; border-bottom: 1px dotted #c8c0aa; background: transparent; color: var(--ink); cursor: pointer; padding: 0; }
+.cell[data-beat='1'] { border-left: 1px solid #b9b19b; }
+.cell[data-on='1'] { color: var(--ink); }
+.cell[data-now='1'] { background: #efe2c4; }
+.cell[data-now='1'][data-on='1'] { color: var(--ribbon); }
+.cell:hover { background: #ece5d3; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ribbon); outline-offset: 1px; }
+.paper { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.words { display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 13px; }
+.words input { font: inherit; font-size: 15px; padding: 8px; border: 1px solid var(--ink); background: var(--paper); width: 100%; border-radius:0; }
+.platen { width: 100%; min-height: 200px; background: var(--paper); border-top: 6px solid var(--bodyDark); padding: 14px 24px; }
+.typed { margin: 0; font-family: 'Special Elite', monospace; font-size: 19px; line-height: 1.5; min-height: 1.5em; white-space: pre; overflow: hidden; color: #262321; }
+.caret { display: inline-block; width: 10px; height: 2px; background: var(--ribbon); vertical-align: baseline; }
+.foot { margin-top: 20px; font-size: 14px; line-height: 1.55; color: #3a382f; max-width: 720px; }
+@media (max-width: 600px) { .platen { padding: 10px 12px; } .typed { font-size: 15px; } }

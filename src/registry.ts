@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'typewriter-kit',
+    title: 'Typewriter Kit',
+    description: 'A 16-step drum machine whose five voices are synthesized typewriter sounds.',
+    category: 'Sound',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/typewriter-kit')),
+  },
+  {
     slug: 'lead-light',
     title: 'Lead Light',
     description: 'Draws a leaded glass window in a stone room and casts its coloured light across the floor.',
