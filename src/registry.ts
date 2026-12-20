@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'tide-year',
+    title: 'Tide Year',
+    description: 'Plots a year of NOAA high and low water predictions for eleven US tide stations.',
+    category: 'Analysis',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/tide-year')),
+  },
+  {
     slug: 'stair-layout',
     title: 'Stair Layout',
     description: 'Works out risers, treads and stringer length for a flight of stairs, and checks the code.',
