@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'world-juniors-2027',
+    title: 'World Juniors 2027',
+    description: 'Groups, venues and start times for the 2027 world junior hockey championship.',
+    category: 'News',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/world-juniors-2027')),
+  },
+  {
     slug: 'solstice-2026',
     title: 'Solstice Week',
     description: 'The solstice, the Ursids and the closest full moon of 2026, with times in your time zone.',

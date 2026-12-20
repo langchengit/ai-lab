@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a folded pocket schedule from an arena box office, and the markings of a rink. White card, black type, the rink's red and blue lines. */
+.page { --paper: #f4f3ef; --card: #ffffff; --ink: #131313; --red: #b3261e; --blue: #2856a3; --dim: #5c5c58; --rule: #d9d7cf;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Archivo Narrow', sans-serif; padding: 56px 16px 48px; box-sizing: border-box; font-size: 17px; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .groups, .block, .foot { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.head { display: grid; grid-template-columns: 1fr 260px; gap: 24px; border-top: 6px solid var(--red); border-bottom: 2px solid var(--blue); padding: 12px 0 16px; align-items: end; }
+@media (max-width: 760px) { .head { grid-template-columns: 1fr; } }
+.kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.title { margin: 4px 0 8px; font-size: clamp(44px, 9vw, 86px); line-height: .95; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
+.lede { margin: 0; max-width: 60ch; line-height: 1.4; }
+.count p { margin: 6px 0 0; font-size: 15px; }
+.count b { font-family: 'IBM Plex Mono', monospace; font-size: 28px; margin-right: 6px; }
+.rink { width: 100%; height: auto; display: block; }
+.boards { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.red { stroke: var(--red); stroke-width: 2; }
+.redThin { stroke: var(--red); stroke-width: .8; }
+.blue { stroke: var(--blue); stroke-width: 2.5; }
+.circle { fill: none; stroke: var(--red); stroke-width: .8; }
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid var(--ink); }
+@media (max-width: 600px) { .groups { grid-template-columns: 1fr; } }
+.group { padding: 14px 16px 14px 0; }
+.group + .group { border-left: 1px solid var(--ink); padding-left: 16px; }
+@media (max-width: 600px) { .group + .group { border-left: 0; border-top: 1px solid var(--ink); padding-left: 0; } }
+.group ol { margin: 6px 0 0; padding-left: 22px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.h2 { font-size: 24px; font-weight: 700; text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+.h2 span { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 400; color: var(--blue); margin-left: 8px; text-transform: none; }
+.block { padding: 18px 0; border-bottom: 1px solid var(--ink); }
+.table { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--card); display: block; overflow-x: auto; }
+.table th { text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding: 6px 12px 6px 8px; white-space: nowrap; }
+.table td { border-bottom: 1px solid var(--rule); padding: 7px 12px 7px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table small { color: var(--dim); margin-left: 4px; }
+.note { margin: 10px 0 0; font-size: 15px; color: var(--dim); max-width: 75ch; border-left: 3px solid var(--blue); padding-left: 10px; }
+.later { margin: 8px 0 0; }
+.later div { display: grid; grid-template-columns: 220px 1fr; border-bottom: 1px solid var(--rule); padding: 7px 0; gap: 10px; }
+@media (max-width: 600px) { .later div { grid-template-columns: 1fr; gap: 2px; } }
+.later dt { font-weight: 700; }
+.later dd { margin: 0; }
+.foot { padding-top: 14px; font-size: 15px; color: var(--dim); }
+.h3 { font-size: 16px; text-transform: uppercase; margin: 0 0 4px; color: var(--ink); }
+.foot ul { margin: 0 0 8px; padding-left: 18px; }
+.foot a { color: var(--blue); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
