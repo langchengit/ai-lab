@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'stair-layout',
+    title: 'Stair Layout',
+    description: 'Works out risers, treads and stringer length for a flight of stairs, and checks the code.',
+    category: 'Tools',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/stair-layout')),
+  },
+  {
     slug: 'even-keel',
     title: 'Even Keel',
     description: 'A stowage game: load a container ship box by box and keep her level at every port.',
