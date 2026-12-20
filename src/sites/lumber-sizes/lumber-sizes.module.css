@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a lumberyard tally sheet and the inked grade stamp on a stud. Kraft paper, black ink, stamp red. */
+.page { --paper: #efe4cc; --sheet: #f6efdf; --ink: #1c1712; --red: #b3261e; --wood: #dcb57a; --woodDark: #9b7240; --dim: #6a5b45; --rule: #cdbb98;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', monospace; padding: 56px 16px 48px; box-sizing: border-box; font-size: 15px; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .tool, .calc, .tables, .why { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.head { border-bottom: 3px solid var(--ink); padding-bottom: 14px; }
+.stamp { display: inline-block; margin: 0; padding: 3px 8px; border: 2px solid var(--red); color: var(--red); font-weight: 600; font-size: 12px; letter-spacing: .14em; }
+.title { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(46px, 10vw, 96px); line-height: .95; margin: 8px 0 8px; }
+.lede { margin: 0; max-width: 64ch; line-height: 1.5; }
+.tool { display: grid; grid-template-columns: 300px 1fr; gap: 0; border-bottom: 1px solid var(--ink); }
+@media (max-width: 760px) { .tool { grid-template-columns: 1fr; } }
+.pick { padding: 16px 16px 16px 0; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 760px) { .pick { border-right: 0; padding-right: 0; } }
+.pick fieldset { border: 1px solid var(--ink); margin: 0; padding: 6px 8px 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.pick legend { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 0 4px; }
+.pick label { display: flex; align-items: center; gap: 4px; min-height: 32px; min-width: 44px; font-weight: 600; font-size: 16px; }
+.pick input { accent-color: var(--ink); }
+.facts { margin: 0; display: grid; }
+.facts div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 5px 0; gap: 10px; }
+.facts dt { color: var(--dim); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+.drawing { padding: 16px 0 16px 20px; min-width: 0; }
+@media (max-width: 760px) { .drawing { padding-left: 0; } }
+.cap { margin: 0 0 6px; font-size: 13px; color: var(--dim); }
+.section { display: block; width: 100%; max-height: 520px; height: auto; }
+.nominal { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
+.wood { fill: var(--wood); }
+.ring { fill: none; stroke: var(--woodDark); stroke-width: 1; opacity: .7; }
+.woodEdge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.dim { font-size: 13px; fill: var(--ink); text-anchor: start; font-family: 'IBM Plex Mono', monospace; }
+.dimV { font-size: 13px; fill: var(--ink); text-anchor: middle; font-family: 'IBM Plex Mono', monospace; }
+.mm { font-size: 13px; fill: var(--red); text-anchor: start; font-family: 'IBM Plex Mono', monospace; }
+.calc { padding: 18px 0; border-bottom: 1px solid var(--ink); }
+.h2 { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 24px; margin: 0 0 6px; }
+.p { margin: 0 0 10px; max-width: 70ch; }
+.calcRow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.calcRow label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--dim); }
+.calcRow input { font: inherit; font-size: 18px; width: 110px; padding: 6px 8px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); border-radius:0; }
+.result { margin: 0; font-size: 15px; }
+.result b { font-family: 'Zilla Slab', serif; font-size: 34px; }
+.result span { color: var(--dim); font-size: 13px; display: block; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 18px 0; border-bottom: 1px solid var(--ink); }
+@media (max-width: 760px) { .tables { grid-template-columns: 1fr; } }
+.table { width: 100%; border-collapse: collapse; margin-bottom: 8px; background: var(--sheet); }
+.table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding: 5px 6px; }
+.table td { border-bottom: 1px solid var(--rule); padding: 5px 6px; font-weight: 600; }
+.small { font-size: 13px; color: var(--dim); line-height: 1.5; margin: 0 0 16px; }
+.why { padding-top: 18px; max-width: 760px; line-height: 1.55; }
+input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
