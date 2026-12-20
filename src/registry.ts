@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'even-keel',
+    title: 'Even Keel',
+    description: 'A stowage game: load a container ship box by box and keep her level at every port.',
+    category: 'Games',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/even-keel')),
+  },
+  {
     slug: 'permit-office',
     title: 'Permit Office',
     description: 'Issues a stamped permit, with conditions and a fee, for any small thing you want to do.',
