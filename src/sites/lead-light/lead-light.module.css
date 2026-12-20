@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Courier+Prime&display=swap');
+
+/* Reference: a glazier's cartoon pinned beside a church window. Dark stone, a parchment label, lead grey. */
+.page { --stone: #1b1a18; --label: #efe7d4; --ink: #1c1915; --red: #8e1a14; --dim: #5e5546;
+  position: fixed; inset: 0; background: var(--stone); color: var(--ink); overflow: hidden; }
+.stage { position: absolute; inset: 0; touch-action: none; }
+.fail { position: absolute; top: 60px; left: 16px; right: 16px; background: var(--label); padding: 10px; margin: 0; }
+.panel { position: absolute; right: 16px; bottom: 16px; width: min(300px, calc(100% - 32px)); background: var(--label); border: 1px solid var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-family: 'Courier Prime', monospace; font-size: 13px; }
+.title { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1; }
+.lede { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.25; }
+.styles { border: 1px solid var(--ink); margin: 0; padding: 4px 10px 8px; display: flex; flex-direction: column; }
+.styles legend { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 0 4px; }
+.styles label { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.styles input, .slider input { accent-color: var(--red); }
+.slider { display: flex; flex-direction: column; gap: 3px; }
+.slider span { display: flex; justify-content: space-between; }
+.slider input { width: 100%; }
+.btn { font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: var(--ink); color: var(--label); border: 1px solid var(--ink); padding: 10px; min-height: 44px; cursor: pointer; }
+.btn:hover { background: var(--red); border-color: var(--red); }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.small { margin: 0; font-size: 11px; color: var(--dim); }
+@media (max-width: 600px) {
+  .panel { left: 16px; right: 16px; width: auto; bottom: 12px; padding: 10px 12px; gap: 6px; }
+  .title { font-size: 30px; }
+  .lede, .small { display: none; }
+  .styles { flex-direction: row; flex-wrap: wrap; gap: 0 10px; }
+}

@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lead-light',
+    title: 'Lead Light',
+    description: 'Draws a leaded glass window in a stone room and casts its coloured light across the floor.',
+    category: 'Visual',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/lead-light')),
+  },
+  {
     slug: 'world-juniors-2027',
     title: 'World Juniors 2027',
     description: 'Groups, venues and start times for the 2027 world junior hockey championship.',
