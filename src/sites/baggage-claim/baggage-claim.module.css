@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&family=Overpass+Mono:wght@400;600&display=swap');
+
+/* Reference: airport wayfinding signs (black panels, yellow type) and a paper bag tag. */
+.page { --sign: #161616; --yellow: #f2c230; --paper: #f3efe6; --ink: #161616; --dim: #5e5a52; --pink: #d95f76;
+  position: fixed; inset: 0; background: #e4dfd3; color: var(--ink); overflow: hidden; font-family: 'Overpass', sans-serif; }
+.stage { position: absolute; inset: 0; }
+.fail { position: absolute; top: 120px; left: 16px; right: 16px; background: var(--paper); padding: 10px; margin: 0; }
+.sign { position: absolute; top: 8px; left: 136px; right: 8px; display: flex; align-items: stretch; background: var(--sign); color: var(--yellow); max-width: 760px; }
+.sign b { background: var(--yellow); color: var(--sign); font-weight: 900; font-size: 26px; padding: 2px 14px; display: flex; align-items: center; }
+.sign span { padding: 8px 14px; font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card { position: absolute; left: 16px; bottom: 16px; width: min(380px, calc(100% - 32px)); background: var(--paper); border: 2px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100% - 90px); overflow-y: auto; }
+.title { margin: 0; font-weight: 900; font-size: 36px; line-height: 1; }
+.kicker { margin: 0; font-family: 'Overpass Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); }
+.lede { margin: 0; font-size: 16px; }
+.fs { border: 1px solid var(--ink); margin: 0; padding: 6px 10px 10px; }
+.fs legend { font-family: 'Overpass Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 0 4px; }
+.swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.sw { aspect-ratio: 1; min-height: 32px; border: 1px solid var(--ink); cursor: pointer; padding: 0; }
+.sw[aria-pressed='true'] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; }
+.kinds label, .check { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 15px; }
+.kinds input, .check input { accent-color: var(--ink); }
+.go { font: inherit; font-weight: 700; font-size: 16px; background: var(--sign); color: var(--yellow); border: 0; padding: 12px; min-height: 46px; cursor: pointer; }
+.go:hover { background: #333; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.status { position: absolute; left: 16px; bottom: 16px; width: min(380px, calc(100% - 32px)); background: var(--paper); border: 2px solid var(--ink); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.status p { margin: 0; }
+.counts { display: flex; gap: 14px; font-family: 'Overpass Mono', monospace; font-size: 13px; flex-wrap: wrap; }
+.counts b { font-size: 20px; margin-left: 4px; }
+.hint { font-size: 13px; color: var(--dim); }
+.tag { position: absolute; right: 16px; bottom: 16px; width: min(260px, calc(100% - 32px)); background: #fbf8f1; border: 1px solid var(--ink); border-left: 10px solid var(--ink); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.tag[data-match='1'] { border-left-color: var(--pink); }
+.tagTop { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-family: 'Overpass Mono', monospace; }
+.tagTop b { font-family: 'Overpass', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
+.story { margin: 0; font-size: 16px; line-height: 1.35; }
+.tag button { font: inherit; align-self: flex-start; background: none; border: 1px solid var(--ink); padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.form { margin: 0; font-family: 'Overpass Mono', monospace; font-size: 13px; }
+.form div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--dim); padding: 5px 0; }
+.form dt { color: var(--dim); }
+.form dd { margin: 0; text-align: right; font-weight: 600; }
+@media (max-width: 600px) {
+  .sign { left: 8px; top: 44px; }
+  .sign span { font-size: 13px; padding: 6px 8px; }
+  .sign b { font-size: 18px; padding: 2px 10px; }
+  .tag { bottom: auto; top: 96px; right: 8px; }
+  .title { font-size: 28px; }
+}

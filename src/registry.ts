@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'baggage-claim',
+    title: 'Baggage Claim',
+    description: 'A baggage carousel in 3D. You describe your bag, then watch everyone else\'s go round.',
+    category: 'Fun',
+    date: '2026-12-20',
+    component: lazy(() => import('./sites/baggage-claim')),
+  },
+  {
     slug: 'typewriter-kit',
     title: 'Typewriter Kit',
     description: 'A 16-step drum machine whose five voices are synthesized typewriter sounds.',
