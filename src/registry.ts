@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'righting-arm',
+    title: 'Righting Arm',
+    description: 'Floats a hull section, heels it under a shifted load and plots its GZ stability curve.',
+    category: 'Simulations',
+    date: '2026-12-21',
+    component: lazy(() => import('./sites/righting-arm')),
+  },
+  {
     slug: 'baggage-claim',
     title: 'Baggage Claim',
     description: 'A baggage carousel in 3D. You describe your bag, then watch everyone else\'s go round.',
