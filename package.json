@@ -21,7 +21,8 @@
     "solve:comeby": "node --experimental-strip-types scripts/solve-comeby.ts",
     "solve:crossing": "node --experimental-strip-types scripts/solve-crossing.ts",
     "solve:stoke": "node --experimental-strip-types scripts/solve-stoke.ts",
-    "solve:keel": "node --experimental-strip-types scripts/solve-keel.ts"
+    "solve:keel": "node --experimental-strip-types scripts/solve-keel.ts",
+    "solve:winter": "node --experimental-strip-types scripts/solve-winter.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

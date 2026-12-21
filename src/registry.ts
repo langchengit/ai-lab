@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'winter-road',
+    title: 'Winter Road',
+    description: 'Haul freight over lake ice without driving at the speed that breaks it. 14 roads.',
+    category: 'Games',
+    date: '2026-12-21',
+    component: lazy(() => import('./sites/winter-road')),
+  },
+  {
     slug: 'split-flap',
     title: 'Split Flap',
     description: 'A 3D split-flap board. Type a message and every module flips forward to spell it.',
