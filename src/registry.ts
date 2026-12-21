@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'seasonal-lag',
+    title: 'Seasonal Lag',
+    description: 'Finds how many days the coldest and warmest days trail the solstices, for any place.',
+    category: 'Analysis',
+    date: '2026-12-21',
+    component: lazy(() => import('./sites/seasonal-lag')),
+  },
+  {
     slug: 'righting-arm',
     title: 'Righting Arm',
     description: 'Floats a hull section, heels it under a shifted load and plots its GZ stability curve.',
