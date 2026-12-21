@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'split-flap',
+    title: 'Split Flap',
+    description: 'A 3D split-flap board. Type a message and every module flips forward to spell it.',
+    category: 'Visual',
+    date: '2026-12-21',
+    component: lazy(() => import('./sites/split-flap')),
+  },
+  {
     slug: 'drawstops',
     title: 'Drawstops',
     description: 'A pipe organ console with real stop footages, mutations, a mixture and reverb.',
