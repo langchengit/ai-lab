@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* Reference: an English parish organ console. Dark stained oak jambs, turned ebony stop shanks,
+   bone-white faces engraved in black (reeds in red), a printed stop list card on the music desk. */
+.page { --oak: #33221a; --oak2: #281a12; --ebony: #15100c; --ivory: #efe6cf; --ivory-in: #c9bc9e;
+  --ink: #1d1710; --red: #9b2a1c; --brass: #c4a052; --card: #ece4d0; --dim: #b9a98a; --rule: #5a4332;
+  min-height: 100vh; color: var(--ivory); font-family: 'Cormorant Garamond', Georgia, serif; padding: 56px 0 48px;
+  background-color: var(--oak);
+  background-image: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.07) 0 3px, transparent 3px 11px, rgba(255, 255, 255, 0.025) 11px 13px, transparent 13px 29px); }
+.head, .jamb, .pistons, .card, .console, .notes { max-width: 1040px; margin-left: auto; margin-right: auto; padding-left: 16px; padding-right: 16px; box-sizing: border-box; }
+.head { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: end; border-bottom: 1px solid var(--brass); padding-bottom: 14px; }
+.h1 { font-weight: 600; font-size: clamp(42px, 8vw, 68px); line-height: 0.9; margin: 0; letter-spacing: 0.01em; }
+.lede { margin: 0; font-size: 17px; line-height: 1.4; max-width: 600px; color: var(--ivory); }
+
+.jamb { display: grid; grid-template-columns: max-content max-content max-content; gap: 0; margin-top: 20px; }
+.group { border-left: 1px solid var(--rule); padding: 0 10px 8px; min-width: 0; }
+.group:first-child { border-left: 0; padding-left: 0; }
+.groupName { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--dim); margin: 0 0 8px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+.knobs { display: flex; flex-wrap: wrap; gap: 6px 2px; }
+.knob { appearance: none; background: none; border: 0; padding: 4px 2px 0; margin: 0; cursor: pointer; color: inherit;
+  display: flex; flex-direction: column; align-items: center; width: 78px; height: 112px; font: inherit; }
+.face { box-sizing: border-box; width: 72px; height: 72px; border-radius:50%; background: var(--ivory-in); color: #4a3d2c;
+  border: 5px solid var(--ebony); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; line-height: 1; padding: 4px; margin-top: 6px; }
+.name { font-size: 12px; font-weight: 600; max-width: 56px; letter-spacing: 0.01em; }
+.foot { font-size: 16px; font-weight: 700; margin-top: 3px; font-variant-numeric: lining-nums; }
+.frac { font-size: 0.62em; margin-left: 1px; }
+.frac sup, .frac sub { font-size: 1em; line-height: 0; }
+.shaft { display: block; width: 22px; height: 4px; background: var(--ebony); border-bottom: 3px solid var(--oak2); }
+.knob[aria-pressed='true'] .face { width: 78px; height: 78px; margin-top: 0; background: var(--ivory); color: var(--ink); border-color: var(--brass); }
+.knob[aria-pressed='true'] .shaft { height: 18px; border-left: 3px solid #0a0806; }
+.knob[data-reed='1'] .face { color: #7d3a2c; }
+.knob[data-reed='1'][aria-pressed='true'] .face { color: var(--red); }
+.knob:hover .face { border-color: #6b5136; }
+.knob[aria-pressed='true']:hover .face { border-color: #d8b868; }
+.knob:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.pistons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; padding-bottom: 10px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-right: 6px; }
+button { font: inherit; border-radius:0; cursor: pointer; }
+.piston, .controls button, .range button { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ivory); background: var(--oak2);
+  border: 1px solid var(--brass); padding: 7px 10px; min-height: 36px; }
+.piston:hover, .controls button:hover, .range button:hover { background: var(--ebony); }
+.piston[data-cancel='1'] { border-color: var(--red); background: var(--red); }
+.controls button[aria-pressed='true'], .range button[aria-pressed='true'] { background: var(--ivory); color: var(--ink); }
+.piston:focus-visible, .controls button:focus-visible, .range button:focus-visible, input:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+
+.card { margin-top: 18px; }
+.cardHead, .chart { background: var(--card); color: var(--ink); }
+.cardHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; align-items: baseline; padding: 10px 14px 6px; border-bottom: 1px solid var(--ink); }
+.h2 { font-weight: 600; font-size: 22px; margin: 0; }
+.cardNote { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.5; color: #4d4234; }
+.chart { display: grid; grid-template-columns: repeat(24, 1fr); padding: 10px 14px 8px; gap: 0; }
+.col { display: flex; flex-direction: column; align-items: stretch; min-width: 0; border-left: 1px solid #d3c7ad; }
+.col:first-child { border-left: 0; }
+.barArea { position: relative; height: 120px; border-bottom: 1px solid var(--ink); }
+.over, .own { position: absolute; left: 18%; right: 18%; bottom: 0; }
+.over { background: #b7a888; }
+.own { background: var(--ink); }
+.hn { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-align: center; margin-top: 3px; color: #4d4234; }
+.hf { font-size: 12px; font-weight: 700; text-align: center; min-height: 14px; white-space: nowrap; }
+
+.console { margin-top: 20px; }
+.range { display: flex; margin-bottom: 8px; }
+.range button + button { margin-left: -1px; }
+.manual { position: relative; display: flex; height: 160px; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: var(--ebony); border: 8px solid var(--ebony); border-top-width: 12px; cursor: pointer; }
+.white { flex: 1 1 0; min-width: 0; position: relative; background: #ede3c8; border-right: 1px solid #8f8166; box-sizing: border-box; }
+.white:last-child { border-right: 0; }
+.white[data-on='1'] { background: #c9b88f; }
+.black { position: absolute; top: 0; height: 60%; background: #1b1511; border: 1px solid #000; border-top: 0; box-sizing: border-box; z-index: 1; }
+.black[data-on='1'] { background: #5a4a38; }
+.kl { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4d4234; pointer-events: none; }
+.black .kl { color: var(--dim); font-size: 10px; }
+.oct { position: absolute; left: 0; right: 0; top: 64%; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8f8166; pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.field { display: flex; flex-direction: column; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+input[type='range'] { accent-color: var(--brass); width: 130px; }
+.status { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--dim); margin-left: auto; min-height: 18px; }
+
+.notes { max-width: 720px; margin-top: 28px; font-size: 18px; line-height: 1.5; }
+.notes .h2 { border-bottom: 1px solid var(--brass); margin-bottom: 8px; }
+.notes p { margin: 0 0 12px; }
+
+@media (max-width: 1060px) {
+  .jamb { grid-template-columns: 1fr; }
+  .group { border-left: 0; padding: 0 0 8px; }
+}
+@media (max-width: 640px) {
+  .head { grid-template-columns: 1fr; gap: 8px; }
+  .lede { font-size: 16px; }
+  .knobs { gap: 4px 0; }
+  .knob { width: 65px; height: 100px; padding: 2px 0 0; }
+  .face { width: 60px; height: 60px; border-width: 4px; padding: 2px; }
+  .knob[aria-pressed='true'] .face { width: 64px; height: 64px; }
+  .name { font-size: 10.5px; max-width: 50px; }
+  .foot { font-size: 14px; }
+  .chart { padding: 8px 6px; }
+  .hn { font-size: 8px; }
+  .hf { font-size: 9px; }
+  .barArea { height: 90px; }
+  .manual { height: 130px; border-width: 6px; border-top-width: 8px; }
+  .kl { font-size: 10px; }
+  .status { margin-left: 0; width: 100%; }
+}

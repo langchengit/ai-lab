@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'drawstops',
+    title: 'Drawstops',
+    description: 'A pipe organ console with real stop footages, mutations, a mixture and reverb.',
+    category: 'Sound',
+    date: '2026-12-21',
+    component: lazy(() => import('./sites/drawstops')),
+  },
+  {
     slug: 'seasonal-lag',
     title: 'Seasonal Lag',
     description: 'Finds how many days the coldest and warmest days trail the solstices, for any place.',
