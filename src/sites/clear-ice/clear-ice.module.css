@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap');
+
+/* Reference: a laminated ice-safety wallet card and a fisheries survey cross-section.
+   White card, black type, sky blue water, warning red. */
+.page { --card: #fbfaf6; --ground: #e8ecee; --ink: #121417; --sky: #3a7ca5; --deep: #1b2a4a; --red: #b3261e; --green: #1f6f4a; --rule: #c4cbd0; --dim: #59626a;
+  min-height: 100vh; background: var(--ground); color: var(--ink); font-family: 'Archivo', sans-serif; padding: 52px 16px 48px; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 4px solid var(--ink); padding-bottom: 8px; }
+.h1 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(40px, 8vw, 76px); line-height: .9; margin: 0; text-transform: uppercase; }
+.lede { margin: 8px 0 0; max-width: 560px; font-size: 16px; line-height: 1.45; }
+.tag { background: var(--red); color: #fff; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 14px; padding: 6px 10px; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+.main { display: grid; grid-template-columns: 300px 1fr; gap: 18px; margin-top: 18px; }
+.panel { background: var(--card); border: 1px solid var(--ink); padding: 14px; }
+.ph { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: .04em; margin: 0 0 10px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.ctl { display: grid; gap: 6px; margin-bottom: 16px; }
+.ctl label { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; }
+.ctl output { font-family: 'Archivo Narrow', sans-serif; font-size: 20px; font-weight: 700; }
+input[type='range'] { width: 100%; accent-color: var(--deep); }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.seg { display: flex; }
+.seg button { flex: 1; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 8px; min-height: 38px; margin-right: -1px; cursor: pointer; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.eff { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; }
+.effL { font-size: 12px; color: var(--dim); margin: 4px 0 0; line-height: 1.4; }
+.section { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 80px 1fr 56px; align-items: center; border-bottom: 1px solid var(--rule); min-height: 40px; font-size: 14px; gap: 8px; }
+.list li:last-child { border-bottom: 0; }
+.need { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 18px; }
+.ok, .no { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; text-transform: uppercase; text-align: center; font-size: 13px; padding: 3px 0; }
+.ok { background: var(--green); color: #fff; }
+.no { background: #fff; color: var(--red); border: 1px solid var(--red); }
+.src { font-size: 12px; color: var(--dim); margin: 10px 0 0; line-height: 1.45; }
+.src a, .rules a { color: var(--deep); }
+.rules { margin-top: 18px; font-size: 15px; line-height: 1.5; }
+.rules ul { padding-left: 18px; margin: 6px 0; }
+@media (max-width: 800px) { .main, .cards { grid-template-columns: 1fr; } }

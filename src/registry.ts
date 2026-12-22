@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'clear-ice',
+    title: 'Clear Ice',
+    description: 'Checks an auger reading, white ice counted at half, against Red Cross and DNR ice guides.',
+    category: 'Resources',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/clear-ice')),
+  },
+  {
     slug: 'holiday-roads-2026',
     title: 'Holiday Roads 2026',
     description: 'AAA\'s year-end travel forecast and INRIX\'s best and worst hours to drive, day by day.',
