@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'tidal-bore',
+    title: 'Tidal Bore',
+    description: 'Simulates a big tide running up a shallow, narrowing river until the flood becomes a step.',
+    category: 'Simulations',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/tidal-bore')),
+  },
+  {
     slug: 'migration-clock',
     title: 'Migration Clock',
     description: 'Charts when a bird species is seen at each latitude, month by month, from GBIF records.',

@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: an Admiralty tide table and a hydrographic survey sheet. Chart paper, navy ink,
+   teal water, mud ochre, one vermillion mark for the bore. */
+.page { --paper: #efebe0; --sheet: #f8f5ee; --ink: #1b2a4a; --teal: #0f6e73; --mud: #b99a66; --verm: #c2410c; --rule: #cbc3b1; --dim: #5d6372;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans Condensed', sans-serif; padding: 52px 16px 40px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.h1 { margin: 0; font-weight: 700; font-size: clamp(36px, 6vw, 58px); line-height: 1; letter-spacing: -.01em; }
+.lede { margin: 6px 0 0; max-width: 640px; font-size: 16px; line-height: 1.45; }
+.clock { font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: right; margin: 0; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: 1fr 300px; gap: 14px; margin-top: 14px; }
+.view { position: relative; border: 1px solid var(--ink); background: #e4e0d4; height: min(56vh, 520px); min-height: 300px; touch-action: none; }
+.view canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.tag { position: absolute; left: 8px; bottom: 8px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: var(--sheet); border: 1px solid var(--ink); padding: 3px 6px; }
+.panel { border: 1px solid var(--ink); background: var(--sheet); padding: 12px; }
+.ph { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.ctl { display: grid; gap: 2px; margin-bottom: 10px; }
+.ctl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.ctl output { font-family: 'IBM Plex Mono', monospace; font-weight: 400; }
+input[type='range'] { width: 100%; accent-color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; margin: 4px 0 10px; }
+.btns button { font: inherit; font-size: 14px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 6px 10px; min-height: 36px; margin: 0 -1px -1px 0; cursor: pointer; }
+.btns button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); margin-top: 6px; }
+.readout div { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.k { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+.v { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; }
+.v[data-on='1'] { color: var(--verm); }
+.profile { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--sheet); margin-top: 14px; }
+.model { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-size: 15px; line-height: 1.5; }
+.model h2 { font-size: 16px; margin: 0 0 4px; }
+.model p { margin: 0; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .model { grid-template-columns: 1fr; } .view { height: 52vh; } }
