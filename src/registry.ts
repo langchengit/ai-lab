@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'yule-log',
+    title: 'Yule Log',
+    description: 'The fireplace channel, except the logs burn down and you have to keep the fire going.',
+    category: 'Fun',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/yule-log')),
+  },
+  {
     slug: 'tangled-lights',
     title: 'Tangled Lights',
     description: 'Untangle a net of holiday lights until no wire crosses another, and it switches on.',

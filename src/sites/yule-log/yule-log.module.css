@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap');
+
+/* Reference: a 1960s wood-cabinet television left on a fireplace channel overnight. */
+.page { --wood: #4a2e1c; --wood2: #3a2416; --ink: #161616; --cream: #ece4d2; --verm: #c2410c; --ochre: #d49a2a; --dim: #a69b85;
+  min-height: 100vh; background: #241a14; color: var(--cream); font-family: 'Space Mono', monospace; padding: 52px 16px 32px; }
+.set { max-width: 900px; margin: 0 auto; background: var(--wood); border: 2px solid var(--ink); padding: 18px; }
+.screenWrap { position: relative; background: var(--ink); border: 10px solid var(--wood2); outline: 2px solid var(--ink); }
+.screen { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: crosshair; touch-action: none; }
+.osd { position: absolute; left: 12px; top: 10px; margin: 0; font-family: 'VT323', monospace; font-size: 26px; color: var(--cream); line-height: 1; }
+.osd2 { position: absolute; right: 12px; top: 10px; margin: 0; font-family: 'VT323', monospace; font-size: 22px; color: var(--cream); text-align: right; line-height: 1.1; }
+.panel { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-top: 14px; }
+.h1 { margin: 0; font-family: 'VT323', monospace; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: .02em; }
+.p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--cream); max-width: 520px; }
+.knobs { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.knobs button { font: inherit; font-size: 13px; font-weight: 700; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); padding: 8px 12px; min-height: 42px; margin: 0 -2px -2px 0; cursor: pointer; }
+.knobs button[aria-pressed='true'] { background: var(--ochre); }
+button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.meter { display: flex; gap: 6px; align-items: center; font-size: 12px; margin-top: 8px; color: var(--dim); }
+.bar { width: 160px; height: 10px; border: 1px solid var(--cream); }
+.bar i { display: block; height: 100%; background: var(--verm); }
+@media (max-width: 640px) { .panel { grid-template-columns: 1fr; } .knobs { justify-content: flex-start; } .osd { font-size: 20px; } .osd2 { font-size: 16px; } .set { padding: 10px; } }
