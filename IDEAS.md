@@ -24,6 +24,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Night Crossing hook** (built 2026-12-18): a stealth game where the sea is your cover. The ferry rolls on a steady swell, and only while it rolls hard does the hull creak loud enough to hide your footsteps, so you read a roll gauge the way other stealth games read a guard's back.
 - **Even Keel hook** (built 2026-12-20): a stowage game where every box you load leans the ship, and every port you unload at leans her again, so the plan has to stay level now and after each call. A live gauge shows where the needle would go before you drop.
 - **Winter Road hook** (built 2026-12-21): lake ice breaks when a truck drives at the speed of the wave under it, and that speed rises with depth, so you drive either well under or well over a speed that changes as the lake deepens, and every place you crossed it stays cracked for the return leg.
+- **Hurry Hard hook** (built 2026-12-22): a curling game where you never throw. The skip calls it, a bot throws it a little off, and you are the two sweepers: hold to brush and the stone runs farther and straighter, and every lane you brush stays keen for the stones after it, so a good sweep now is a problem three stones later.
 - **Signal Lamp Duel**: a two-player party game on one keyboard. Each player sends Morse with one key from a ship's bridge; the other has to read it and answer before the convoy passes.
 - **Ropewalk**: a rhythm and timing game in a 3D rope works. Twist three strands at the right tempo as the walk lengthens; a slack beat leaves a soft spot that snaps under the final load test.
 - **Come By hook** (built 2026-12-17): you never touch the dog or the sheep. Four whistles steer a dog that obeys a beat late, the flock runs on flocking rules, and the score sheet is a trial judge's: gates, splits and the pen.
@@ -46,17 +47,21 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
+- **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
+- **Chimney draught**: warm flue gas in a cold chimney, the stack effect pulling air through the grate; height, outdoor temperature and damper sliders.
 - **Bread oven**: a wood-fired oven's floor and dome heating and cooling between bakes, with loaves that brown by the heat they get.
 - **Glacier calving front**: a 2D ice shelf in the sea where tides and meltwater crack off icebergs; sliders for water temperature and ice thickness.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
-- **Tidal bore**: a river mouth in 3D where a rising tide steepens into a travelling wave; channel width and depth sliders.
 
 ## Tools
+- **Gift wrap cutter**: enter a box's three sides and the roll width, and it lays out the sheet to cut with the least waste, including the overlap and end folds.
 - **Typing tester**: uses passages from real books.
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
 ## Visual / Sound / Fun
+- **Handbell choir**: a two-octave handbell table you play by keys, each bell with its real partials and a damp key; a part sheet scrolls by for one ringer or several.
+- **Frost on the pane**: a window that grows frost ferns from its edges by diffusion-limited growth, and clears where you breathe on it with a click.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
 - **Organ crawl**: a Sound page that builds a pipe from its scale (diameter, mouth, length) and lets you hear how each one changes the tone.
 - **Rose window**: build a rose window ring by ring with tracery rules, then light it at different hours.
@@ -66,6 +71,16 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- hurry-hard (Games): you only sweep; brushed lanes stay keen for later stones
+- roast-clock (Tools)
+- holiday-roads-2026 (News)
+- clear-ice (Resources)
+- migration-clock (Analysis)
+- tidal-bore (Simulations)
+- snow-globe (Visual)
+- steel-pan (Sound)
+- tangled-lights (Fun)
+- yule-log (Fun)
 - winter-road (Games): the ice breaks at the speed of the wave under it, which rises with depth; cracks stay for the return leg
 - righting-arm (Simulations)
 - seasonal-lag (Analysis)
