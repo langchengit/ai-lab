@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'hurry-hard',
+    title: 'Hurry Hard',
+    description: 'A curling game where you only sweep, and every lane you brush stays keen. 14 levels.',
+    category: 'Games',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/hurry-hard')),
+  },
+  {
     slug: 'winter-road',
     title: 'Winter Road',
     description: 'Haul freight over lake ice without driving at the speed that breaks it. 14 roads.',
