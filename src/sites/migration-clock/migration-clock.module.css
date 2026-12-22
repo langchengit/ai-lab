@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@400;600&display=swap');
+
+/* Reference: a natural history museum's phenology plate and a birder's field journal.
+   Cream paper, sepia ink, one teal ramp, an ochre accent for the peak line. */
+.page { --paper: #f3eee2; --sheet: #fbf8f0; --ink: #2a241c; --teal: #0f6e73; --ochre: #d49a2a; --rule: #d6ccb8; --dim: #6f6556;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Spectral', Georgia, serif; padding: 52px 16px 48px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.plate { font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0; }
+.h1 { font-weight: 700; font-size: clamp(38px, 7vw, 64px); line-height: 1; margin: 4px 0 6px; }
+.lede { font-size: 18px; line-height: 1.45; max-width: 700px; margin: 0 0 16px; }
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 14px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 12px 0; align-items: end; }
+.lab { font-family: 'Spline Sans Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); display: block; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; }
+.chips button, .seg button, .form button { font: inherit; font-size: 15px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); padding: 6px 10px; margin: 0 -1px -1px 0; min-height: 38px; cursor: pointer; }
+.chips button i { font-size: 13px; color: var(--dim); }
+.chips button[aria-pressed='true'], .seg button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.chips button[aria-pressed='true'] i { color: #cfc4ad; }
+.seg { display: flex; }
+.form { display: flex; margin-top: 8px; max-width: 420px; }
+.form input { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--ink); background: #fff; padding: 6px 8px; min-height: 38px; min-width: 0; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.figure { margin: 18px 0 0; background: var(--sheet); border: 1px solid var(--ink); padding: 14px; }
+.figH { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+.sp { font-size: 26px; font-weight: 700; margin: 0; }
+.sp i { font-weight: 400; font-size: 18px; color: var(--dim); }
+.status { font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--dim); margin: 0; }
+.err { color: #b3261e; }
+.svg { display: block; width: 100%; height: auto; }
+.read { font-size: 17px; line-height: 1.5; margin: 12px 0 0; max-width: 760px; }
+.key { display: flex; align-items: center; gap: 8px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: var(--dim); margin-top: 8px; flex-wrap: wrap; }
+.key span { display: inline-block; width: 22px; height: 12px; border: 1px solid var(--ink); }
+.notes { margin-top: 20px; font-size: 15px; line-height: 1.55; max-width: 760px; }
+.notes h2 { font-size: 20px; margin: 0 0 6px; }
+.notes a { color: var(--teal); }
+@media (max-width: 700px) { .controls { grid-template-columns: 1fr; } }

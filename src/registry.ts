@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'migration-clock',
+    title: 'Migration Clock',
+    description: 'Charts when a bird species is seen at each latitude, month by month, from GBIF records.',
+    category: 'Analysis',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/migration-clock')),
+  },
+  {
     slug: 'clear-ice',
     title: 'Clear Ice',
     description: 'Checks an auger reading, white ice counted at half, against Red Cross and DNR ice guides.',
