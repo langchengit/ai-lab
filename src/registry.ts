@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'roast-clock',
+    title: 'Roast Clock',
+    description: 'Works back from dinner time to when the turkey goes in, using the USDA roasting table.',
+    category: 'Tools',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/roast-clock')),
+  },
+  {
     slug: 'hurry-hard',
     title: 'Hurry Hard',
     description: 'A curling game where you only sweep, and every lane you brush stays keen. 14 levels.',
