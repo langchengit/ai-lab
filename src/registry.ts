@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'snow-globe',
+    title: 'Snow Globe',
+    description: 'A snow globe in 3D. Drag to shake it and the flakes swirl, slow and settle.',
+    category: 'Visual',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/snow-globe')),
+  },
+  {
     slug: 'tidal-bore',
     title: 'Tidal Bore',
     description: 'Simulates a big tide running up a shallow, narrowing river until the flood becomes a step.',

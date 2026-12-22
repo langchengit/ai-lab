@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a museum object photographed on seamless paper, with a typed accession label. */
+.page { --paper: #ece6da; --ink: #1c1a17; --red: #b3261e; --dim: #6d665b; --card: #f8f5ee;
+  position: fixed; inset: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', monospace; overflow: hidden; }
+.stage { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.label { position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100% - 40px)); background: var(--card); border: 1px solid var(--ink); padding: 12px 14px; }
+.no { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.title { margin: 2px 0 4px; font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; font-weight: 400; }
+.title i { color: var(--red); }
+.desc { margin: 0 0 10px; font-size: 12px; line-height: 1.5; }
+.row { display: flex; flex-wrap: wrap; margin-bottom: 8px; }
+.row button { font: inherit; font-size: 12px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 6px 9px; min-height: 34px; margin: 0 -1px -1px 0; cursor: pointer; }
+.row button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+.shake { font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.ctl { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ctl input { flex: 1; accent-color: var(--ink); }
+.hint { position: absolute; right: 20px; top: 20px; margin: 0; font-size: 12px; color: var(--dim); text-align: right; max-width: 220px; line-height: 1.5; }
+.err { position: absolute; left: 20px; top: 60px; right: 20px; margin: 0; border: 1px solid var(--ink); background: var(--card); padding: 10px; }
+@media (max-width: 600px) { .label { left: 10px; bottom: 10px; width: calc(100% - 20px); padding: 10px; } .title { font-size: 30px; } .hint { top: 44px; right: 12px; font-size: 11px; } .desc { display: none; } }
