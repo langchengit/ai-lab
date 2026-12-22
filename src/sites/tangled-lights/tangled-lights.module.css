@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: a 1950s hardware-store box of outdoor light sets, printed in two inks on card. */
+.page { --card: #efe6d2; --green: #1f6f4a; --dark: #123d29; --red: #b3261e; --ink: #1a1a17; --ochre: #d49a2a; --dim: #5e5a4c;
+  min-height: 100vh; background: var(--green); color: var(--ink); font-family: 'Courier Prime', monospace; padding: 52px 16px 32px; }
+.wrap { max-width: 980px; margin: 0 auto; background: var(--card); border: 3px solid var(--ink); }
+.band { background: var(--red); color: var(--card); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 3px solid var(--ink); }
+.h1 { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: clamp(30px, 6vw, 52px); line-height: 1; margin: 0; letter-spacing: .01em; }
+.set { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.board { position: relative; }
+.svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--dark); }
+.bar { display: flex; flex-wrap: wrap; gap: 0; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 3px solid var(--ink); }
+.stat { margin: 0; font-size: 15px; }
+.stat b { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 22px; }
+.btns { display: flex; flex-wrap: wrap; }
+.btns button { font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 7px 12px; min-height: 40px; margin: 0 -2px 0 0; cursor: pointer; }
+.btns button:hover { background: var(--ink); color: var(--card); }
+.btns button:disabled { opacity: .45; cursor: default; background: var(--card); color: var(--ink); }
+button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.how { margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 1.5; }
+.done { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; background: var(--card); border: 2px solid var(--ink); padding: 6px 14px; font-weight: 700; white-space: nowrap; }

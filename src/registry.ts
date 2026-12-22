@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'tangled-lights',
+    title: 'Tangled Lights',
+    description: 'Untangle a net of holiday lights until no wire crosses another, and it switches on.',
+    category: 'Fun',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/tangled-lights')),
+  },
+  {
     slug: 'steel-pan',
     title: 'Steel Pan',
     description: 'A tenor steel pan laid out in fourths and fifths. Tap to strike a note, hold to roll it.',
