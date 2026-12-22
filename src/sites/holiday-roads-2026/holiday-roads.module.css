@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&family=Overpass+Mono:wght@400;600&display=swap');
+
+/* Reference: a state highway department travel advisory and overhead guide signs.
+   Sign green, reflective white, amber for caution. */
+.page { --green: #1f6f4a; --dkgreen: #154d33; --white: #f6f4ee; --ink: #151a17; --amber: #d49a2a; --red: #b3261e; --rule: #c9c6bb; --dim: #5a5f5a;
+  min-height: 100vh; background: var(--white); color: var(--ink); font-family: 'Overpass', sans-serif; padding: 52px 16px 48px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.sign { background: var(--green); color: var(--white); padding: 18px 22px 20px; border: 4px solid var(--white); outline: 2px solid var(--green); }
+.kick { font-family: 'Overpass Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
+.h1 { font-weight: 900; font-size: clamp(36px, 7vw, 68px); line-height: .95; margin: 0; letter-spacing: -.01em; }
+.dek { font-size: 18px; max-width: 640px; margin: 10px 0 0; line-height: 1.4; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); margin: 18px 0; }
+.stat { padding: 10px 12px; border-right: 1px solid var(--ink); }
+.stat:last-child { border-right: 0; }
+.num { font-weight: 900; font-size: clamp(26px, 4vw, 40px); line-height: 1; margin: 0; }
+.lab { font-family: 'Overpass Mono', monospace; font-size: 12px; margin: 6px 0 0; color: var(--dim); line-height: 1.35; }
+.h2 { font-weight: 900; font-size: 24px; margin: 26px 0 4px; border-bottom: 3px solid var(--ink); padding-bottom: 4px; }
+.p { font-size: 16px; line-height: 1.5; max-width: 720px; margin: 8px 0; }
+.bars { display: block; width: 100%; height: auto; }
+.chartWrap { border: 1px solid var(--ink); padding: 10px; background: #fff; }
+.days { display: flex; flex-wrap: wrap; gap: 0; margin: 10px 0 0; }
+.days button { font: inherit; font-family: 'Overpass Mono', monospace; font-size: 13px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); padding: 8px 10px; min-height: 40px; margin: 0 -1px -1px 0; cursor: pointer; }
+.days button[aria-pressed='true'] { background: var(--green); color: var(--white); }
+.days button:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; position: relative; }
+.advice { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-top: 0; }
+.advice div { padding: 12px; }
+.advice div:first-child { background: var(--green); color: var(--white); }
+.advice div:last-child { background: var(--amber); color: var(--ink); }
+.adv { font-weight: 900; font-size: 26px; margin: 2px 0 0; line-height: 1.1; }
+.legend { font-family: 'Overpass Mono', monospace; font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+.sources { font-size: 14px; line-height: 1.5; padding-left: 18px; }
+.sources a { color: var(--green); font-weight: 700; }
+.note { font-family: 'Overpass Mono', monospace; font-size: 12px; color: var(--dim); margin-top: 18px; }
+@media (max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--ink); } .advice { grid-template-columns: 1fr; } }

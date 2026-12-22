@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'holiday-roads-2026',
+    title: 'Holiday Roads 2026',
+    description: 'AAA\'s year-end travel forecast and INRIX\'s best and worst hours to drive, day by day.',
+    category: 'News',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/holiday-roads-2026')),
+  },
+  {
     slug: 'roast-clock',
     title: 'Roast Clock',
     description: 'Works back from dinner time to when the turkey goes in, using the USDA roasting table.',
