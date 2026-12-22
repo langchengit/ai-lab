@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* Reference: a pan tuner's layout chart, inked on drafting paper, with the note areas numbered. */
+.page { --paper: #f2ede1; --ink: #1d1b17; --ochre: #d49a2a; --verm: #c2410c; --dim: #6c665b; --rule: #d1c8b5; --card: #faf7f0;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; padding: 52px 16px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+.h1 { margin: 0; font-weight: 800; font-size: clamp(40px, 7vw, 72px); line-height: .9; letter-spacing: -.02em; }
+.lede { margin: 10px 0 14px; font-size: 16px; line-height: 1.45; }
+.pan { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.note { cursor: pointer; }
+.note:focus-visible { outline: none; }
+.note:focus-visible ellipse { stroke: var(--verm); stroke-width: 4; }
+.side { border-left: 2px solid var(--ink); padding-left: 16px; }
+.k { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+.btns { display: flex; flex-wrap: wrap; }
+.btns button { font: inherit; font-size: 14px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); padding: 7px 10px; min-height: 38px; margin: 0 -1px -1px 0; cursor: pointer; }
+.btns button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.ctl { display: grid; gap: 4px; margin-bottom: 8px; font-size: 14px; }
+.ctl span { display: flex; justify-content: space-between; }
+.ctl input { accent-color: var(--ink); }
+.p { font-size: 14px; line-height: 1.5; margin: 0 0 8px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.start { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.start button { font: inherit; font-weight: 700; font-size: 18px; padding: 12px 18px; border: 2px solid var(--ink); background: var(--card); cursor: pointer; }
+.panWrap { position: relative; }
+.last { font-family: 'JetBrains Mono', monospace; font-size: 13px; min-height: 20px; margin: 6px 0 0; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 2px solid var(--ink); padding: 10px 0 0; } }

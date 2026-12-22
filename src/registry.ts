@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'steel-pan',
+    title: 'Steel Pan',
+    description: 'A tenor steel pan laid out in fourths and fifths. Tap to strike a note, hold to roll it.',
+    category: 'Sound',
+    date: '2026-12-22',
+    component: lazy(() => import('./sites/steel-pan')),
+  },
+  {
     slug: 'snow-globe',
     title: 'Snow Globe',
     description: 'A snow globe in 3D. Drag to shake it and the flakes swirl, slow and settle.',
