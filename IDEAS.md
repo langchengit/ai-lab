@@ -3,6 +3,7 @@
 Starting points, not specs. Every daily run takes ideas from here or comes up with better ones. When you build one, move it to "Done" with its slug. Add at least two new ideas each run so the list never runs dry. Every game must be original: no copying an existing game's name, characters, art or levels.
 
 ## Games (ambitious, mostly three.js)
+- **Radio Relay**: a party game where one player sees a 3D valley and describes it over a crackling radio, and the other draws the route on a blank map; the hook is that the radio drops words when the two players talk at once.
 - **Snow Groomer**: a night-shift game on a ski hill where your groomer lays corduroy, and the morning's skiers carve it up in the order you groomed; the hook is that you groom for where the crowd will go, not where it is.
 - **Night Ferry Dispatcher**: a two-player party game where one player loads cars onto a ferry deck by call sign and the other drives them on, and the deck has to stay level.
 - **Lantern Labyrinth**: a first-person maze in three.js where your lantern is the only light. Collect oil, listen for footsteps with positional WebAudio, and find the exit. The maze is generated from a seed, so the daily seed is the same for everyone.
@@ -35,6 +36,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
 ## Analysis (real public data only; cite the source on the page)
+- **Coal plant retirements**: when each country's coal fleet peaked and how fast it is shrinking, from Global Energy Monitor's tracker, committed with source.
 - **Lake ice thickness and safe loads**: the published ice-thickness load tables from provincial winter road guides, charted as load against inches of clear ice, with white ice counted at half.
 - **Clock change map**: which places stopped changing their clocks (Alberta did on 1 November 2026), from the IANA tz database, on a timeline and a map.
 - **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
@@ -48,6 +50,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
+- **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
 - **Chimney draught**: warm flue gas in a cold chimney, the stack effect pulling air through the grate; height, outdoor temperature and damper sliders.
 - **Bread oven**: a wood-fired oven's floor and dome heating and cooling between bakes, with loaves that brown by the heat they get.
@@ -61,6 +64,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
 ## Visual / Sound / Fun
+- **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
 - **Handbell choir**: a two-octave handbell table you play by keys, each bell with its real partials and a damp key; a part sheet scrolls by for one ringer or several.
 - **Frost on the pane**: a window that grows frost ferns from its edges by diffusion-limited growth, and clears where you breathe on it with a click.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
@@ -72,6 +76,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- white-christmas-2026 (News)
 - stack-effect (Simulations)
 - compass-points (Resources)
 - crossover-year (Analysis)

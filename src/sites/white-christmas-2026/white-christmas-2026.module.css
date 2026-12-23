@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;700&display=swap');
+
+/* Reference: the weather page of a mid-century broadsheet. Newsprint grey-white, black ink,
+   column rules, a single red for this year's figure. */
+.page { --paper: #f1efe9; --ink: #161616; --red: #b3261e; --dim: #5b5850; --rule: #b9b4a8;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Old Standard TT', Georgia, serif; padding: 56px 20px 48px; }
+.page > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.mast { text-align: center; border-bottom: 4px double var(--ink); padding-bottom: 10px; }
+.date { margin: 0; font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.title { margin: 8px 0 2px; font-weight: 700; font-size: clamp(40px, 8.5vw, 82px); line-height: 1; }
+.sub { margin: 0; font-style: italic; font-size: 18px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0; margin-top: 16px; }
+.lead { padding-right: 22px; border-right: 1px solid var(--ink); }
+.side { padding-left: 22px; }
+.head { font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; margin: 18px 0 6px; border-top: 1px solid var(--ink); padding-top: 8px; }
+.lead > .head:first-child, .side > .head:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.p { margin: 0 0 10px; font-size: 17px; line-height: 1.5; hyphens: auto; }
+.cite { font-family: 'Libre Franklin', sans-serif; font-weight: 500; font-size: 12px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); white-space: nowrap; margin-left: 2px; }
+.cite::before { content: '['; text-decoration: none; }
+.cite::after { content: ']'; }
+a:hover { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.fig { margin: 14px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0; }
+.fig svg { display: block; width: 100%; height: auto; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.tick { font-family: 'Libre Franklin', sans-serif; font-size: 11px; fill: var(--dim); text-anchor: middle; }
+.lab { font-family: 'Libre Franklin', sans-serif; font-size: 13px; fill: var(--ink); }
+.val { font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 13px; fill: var(--ink); }
+.bar { fill: var(--ink); }
+.barNow { fill: var(--red); }
+.barRange { fill: var(--red); opacity: .45; }
+.cap { font-size: 13px; font-style: italic; color: var(--dim); margin-top: 4px; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 6px; }
+.table thead th { font-family: 'Libre Franklin', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; text-align: left; border-bottom: 2px solid var(--ink); padding: 3px 4px; }
+.table tbody th { font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 13px; text-align: left; vertical-align: top; padding: 6px 8px 6px 4px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.table td { padding: 6px 4px; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.src { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.src a { color: var(--ink); }
+.note { font-size: 13px; color: var(--dim); font-style: italic; margin-top: 12px; }
+@media (max-width: 760px) {
+  .cols { grid-template-columns: 1fr; }
+  .lead { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+  .side { padding-left: 0; padding-top: 12px; }
+  .p { font-size: 16px; }
+}

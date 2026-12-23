@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'white-christmas-2026',
+    title: 'White Christmas 2026',
+    description: 'Where forecasters expect snow on the ground on Christmas morning in the US and Canada.',
+    category: 'News',
+    date: '2026-12-23',
+    component: lazy(() => import('./sites/white-christmas-2026')),
+  },
+  {
     slug: 'stack-effect',
     title: 'Stack Effect',
     description: 'Simulates warm air leaving a building at the top and pulling cold air in at the bottom.',
