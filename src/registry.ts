@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'cross-bearing',
+    title: 'Cross Bearing',
+    description: 'Be a fire lookout: cross smoke bearings from two towers and send a crew. 14 shifts.',
+    category: 'Games',
+    date: '2026-12-23',
+    component: lazy(() => import('./sites/cross-bearing')),
+  },
+  {
     slug: 'yule-log',
     title: 'Yule Log',
     description: 'The fireplace channel, except the logs burn down and you have to keep the fire going.',
