@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: an engraved 19th-century mariner's compass card and a ship's chandler's printed table.
+   Cream stock, black engraving, one red for the point you are on. */
+.page { --paper: #efe7d6; --ink: #161616; --red: #b3261e; --dim: #5d5446; --rule: #c7b99c;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IM Fell English', Georgia, serif; padding: 64px 20px 56px; }
+.page > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+.head { text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+.kicker { margin: 0; font-family: 'Courier Prime', monospace; text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: var(--red); }
+.title { margin: 4px 0 6px; font-weight: 400; font-size: clamp(46px, 10vw, 84px); line-height: 1; letter-spacing: .02em; }
+.lede { margin: 0 auto; max-width: 560px; font-size: 19px; line-height: 1.4; font-style: italic; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+.cardWrap { margin: 0; }
+.card { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+.ring { fill: #f6f0e2; stroke: var(--ink); stroke-width: 1.5; }
+.ring2 { fill: none; stroke: var(--ink); stroke-width: .8; }
+.tick { stroke: var(--ink); stroke-width: .8; }
+.dark { fill: var(--ink); }
+.light { fill: #f6f0e2; stroke: var(--ink); stroke-width: .7; }
+.pt { cursor: pointer; outline: none; }
+.pt[data-on='1'] .dark { fill: var(--red); }
+.pt[data-on='1'] .light { stroke: var(--red); }
+.pt:focus-visible .light { stroke: var(--red); stroke-width: 2; }
+.cardinal { font-size: 22px; text-anchor: middle; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: #f6f0e2; stroke-width: 4px; }
+.pin { fill: #f6f0e2; stroke: var(--ink); stroke-width: 1.5; }
+.mark { fill: var(--red); }
+.caption { text-align: center; font-size: 14px; font-style: italic; color: var(--dim); margin-top: 6px; }
+.detail { border: 1px solid var(--ink); padding: 16px 18px; background: #f6f0e2; }
+.k { margin: 0; font-family: 'Courier Prime', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.name { margin: 4px 0 0; font-weight: 400; font-size: 36px; line-height: 1.05; color: var(--red); }
+.abbr { margin: 2px 0 10px; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 18px; }
+.facts { margin: 0; border-top: 1px solid var(--ink); }
+.facts div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 5px 0; }
+.facts dt { font-style: italic; }
+.facts dd { margin: 0; font-family: 'Courier Prime', monospace; }
+.note { font-size: 16px; line-height: 1.4; margin: 10px 0; }
+.stepper { display: flex; margin-bottom: 16px; }
+button { font-family: 'Courier Prime', monospace; font-size: 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 7px 10px; cursor: pointer; border-radius:0; min-height: 38px; }
+button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.stepper button + button { margin-left: -1px; }
+.lookup { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 10px; }
+.lookup span { font-family: 'Courier Prime', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.lookup input { font-family: 'Courier Prime', monospace; font-size: 22px; border: 1px solid var(--ink); background: #fff; padding: 4px 8px; width: 140px; margin-top: 4px; border-radius:0; }
+.out { font-size: 16px; line-height: 1.4; margin: 8px 0 0; min-height: 44px; }
+.section { margin-top: 36px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.h2 { margin: 0 0 6px; font-weight: 400; font-size: 32px; }
+.body { margin: 0 0 12px; font-size: 17px; line-height: 1.45; max-width: 640px; }
+.box { list-style: none; margin: 0; padding: 0; columns: 4 200px; column-gap: 20px; column-rule: 1px solid var(--rule); }
+.box li { break-inside: avoid; }
+.box button { display: flex; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: none; padding: 4px 2px; min-height: 30px; text-align: left; font-family: 'IM Fell English', serif; font-size: 16px; gap: 10px; }
+.box button[data-on='1'] { color: var(--red); }
+.box button:hover { background: var(--ink); color: var(--paper); }
+.num { font-family: 'Courier Prime', monospace; font-size: 12px; width: 52px; flex: none; padding-top: 3px; color: var(--dim); }
+.box button:hover .num { color: inherit; }
+.rules { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.5; max-width: 680px; }
+.rules b { font-weight: 400; font-style: italic; }
+.big { font-family: 'Courier Prime', monospace; font-size: 26px; color: var(--red); }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.choices button { margin: 0 -1px -1px 0; text-align: left; font-family: 'IM Fell English', serif; font-size: 18px; padding: 10px 12px; }
+.choices button:disabled { cursor: default; color: var(--dim); }
+.choices button[data-state='right'] { background: var(--ink); color: var(--paper); }
+.choices button[data-state='wrong'] { color: var(--red); text-decoration: line-through; }
+.score { font-size: 16px; margin: 12px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.next { margin-left: 4px; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .name { font-size: 30px; }
+  .choices { grid-template-columns: 1fr; }
+}

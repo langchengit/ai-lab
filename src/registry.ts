@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'compass-points',
+    title: 'Compass Points',
+    description: 'The 32 points of the compass with names, bearings, a degree lookup and a drill.',
+    category: 'Resources',
+    date: '2026-12-23',
+    component: lazy(() => import('./sites/compass-points')),
+  },
+  {
     slug: 'crossover-year',
     title: 'Crossover Year',
     description: 'Finds the year one power source overtook another in 74 countries, from 1990 to 2025.',
