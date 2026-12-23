@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'crossover-year',
+    title: 'Crossover Year',
+    description: 'Finds the year one power source overtook another in 74 countries, from 1990 to 2025.',
+    category: 'Analysis',
+    date: '2026-12-23',
+    component: lazy(() => import('./sites/crossover-year')),
+  },
+  {
     slug: 'cross-bearing',
     title: 'Cross Bearing',
     description: 'Be a fire lookout: cross smoke bearings from two towers and send a crew. 14 shifts.',

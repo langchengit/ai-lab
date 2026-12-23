@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+/* Reference: a national statistical yearbook. Off-white stock, black rules, one red for the
+   series you are asking about, condensed grotesque for figures, a book serif for the notes. */
+.page { --paper: #f4f1ea; --ink: #161616; --red: #c2410c; --dim: #5f5a50; --rule: #c9c2b2;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; padding: 64px 20px 48px; }
+.page > * { max-width: 860px; margin-left: auto; margin-right: auto; }
+.head { border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.kicker { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: var(--red); }
+.title { margin: 2px 0 8px; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: .95; }
+.lede { margin: 0; font-size: 18px; line-height: 1.45; max-width: 600px; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0; margin-top: 18px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+.field { display: flex; flex-direction: column; margin-right: 14px; margin-bottom: 6px; }
+.field span { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+.field select, .swap { font: 500 16px 'Archivo Narrow', sans-serif; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 6px 8px; min-height: 38px; border-radius:0; }
+.swap { cursor: pointer; margin-bottom: 6px; background: var(--paper); }
+.swap:hover { background: var(--ink); color: var(--paper); }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.swA { color: var(--red); }
+.swB { color: var(--ink); }
+.figure { margin-top: 26px; }
+.h2 { margin: 0 0 8px; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; }
+.chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.gridline { stroke: var(--rule); stroke-width: 1; }
+.base { stroke: var(--ink); stroke-width: 1.5; }
+.ytick, .xtick, .unit { font-family: 'Archivo Narrow', sans-serif; font-size: 12px; fill: var(--dim); }
+.ytick { text-anchor: end; }
+.xtick { text-anchor: middle; }
+.lineA { fill: none; stroke: var(--red); stroke-width: 3; }
+.lineB { fill: none; stroke: var(--ink); stroke-width: 2; }
+.cross { stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+.crossLab { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 14px; fill: var(--red); }
+.hoverLine { stroke: var(--dim); stroke-width: 1; }
+.dotA { fill: var(--red); }
+.dotB { fill: var(--ink); }
+.readout { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-family: 'Archivo Narrow', sans-serif; font-size: 16px; min-height: 22px; }
+.note { margin: 0 0 10px; color: var(--dim); font-size: 15px; }
+.timeline { border-top: 1px solid var(--ink); position: relative; padding-top: 22px; }
+.axis { position: absolute; top: 4px; left: 170px; right: 48px; height: 14px; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; color: var(--dim); }
+.axis span { position: absolute; transform: translateX(-50%); }
+.row { display: grid; grid-template-columns: 170px 1fr 48px; align-items: center; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 3px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.row:hover .name, .row[data-on='1'] .name { color: var(--red); }
+.row[data-on='1'] { background: #ebe5d8; }
+.name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+.track { position: relative; height: 12px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.track::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; border-top: 1px dotted var(--rule); }
+.track i { position: absolute; top: 1px; width: 10px; height: 10px; margin-left: -5px; background: var(--red); border-radius:50%; }
+.yr { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; text-align: right; font-size: 14px; }
+.list { font-size: 14px; line-height: 1.6; margin: 12px 0 0; }
+.inline { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); cursor: pointer; }
+.inline:hover { color: var(--red); }
+.foot { margin-top: 32px; border-top: 3px solid var(--ink); padding-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.5; }
+.foot p { margin: 0 0 6px; }
+.foot a { color: var(--ink); }
+@media (max-width: 560px) {
+  .page { padding: 60px 12px 40px; }
+  .row { grid-template-columns: 110px 1fr 40px; }
+  .axis { left: 110px; right: 40px; }
+  .lede { font-size: 16px; }
+  .ytick, .xtick, .unit { font-size: 22px; }
+  .crossLab { font-size: 24px; }
+}
