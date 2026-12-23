@@ -72,6 +72,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- stack-effect (Simulations)
 - compass-points (Resources)
 - crossover-year (Analysis)
 - cross-bearing (Games): you see the smoke's direction, never its distance; cross two towers' bearings to place it

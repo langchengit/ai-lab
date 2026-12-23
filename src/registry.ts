@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'stack-effect',
+    title: 'Stack Effect',
+    description: 'Simulates warm air leaving a building at the top and pulling cold air in at the bottom.',
+    category: 'Simulations',
+    date: '2026-12-23',
+    component: lazy(() => import('./sites/stack-effect')),
+  },
+  {
     slug: 'compass-points',
     title: 'Compass Points',
     description: 'The 32 points of the compass with names, bearings, a degree lookup and a drill.',
