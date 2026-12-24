@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'handbell-table',
+    title: 'Handbell Table',
+    description: 'Two octaves of handbells on a padded table in 3D, with a carol part to ring along to.',
+    category: 'Sound',
+    date: '2026-12-24',
+    component: lazy(() => import('./sites/handbell-table')),
+  },
+  {
     slug: 'news-printout',
     title: 'News Printout',
     description: 'Prints Wikipedia\'s In the news stories for any date, with every article they link to.',

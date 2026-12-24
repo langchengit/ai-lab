@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Reference: a church carol-service programme on cream card, set in Caslon, laid on a choir's
+   navy-covered bell table. Ochre for the next bell, like gilt on the programme's rule. */
+.page { --navy: #1b2a4a; --card: #f3ecdc; --ink: #1d1a15; --ochre: #d49a2a; --dim: #6b6152; --rule: #cdbf9f;
+  position: fixed; inset: 0; background: var(--navy); color: var(--ink); font-family: 'Libre Caslon Text', Georgia, serif; overflow: hidden; }
+.stage { position: absolute; inset: 0; touch-action: manipulation; }
+.no3d { position: absolute; top: 200px; left: 16px; right: 16px; background: var(--card); padding: 10px; margin: 0; }
+.card { position: absolute; top: 48px; left: 12px; width: 360px; background: var(--card); border: 1px solid var(--ink); padding: 12px 14px; }
+.kick { margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.title { margin: 4px 0 8px; font-size: 34px; line-height: 1; font-weight: 700; border-bottom: 2px solid var(--ochre); padding-bottom: 6px; }
+.body { margin: 0 0 6px; font-size: 14px; line-height: 1.45; }
+.fine { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--dim); font-style: italic; }
+.row { display: flex; flex-wrap: wrap; margin-top: 8px; }
+button, select { font: inherit; font-size: 13px; background: var(--card); color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; min-height: 36px; cursor: pointer; margin-right: -1px; border-radius:0; }
+button:hover { background: var(--ink); color: var(--card); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+kbd { font: inherit; font-size: 10px; border: 1px solid currentColor; padding: 0 3px; margin-left: 6px; }
+.part { position: absolute; left: 12px; right: 12px; bottom: 58px; background: var(--card); border: 1px solid var(--ink); padding: 8px 12px; }
+.partHead { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 10px; }
+.partHead label { display: flex; flex-direction: column; }
+.k { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.credit { font-style: italic; font-size: 13px; color: var(--dim); padding-bottom: 8px; }
+.count { margin-left: auto; font-size: 12px; color: var(--dim); padding-bottom: 8px; }
+.notes { list-style: none; display: flex; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.notes li { flex-basis: 0; min-width: 34px; border-right: 1px solid var(--rule); padding: 4px 4px 2px; display: flex; flex-direction: column; }
+.notes li[data-now='1'] { background: var(--ochre); }
+.notes li[data-done='1'] { color: #a59a85; }
+.nn { font-weight: 700; font-size: 15px; }
+.kk { font-size: 11px; color: var(--dim); min-height: 14px; }
+.keys { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; list-style: none; margin: 0; padding: 0; }
+.keys li { flex: 1; min-width: 0; }
+.keys button { width: 100%; min-height: 42px; padding: 2px 0; font-size: 11px; margin: 0 -1px 0 0; }
+.keys li[data-sharp='1'] button { background: var(--ink); color: var(--card); }
+.keys li[data-sharp='1'] button:hover { background: var(--ochre); color: var(--ink); }
+
+@media (max-width: 760px) {
+  .card { width: auto; right: 12px; padding: 8px 10px; }
+  .title { font-size: 26px; }
+  .fine { display: none; }
+  .body { font-size: 13px; margin: 0; }
+  .credit { display: none; }
+  .keys button { font-size: 9px; min-height: 46px; }
+  .part { bottom: 8px; }
+  .keys { display: none; }
+}
