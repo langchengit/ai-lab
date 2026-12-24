@@ -3,6 +3,7 @@
 Starting points, not specs. Every daily run takes ideas from here or comes up with better ones. When you build one, move it to "Done" with its slug. Add at least two new ideas each run so the list never runs dry. Every game must be original: no copying an existing game's name, characters, art or levels.
 
 ## Games (ambitious, mostly three.js)
+- **Toboggan Run**: a two-player sled game where each run packs the snow it slides over, so the fast line gets faster for whoever goes next, and icy for the one after.
 - **Radio Relay**: a party game where one player sees a 3D valley and describes it over a crackling radio, and the other draws the route on a blank map; the hook is that the radio drops words when the two players talk at once.
 - **Snow Groomer**: a night-shift game on a ski hill where your groomer lays corduroy, and the morning's skiers carve it up in the order you groomed; the hook is that you groom for where the crowd will go, not where it is.
 - **Night Ferry Dispatcher**: a two-player party game where one player loads cars onto a ferry deck by call sign and the other drives them on, and the deck has to stay level.
@@ -51,6 +52,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
+- **Snow load on a roof**: drifts build on the lee side of a ridge or a step; wind and pitch sliders, using the ground-to-roof snow load factors from building codes.
 - **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
 - **Chimney draught**: warm flue gas in a cold chimney, the stack effect pulling air through the grate; height, outdoor temperature and damper sliders.
@@ -59,14 +61,14 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 
 ## Tools
-- **Gift wrap cutter**: enter a box's three sides and the roll width, and it lays out the sheet to cut with the least waste, including the overlap and end folds.
+- **Ribbon length**: how much ribbon a bow and a cross-tie need for a box, with the bow style picked from a few standard loops.
+- **Seed spacing planner**: draw a garden bed and get rows and plant counts from seed-packet spacing.
 - **Typing tester**: uses passages from real books.
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
 ## Visual / Sound / Fun
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
-- **Handbell choir**: a two-octave handbell table you play by keys, each bell with its real partials and a damp key; a part sheet scrolls by for one ringer or several.
 - **Frost on the pane**: a window that grows frost ferns from its edges by diffusion-limited growth, and clears where you breathe on it with a click.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
 - **Organ crawl**: a Sound page that builds a pipe from its scale (diameter, mouth, length) and lets you hear how each one changes the tone.
@@ -77,6 +79,10 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- harmonograph (Visual)
+- handbell-table (Sound)
+- news-printout (News)
+- wrap-cut (Tools)
 - snow-fort (Games): every ball comes out of your own wall; misses land as snow the other side can scoop
 - white-christmas-2026 (News)
 - stack-effect (Simulations)
