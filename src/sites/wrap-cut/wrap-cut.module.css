@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+/* Reference: a dressmaker's tissue sewing pattern. Tan tissue, black printing, red cutting lines,
+   condensed capitals for the pattern labels. */
+.page { --tissue: #eadfc6; --paper: #f4eedf; --ink: #1a1712; --red: #b3261e; --dim: #6a604f; --rule: #c9b995;
+  min-height: 100vh; background: var(--tissue); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; padding: 56px 20px 48px; }
+.head { max-width: 1100px; margin: 0 auto 18px; border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.kick { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.title { margin: 2px 0 6px; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(48px, 10vw, 96px); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; }
+.lede { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.45; }
+.grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+.inputs { background: var(--paper); border: 1px solid var(--ink); padding: 12px 14px 14px; }
+.h2 { margin: 14px 0 6px; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.field { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 8px; margin: 6px 0; font-size: 15px; }
+.inp { display: flex; border: 1px solid var(--ink); background: #fff; }
+.inp input { width: 100%; min-width: 0; border: 0; font: inherit; padding: 6px 8px; background: transparent; color: var(--ink); }
+.inp em { font-style: normal; font-family: 'Archivo Narrow', sans-serif; padding: 6px 8px; border-left: 1px solid var(--rule); color: var(--dim); }
+.inp:focus-within { outline: 2px solid var(--red); outline-offset: 1px; }
+.units { display: flex; }
+.units button { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 15px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; margin-right: -1px; }
+.units button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.note { margin: 10px 0 0; font-size: 13px; color: var(--dim); line-height: 1.4; }
+.out { min-width: 0; }
+.warn { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--red); color: var(--red); background: var(--paper); }
+.cutline { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; border: 1px solid var(--ink); background: var(--paper); }
+.cutline > div { padding: 8px 12px; border-right: 1px solid var(--rule); }
+.cutline > div:last-child { border-right: 0; }
+.k { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.big { margin: 0; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--red); }
+.big small { font-size: 18px; }
+.mid { margin: 4px 0 0; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 22px; }
+.steps { margin: 14px 0; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+.svg { display: block; width: 100%; max-height: 520px; background: var(--paper); border: 1px solid var(--ink); }
+.sheet { fill: #fbf7ec; stroke: var(--red); }
+.faceA { fill: rgba(26, 23, 18, 0.07); stroke: var(--ink); }
+.faceB { fill: rgba(26, 23, 18, 0.03); stroke: var(--ink); }
+.fold { stroke: var(--ink); fill: none; }
+.overlap { fill: rgba(179, 38, 30, 0.14); }
+.dim { fill: var(--red); font-family: 'Archivo Narrow', sans-serif; font-weight: 700; }
+.lab { fill: var(--dim); font-family: 'Archivo Narrow', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.legend { margin: 6px 0 16px; font-size: 13px; color: var(--dim); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.swA, .swO { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--ink); background: rgba(26, 23, 18, 0.07); }
+.swO { background: rgba(179, 38, 30, 0.2); border-color: var(--red); margin-left: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.table caption { text-align: left; font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; padding: 0 0 6px; }
+.table th { text-align: left; font-family: 'Archivo Narrow', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--ink); padding: 6px 8px; }
+.table td { padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+.table tr[data-best='1'] td { font-weight: 600; color: var(--red); }
+
+@media (max-width: 760px) {
+  .page { padding: 52px 12px 32px; }
+  .grid { grid-template-columns: 1fr; }
+  .cutline { grid-template-columns: 1fr 1fr; }
+  .cutline > div:nth-child(2) { border-right: 0; }
+  .cutline > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .table th:nth-child(4), .table td:nth-child(4) { display: none; }
+}

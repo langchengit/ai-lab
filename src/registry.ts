@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'wrap-cut',
+    title: 'Wrap Cut',
+    description: 'Finds the shortest piece of wrapping paper to cut for a box, and marks the folds.',
+    category: 'Tools',
+    date: '2026-12-24',
+    component: lazy(() => import('./sites/wrap-cut')),
+  },
+  {
     slug: 'snow-fort',
     title: 'Snow Fort',
     description: 'A snowball fight where every ball you scoop comes out of your own wall. 14 yards.',
