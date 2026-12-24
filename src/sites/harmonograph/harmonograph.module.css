@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap');
+
+/* Reference: the plates in Edwardian books on vibration figures, pen traces printed on cream card
+   with a numbered italic caption under each, and a thin double rule round the plate. */
+.page { --card: #f2ead8; --page: #e4dbc6; --ink: #1a1714; --dim: #6a5f4e; --verm: #c2410c; --rule: #bfb092;
+  min-height: 100vh; background: var(--page); color: var(--ink); font-family: 'IM Fell English', Georgia, serif; padding: 52px 20px 40px; }
+.head { max-width: 1120px; margin: 0 auto 14px; text-align: center; }
+.kick { margin: 0; font-family: 'IM Fell English SC', serif; font-size: 16px; letter-spacing: .12em; color: var(--dim); }
+.title { margin: 0; font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: clamp(42px, 9vw, 84px); line-height: 1; letter-spacing: .04em; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; }
+.layout { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.plate { margin: 0; }
+.frame { background: var(--card); border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 4px; padding: 3%; margin: 5px; }
+.canvas { display: block; width: 100%; aspect-ratio: 1; }
+.cap { margin: 14px 5px 0; font-style: italic; font-size: 17px; text-align: center; }
+.figno { font-style: normal; font-family: 'IM Fell English SC', serif; }
+.panel { background: var(--card); border: 1px solid var(--ink); padding: 14px 16px; }
+.note { margin: 0 0 8px; font-size: 16px; line-height: 1.45; }
+.h2 { margin: 14px 0 6px; font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: 17px; letter-spacing: .06em; border-bottom: 1px solid var(--rule); }
+.ratios { display: flex; flex-wrap: wrap; }
+button { font: inherit; font-size: 15px; background: var(--card); color: var(--ink); border: 1px solid var(--ink); padding: 5px 10px; min-height: 36px; cursor: pointer; margin: 0 -1px -1px 0; display: inline-flex; align-items: center; gap: 6px; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+button:hover:not(:disabled) { color: var(--verm); }
+button[aria-pressed='true']:hover { color: var(--card); }
+button:disabled { color: #a99d86; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.sw { width: 12px; height: 12px; border: 1px solid var(--card); display: inline-block; }
+.slider { display: block; margin: 8px 0; }
+.slider span { display: flex; justify-content: space-between; font-size: 15px; }
+.slider b { font-weight: 400; font-style: italic; }
+.slider input { width: 100%; accent-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; margin-top: 14px; }
+.kept { max-width: 1120px; margin: 28px auto 0; }
+.keptGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.keptGrid figure { margin: 0; }
+.keptGrid img { display: block; width: 100%; background: var(--card); border: 1px solid var(--ink); }
+.keptGrid figcaption { font-style: italic; font-size: 13px; margin-top: 4px; }
+
+@media (max-width: 820px) {
+  .page { padding: 52px 12px 32px; }
+  .layout { grid-template-columns: 1fr; }
+}

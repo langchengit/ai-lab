@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'harmonograph',
+    title: 'Harmonograph',
+    description: 'A three-pendulum drawing machine that traces decaying figures in ink on a card.',
+    category: 'Visual',
+    date: '2026-12-24',
+    component: lazy(() => import('./sites/harmonograph')),
+  },
+  {
     slug: 'handbell-table',
     title: 'Handbell Table',
     description: 'Two octaves of handbells on a padded table in 3D, with a carol part to ring along to.',
