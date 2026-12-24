@@ -27,6 +27,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Winter Road hook** (built 2026-12-21): lake ice breaks when a truck drives at the speed of the wave under it, and that speed rises with depth, so you drive either well under or well over a speed that changes as the lake deepens, and every place you crossed it stays cracked for the return leg.
 - **Hurry Hard hook** (built 2026-12-22): a curling game where you never throw. The skip calls it, a bot throws it a little off, and you are the two sweepers: hold to brush and the stone runs farther and straighter, and every lane you brush stays keen for the stones after it, so a good sweep now is a problem three stones later.
 - **Cross Bearing hook** (built 2026-12-23): a fire lookout game where you can see which way the smoke is but never how far. You read your bearing off a fire finder, another tower radios theirs, and the crew goes where the two lines cross; with three strikes at once, two lines can cross where no fire is.
+- **Snow Fort hook** (built 2026-12-24): a snowball fight where the snow is the economy. You scoop every ball from the snow in front of you, which behind your wall is the wall, and every miss lands as snow in somebody's yard, so a wild throw arms them and a careful one costs you cover.
 - **Signal Lamp Duel**: a two-player party game on one keyboard. Each player sends Morse with one key from a ship's bridge; the other has to read it and answer before the convoy passes.
 - **Ropewalk**: a rhythm and timing game in a 3D rope works. Twist three strands at the right tempo as the walk lengthens; a slack beat leaves a soft spot that snaps under the final load test.
 - **Come By hook** (built 2026-12-17): you never touch the dog or the sheep. Four whistles steer a dog that obeys a beat late, the flock runs on flocking rules, and the score sheet is a trial judge's: gates, splits and the pen.
@@ -76,6 +77,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- snow-fort (Games): every ball comes out of your own wall; misses land as snow the other side can scoop
 - white-christmas-2026 (News)
 - stack-effect (Simulations)
 - compass-points (Resources)

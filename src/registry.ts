@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'snow-fort',
+    title: 'Snow Fort',
+    description: 'A snowball fight where every ball you scoop comes out of your own wall. 14 yards.',
+    category: 'Games',
+    date: '2026-12-24',
+    component: lazy(() => import('./sites/snow-fort')),
+  },
+  {
     slug: 'white-christmas-2026',
     title: 'White Christmas 2026',
     description: 'Where forecasters expect snow on the ground on Christmas morning in the US and Canada.',
