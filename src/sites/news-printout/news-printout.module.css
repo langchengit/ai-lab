@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Reference: 1970s green-bar continuous-form computer paper from a line printer, with tractor-feed
+   holes down both margins and bands of pale green every three lines. */
+.page { --paper: #f7f6ef; --bar: #dcebd8; --ink: #202020; --green: #1f6f4a; --dim: #5c6158; --hole: #c9c7bb;
+  min-height: 100vh; background: #c8c4b6; color: var(--ink); font-family: 'Courier Prime', 'Courier New', monospace; padding: 52px 12px 40px; }
+.form { max-width: 860px; margin: 0 auto; background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 18px 12px, var(--hole) 0 5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 18px) 12px, var(--hole) 0 5px, transparent 5.5px),
+    repeating-linear-gradient(to bottom, var(--bar) 0 72px, transparent 72px 144px);
+  background-size: 100% 24px, 100% 24px, 100% 144px;
+  padding: 24px 56px 32px; border-left: 1px dashed #a8a598; border-right: 1px dashed #a8a598; }
+.head { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+.job { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--green); }
+.title { margin: 6px 0; font-weight: 700; font-size: clamp(38px, 8vw, 64px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
+.lede { margin: 0 0 12px; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0; }
+.controls button, .dateField input { font: inherit; font-size: 15px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; min-height: 40px; margin-right: -1px; cursor: pointer; }
+.controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.controls button:disabled { color: #9a9a90; cursor: default; }
+.dateField { display: flex; flex-direction: column; }
+.dateField span { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.sheet { font-size: 16px; line-height: 24px; }
+.rule { margin: 0; white-space: nowrap; overflow: hidden; color: var(--dim); }
+.h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .08em; }
+.status { margin: 12px 0; }
+.status p { margin: 0 0 6px; }
+.stories { list-style: none; margin: 0; padding: 0; }
+.story { padding: 12px 0; border-bottom: 1px dotted var(--dim); }
+.story:last-child { border-bottom: 0; }
+.storyText { margin: 0 0 6px; font-size: 18px; line-height: 26px; }
+.num { display: inline-block; min-width: 2.6em; font-weight: 700; color: var(--green); }
+.sheet a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+.sheet a:hover { color: var(--green); }
+.refs { list-style: none; margin: 0 0 0 2.6em; padding: 0; font-size: 14px; line-height: 22px; }
+.refs li::before { content: '> '; color: var(--green); }
+.desc { color: var(--dim); }
+.days { list-style: none; margin: 6px 0 12px; padding: 0; }
+.days li { display: grid; grid-template-columns: 4.2em 1fr; padding: 2px 0; }
+.year { font-weight: 700; color: var(--green); }
+.small { font-size: 13px; margin-left: 4px; }
+.source { margin: 8px 0; font-size: 13px; line-height: 20px; color: var(--dim); }
+
+@media (max-width: 640px) {
+  .form { padding: 18px 30px 24px; background-image: radial-gradient(circle at 10px 12px, var(--hole) 0 4px, transparent 4.5px), radial-gradient(circle at calc(100% - 10px) 12px, var(--hole) 0 4px, transparent 4.5px), repeating-linear-gradient(to bottom, var(--bar) 0 72px, transparent 72px 144px); }
+  .storyText { font-size: 16px; line-height: 24px; }
+  .refs { margin-left: 0; }
+  .controls button { padding: 7px 9px; font-size: 14px; }
+}

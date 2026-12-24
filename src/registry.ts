@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'news-printout',
+    title: 'News Printout',
+    description: 'Prints Wikipedia\'s In the news stories for any date, with every article they link to.',
+    category: 'News',
+    date: '2026-12-24',
+    component: lazy(() => import('./sites/news-printout')),
+  },
+  {
     slug: 'wrap-cut',
     title: 'Wrap Cut',
     description: 'Finds the shortest piece of wrapping paper to cut for a box, and marks the folds.',
