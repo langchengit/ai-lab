@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'frost-pane',
+    title: 'Frost Pane',
+    description: 'Frost ferns grow across a sash window by random-walk freezing. Hold to breathe on it.',
+    category: 'Visual',
+    date: '2026-12-25',
+    component: lazy(() => import('./sites/frost-pane')),
+  },
+  {
     slug: 'proof-marks',
     title: 'Proof Marks',
     description: 'The 28 standard marks for correcting printed proofs, with a marked galley to read.',

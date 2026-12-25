@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a natural-history plate of ice crystals, pinned beside a painted sash window on a
+   distempered wall. Cream wood, brown rule, plate captions in a book face. */
+.page { --wall: #cfc4ad; --card: #f3eee2; --ink: #1f1c17; --dim: #625a4c; --brown: #6b4226;
+  min-height: 100vh; background: var(--wall); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 56px 24px 24px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.wall { display: flex; justify-content: center; align-items: center; min-height: 0; }
+.window { width: min(100%, calc((100vh - 90px) * 300 / 380)); aspect-ratio: 300 / 380; display: block; border: 14px solid #e8dfcc; outline: 1px solid var(--brown); touch-action: none; cursor: crosshair; }
+.card { background: var(--card); border: 1px solid var(--ink); padding: 16px 18px; }
+.kicker { margin: 0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); }
+.title { margin: 2px 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 46px; line-height: 1; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+.text { margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.35; }
+.ctl { display: block; margin-bottom: 10px; font-size: 12px; }
+.ctl span { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.ctl input { width: 100%; accent-color: var(--brown); }
+.small { margin: 4px 0 10px; font-size: 11px; color: var(--dim); line-height: 1.5; }
+.stat { margin: 0 0 12px; font-size: 13px; border-top: 1px solid #d5cbb6; padding-top: 8px; }
+.btns { display: flex; flex-wrap: wrap; }
+.btns button { font: inherit; font-size: 12px; background: var(--card); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; margin-right: -1px; cursor: pointer; min-height: 38px; }
+.btns button:hover { background: var(--ink); color: var(--card); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .page { grid-template-columns: 1fr; padding: 52px 12px 20px; }
+  .window { width: min(100%, 420px); border-width: 10px; }
+}
