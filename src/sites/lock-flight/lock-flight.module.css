@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a canal company's lock-keeper's log and the painted gauge boards at the lockside.
+   Warm paper, black ink, teal for water, vermillion for faults. */
+.page { --paper: #e9e3d6; --sheet: #f6f2e8; --ink: #161616; --teal: #0f6e73; --water: #3a7ca5; --verm: #c2410c; --ochre: #d49a2a; --dim: #5d584e; --rule: #cfc6b2;
+  position: fixed; inset: 0; background: var(--paper); color: var(--ink); overflow: hidden; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.stage { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.no3d { position: absolute; left: 16px; right: 16px; top: 60px; margin: 0; border: 1px solid var(--ink); padding: 10px; background: var(--sheet); z-index: 2; }
+.hud { position: absolute; inset: 0; pointer-events: none; }
+.dim { color: var(--dim); font-weight: 400; }
+
+.ticket { position: absolute; top: 8px; left: 136px; display: flex; border: 1px solid var(--ink); background: var(--sheet); max-width: calc(100% - 150px); overflow: hidden; }
+.cell { padding: 4px 10px; border-right: 1px solid var(--rule); min-width: 0; }
+.cell:last-child { border-right: 0; }
+.k { margin: 0; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.v { margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 21px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v[data-bad='1'] { color: var(--verm); }
+.v .dim { font-size: 15px; }
+
+.btns { position: absolute; right: 8px; top: 60px; display: flex; pointer-events: auto; }
+.btns button, .actions button, .listHead button { font: inherit; font-size: 13px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; min-height: 40px; cursor: pointer; margin: 0 0 0 -1px; touch-action: manipulation; }
+.btns button { font-size: 12px; min-height: 34px; padding: 4px 10px; }
+.btns button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.btns button:hover, .actions button:hover, .listHead button:hover { background: var(--ink); color: var(--sheet); }
+button:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+kbd { font: inherit; font-size: 10px; border: 1px solid currentColor; padding: 0 3px; margin-left: 6px; }
+.flash { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); margin: 0; background: var(--ink); color: var(--sheet); padding: 6px 12px; font-size: 13px; max-width: calc(100% - 24px); }
+
+/* the lock board along the bottom: gauges for each pound between the locks */
+.board { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; align-items: stretch; background: var(--sheet); border: 1px solid var(--ink); pointer-events: auto; max-width: 1100px; margin: 0 auto; }
+.lock { padding: 6px 8px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lock[data-busy='1'] { background: #ece5d4; }
+.lockHead { margin: 0; display: flex; justify-content: space-between; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; }
+.work { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 17px; background: var(--ink); color: var(--sheet); border: 1px solid var(--ink); padding: 8px 6px; min-height: 44px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
+.work:hover:not(:disabled) { background: var(--teal); border-color: var(--teal); }
+.work:disabled { background: var(--sheet); color: var(--dim); border-color: var(--rule); cursor: default; }
+.work kbd { font-family: 'IBM Plex Mono', monospace; }
+.minor { display: flex; gap: 0; }
+.minor button { flex: 1; font: inherit; font-size: 11px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 3px 4px; min-height: 30px; cursor: pointer; margin-right: -1px; white-space: nowrap; touch-action: manipulation; }
+.minor button[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--sheet); }
+.minor button:disabled { color: var(--dim); border-color: var(--rule); cursor: default; }
+.gauge { position: relative; margin: 6px 3px; border: 1px solid var(--ink); background: var(--sheet); }
+.fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--water); }
+.gauge[data-aground='1'] { border-color: var(--verm); }
+.gauge[data-aground='1'] .fill { background: var(--verm); }
+.zero { position: absolute; left: -3px; right: -3px; bottom: 23%; height: 0; border-top: 1px solid var(--ink); }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 56px 16px 16px; pointer-events: none; }
+.sheet { pointer-events: auto; background: var(--sheet); border: 1px solid var(--ink); padding: 18px 20px; max-width: 520px; width: 100%; max-height: 100%; overflow: auto; }
+.wide { max-width: 660px; }
+.kicker { margin: 0 0 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.title { margin: 0 0 10px; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(46px, 11vw, 80px); line-height: .92; border-bottom: 6px solid var(--ink); padding-bottom: 8px; }
+.h2 { margin: 0 0 8px; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 32px; line-height: 1; }
+.how { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.goal { margin: 0 0 10px; font-size: 14px; font-weight: 600; border-left: 4px solid var(--teal); padding-left: 8px; }
+.small { margin: 10px 0 0; font-size: 11px; color: var(--dim); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; margin-top: 12px; padding-left: 1px; }
+.listHead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
+
+.table, .board2 { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 400; padding: 4px 6px; border-bottom: 1px solid var(--ink); }
+.table td { padding: 0 6px; border-bottom: 1px solid var(--rule); height: 32px; }
+.rowBtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 6px 0; cursor: pointer; color: var(--ink); text-align: left; width: 100%; }
+.rowBtn:hover:not(:disabled) { color: var(--teal); }
+.rowBtn:disabled { color: var(--dim); cursor: default; }
+.twist { font-size: 11px; color: var(--teal); }
+.stamps { white-space: nowrap; letter-spacing: .1em; }
+.board2 { margin: 6px 0 4px; }
+.board2 th { text-align: left; font-weight: 400; color: var(--dim); padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.board2 td { text-align: right; font-weight: 600; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 720px) {
+  .ticket { left: 128px; top: 6px; max-width: calc(100% - 136px); }
+  .cell { padding: 3px 6px; }
+  .cell:first-child { display: none; }
+  .v { font-size: 16px; }
+  .btns { top: 52px; }
+  .flash { top: 92px; font-size: 12px; }
+  .lock { padding: 4px 3px; }
+  .lockHead .dim { display: none; }
+  .work { font-size: 13px; padding: 6px 2px; white-space: normal; line-height: 1.05; }
+  .work kbd { display: none; }
+  .minor { flex-direction: column; }
+  .minor button { margin: 0 0 -1px 0; min-height: 28px; padding: 2px; }
+  .gauge { margin: 4px 1px; }
+  .table td:nth-child(3), .table th:nth-child(3) { display: none; }
+}

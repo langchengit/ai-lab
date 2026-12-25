@@ -25,7 +25,8 @@
     "solve:winter": "node --experimental-strip-types scripts/solve-winter.ts",
     "solve:hurry": "node --experimental-strip-types scripts/solve-hurry.ts",
     "solve:cross": "node --experimental-strip-types scripts/solve-cross.ts",
-    "solve:snowfort": "node --experimental-strip-types scripts/solve-snowfort.ts"
+    "solve:snowfort": "node --experimental-strip-types scripts/solve-snowfort.ts",
+    "solve:lock": "node --experimental-strip-types scripts/solve-lock.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

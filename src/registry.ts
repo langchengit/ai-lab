@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lock-flight',
+    title: 'Lock Flight',
+    description: 'Work a flight of canal locks where water is the budget. 14 flights and a daily one.',
+    category: 'Games',
+    date: '2026-12-25',
+    component: lazy(() => import('./sites/lock-flight')),
+  },
+  {
     slug: 'harmonograph',
     title: 'Harmonograph',
     description: 'A three-pendulum drawing machine that traces decaying figures in ink on a card.',
