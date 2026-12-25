@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sea-level-rate',
+    title: 'Sea Level Rate',
+    description: 'Measures how fast the global sea has risen over any span since 1880, from CSIRO and NOAA.',
+    category: 'Analysis',
+    date: '2026-12-25',
+    component: lazy(() => import('./sites/sea-level-rate')),
+  },
+  {
     slug: 'lock-flight',
     title: 'Lock Flight',
     description: 'Work a flight of canal locks where water is the budget. 14 flights and a daily one.',

@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: an Admiralty tide-table booklet and a Coast Survey report plate. Navy ink on a pale
+   chart paper, ruled tables, figures set in a typewriter face. */
+.page { --paper: #f1efe6; --ink: #1b2a4a; --dim: #5a6274; --rule: #c9c6b8; --sea: #0f6e73; --sat: #c2410c; --band: #d6dcd6;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', ui-monospace, monospace; padding: 56px 20px 48px; }
+.head, .panel, .foot { max-width: 860px; margin: 0 auto; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.title { margin: 4px 0 10px; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: clamp(40px, 8vw, 66px); line-height: 1; border-bottom: 3px double var(--ink); padding-bottom: 10px; }
+.lede { margin: 0 0 22px; font-size: 14px; line-height: 1.6; max-width: 68ch; }
+.panel { border-top: 1px solid var(--ink); padding: 12px 0 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.seg { display: flex; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; margin: 0 -1px -1px 0; cursor: pointer; min-height: 34px; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.seg button:hover { background: #e2dfd2; }
+.seg button[aria-pressed='true']:hover { background: var(--ink); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sat); outline-offset: 2px; }
+.chart { width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis0 { stroke: var(--ink); stroke-width: 1; }
+.tickL { font-size: 11px; fill: var(--dim); text-anchor: end; font-family: 'IBM Plex Mono', monospace; }
+.tickB { font-size: 11px; fill: var(--dim); text-anchor: middle; font-family: 'IBM Plex Mono', monospace; }
+.unit { font-size: 10px; fill: var(--dim); font-family: 'IBM Plex Mono', monospace; }
+.band { fill: var(--band); }
+.csiro { fill: none; stroke: var(--sea); stroke-width: 1.8; }
+.sat { fill: none; stroke: var(--sat); stroke-width: 2; }
+.fit { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 4; }
+.selBox { fill: #e4e2d6; }
+.legend { margin: 6px 0 10px; font-size: 11px; color: var(--dim); line-height: 1.8; }
+.kC, .kS, .kF { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin: 0 4px 0 10px; border-top: 2px solid var(--sea); }
+.kC { margin-left: 0; }
+.kS { border-top-color: var(--sat); }
+.kF { border-top: 2px dashed var(--ink); }
+.readout { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); }
+.readout > div { padding: 8px 10px; border-right: 1px solid var(--rule); }
+.readout > div:last-child { border-right: 0; }
+.rk { margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.rv { margin: 2px 0 0; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: 22px; }
+.h2 { margin: 0; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: 22px; }
+.note { margin: 6px 0 0; font-size: 12px; color: var(--dim); line-height: 1.5; }
+.table { width: 100%; max-width: 520px; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.table th { text-align: left; font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); border-bottom: 1px solid var(--ink); padding: 4px 6px; }
+.table td { border-bottom: 1px solid var(--rule); padding: 5px 6px; font-variant-numeric: tabular-nums; }
+.table td:nth-child(n+2), .table th:nth-child(n+2) { text-align: right; }
+.foot { border-top: 3px double var(--ink); padding-top: 12px; font-size: 12px; line-height: 1.6; color: var(--dim); }
+.foot p { max-width: 75ch; }
+.foot a { color: var(--ink); }
+@media (max-width: 600px) {
+  .page { padding: 52px 12px 40px; }
+  .readout { grid-template-columns: repeat(2, 1fr); }
+  .readout > div:nth-child(2) { border-right: 0; }
+  .readout > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .rv { font-size: 18px; }
+}
