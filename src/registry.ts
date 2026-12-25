@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'proof-marks',
+    title: 'Proof Marks',
+    description: 'The 28 standard marks for correcting printed proofs, with a marked galley to read.',
+    category: 'Resources',
+    date: '2026-12-25',
+    component: lazy(() => import('./sites/proof-marks')),
+  },
+  {
     slug: 'cracker-pull',
     title: 'Cracker Pull',
     description: 'Pull a Christmas cracker in 3D. The bigger end gets the crown, the toy and the joke.',
