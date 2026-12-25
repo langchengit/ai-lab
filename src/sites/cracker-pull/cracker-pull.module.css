@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: the printed lid of an old box of table crackers, and the thin paper slip a joke comes on.
+   Cream label, oxblood double rule, gold band, typewritten slip. */
+.page { --paper: #e8e1d1; --label: #f4efe3; --ink: #161616; --red: #8f1d17; --gold: #b98222; --dim: #5d564a;
+  position: fixed; inset: 0; background: var(--paper); color: var(--ink); overflow: hidden; font-family: 'Courier Prime', ui-monospace, monospace; }
+.stage { position: absolute; inset: 0; touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.no3d { position: absolute; left: 16px; right: 16px; top: 160px; margin: 0; background: var(--label); border: 1px solid var(--ink); padding: 10px; }
+.label { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); text-align: center; background: var(--label); border: 4px double var(--red); padding: 10px 16px 12px; pointer-events: none; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.title { margin: 2px 0 4px; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(36px, 8vw, 58px); line-height: 1; color: var(--red); }
+.sub { margin: 0; font-size: 13px; line-height: 1.45; }
+.meter { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: var(--label); border: 1px solid var(--ink); padding: 6px 10px; pointer-events: none; }
+.meterK { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.bar { width: 180px; height: 10px; border: 1px solid var(--ink); position: relative; }
+.bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); }
+.tally { position: absolute; right: 12px; bottom: 20px; margin: 0; display: flex; border: 1px solid var(--ink); background: var(--label); }
+.tally div { padding: 4px 10px; border-right: 1px solid #cfc6b2; }
+.tally div:last-child { border-right: 0; }
+.tally dt { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.tally dd { margin: 0; font-family: 'DM Serif Display', serif; font-size: 20px; }
+.mute { position: absolute; left: 12px; bottom: 20px; font: inherit; font-size: 12px; background: var(--label); border: 1px solid var(--ink); padding: 6px 10px; min-height: 34px; cursor: pointer; color: var(--ink); }
+.mute:hover { background: var(--ink); color: var(--label); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.slip { position: absolute; right: 16px; top: 190px; width: min(360px, calc(100% - 32px)); max-height: calc(100% - 270px); overflow: auto; background: #fbf8f0; border: 1px solid var(--ink); border-top: 8px solid var(--gold); padding: 12px 14px; }
+.verdict { margin: 0 0 4px; font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1.1; color: var(--red); }
+.line { margin: 0 0 10px; font-size: 13px; line-height: 1.45; }
+.joke { border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); padding: 8px 0; margin-bottom: 10px; font-size: 15px; }
+.joke p { margin: 0 0 6px; }
+.punch { font-weight: 700; }
+.reveal, .again { font: inherit; font-size: 13px; background: var(--label); color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; min-height: 36px; cursor: pointer; }
+.reveal:hover, .again:hover { background: var(--ink); color: var(--label); }
+.again { background: var(--red); color: var(--label); border-color: var(--red); width: 100%; font-weight: 700; }
+.fish { margin-bottom: 10px; }
+.chart { width: 100%; border-collapse: collapse; font-size: 12px; }
+.chart td { border-bottom: 1px solid #ddd3bf; padding: 3px 4px; }
+.chart td:last-child { text-align: right; }
+.chart tr[data-on='1'] td { background: var(--red); color: var(--label); }
+@media (max-width: 640px) {
+  .label { top: 44px; padding: 8px 10px; }
+  .sub { font-size: 12px; }
+  .slip { left: 12px; right: 12px; width: auto; top: auto; bottom: 70px; max-height: 52%; }
+  .tally { bottom: 64px; right: 8px; }
+  .meter { left: auto; right: 8px; transform: none; bottom: 16px; }
+  .bar { width: 110px; }
+  .mute { left: 8px; bottom: 16px; }
+}

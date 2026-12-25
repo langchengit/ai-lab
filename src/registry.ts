@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'cracker-pull',
+    title: 'Cracker Pull',
+    description: 'Pull a Christmas cracker in 3D. The bigger end gets the crown, the toy and the joke.',
+    category: 'Fun',
+    date: '2026-12-25',
+    component: lazy(() => import('./sites/cracker-pull')),
+  },
+  {
     slug: 'sea-level-rate',
     title: 'Sea Level Rate',
     description: 'Measures how fast the global sea has risen over any span since 1880, from CSIRO and NOAA.',
