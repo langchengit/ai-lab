@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'seed-spacing',
+    title: 'Seed Spacing',
+    description: 'Lays out a vegetable bed at seed-packet spacing and counts the plants and seeds to sow.',
+    category: 'Tools',
+    date: '2026-12-26',
+    component: lazy(() => import('./sites/seed-spacing')),
+  },
+  {
     slug: 'crest',
     title: 'Crest',
     description: 'Sandbag a river town as a flood crest runs down the bank, then move the wall after it.',
