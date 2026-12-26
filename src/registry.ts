@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'penny-whistle',
+    title: 'Penny Whistle',
+    description: 'A six-hole whistle played from the keyboard, with a fingering chart and tunes to follow.',
+    category: 'Sound',
+    date: '2026-12-26',
+    component: lazy(() => import('./sites/penny-whistle')),
+  },
+  {
     slug: 'bread-oven',
     title: 'Bread Oven',
     description: 'A wood-fired masonry oven in section: fire it, rake it out and bake on the stored heat.',
