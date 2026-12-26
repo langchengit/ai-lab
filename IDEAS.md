@@ -36,6 +36,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Quarry Signal**: a party game for two on one keyboard. One player is a blaster who can only see the fuse timer; the other sees the quarry floor and calls the shot with a horn code.
 - **Lock Flight hook** (built 2026-12-25): a canal flight where water is the budget. Every boat you lift drains the pound above it and every boat you lower fills the pound below, so you pair up and down traffic so no lock is turned empty, and short pounds flood or run dry if you work them in the wrong order.
 - **Crest hook** (built 2026-12-26): a flood fight where there are never enough sandbags. The crest runs down the river past your town, so the moment it has gone by a wall upstream you tear that wall down and race the bags downstream to meet it again, and each layer costs one more bag than the one under it.
+- **Ice Harvest**: a strategy game on a frozen lake where you saw ice blocks for the icehouse; every channel you cut weakens the sheet you stand on and refreezes thinner overnight, so the best ice is always the ice you can no longer reach.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
@@ -55,24 +56,23 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 ## Simulations
+- **Levee seepage**: water pushing under a flood wall, drawn as flow lines through layers of sand and clay, with boils where the exit gradient gets too steep.
 - **Snow load on a roof**: drifts build on the lee side of a ridge or a step; wind and pitch sliders, using the ground-to-roof snow load factors from building codes.
 - **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
 - **Chimney draught**: warm flue gas in a cold chimney, the stack effect pulling air through the grate; height, outdoor temperature and damper sliders.
-- **Bread oven**: a wood-fired oven's floor and dome heating and cooling between bakes, with loaves that brown by the heat they get.
 - **Glacier calving front**: a 2D ice shelf in the sea where tides and meltwater crack off icebergs; sliders for water temperature and ice thickness.
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 
 ## Tools
+- **Dough temperature**: the water temperature that gets a dough to its target, from flour, room and preferment temperatures and the mixer's friction factor.
+- **Firewood stack**: how many cords or cubic metres a woodpile holds from its size and how it is stacked, with drying time by species.
 - **Ribbon length**: how much ribbon a bow and a cross-tie need for a box, with the bow style picked from a few standard loops.
-- **Seed spacing planner**: draw a garden bed and get rows and plant counts from seed-packet spacing.
 - **Typing tester**: uses passages from real books.
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
 ## Visual / Sound / Fun
-- **Pass the parcel**: a Fun page where music plays and stops at random while a 3D parcel moves round a table, and each layer you unwrap has a forfeit or a sweet.
-- **Penny whistle**: a Sound page with a six-hole whistle you finger with the keyboard, with half-holing and overblowing for the second octave.
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
 - **Organ crawl**: a Sound page that builds a pipe from its scale (diameter, mouth, length) and lets you hear how each one changes the tone.
@@ -84,6 +84,10 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Done
 - crest (Games): the crest moves downstream, so walls behind it are bags for the walls ahead of it
+- seed-spacing (Tools)
+- bread-oven (Simulations)
+- penny-whistle (Sound)
+- pass-the-parcel (Fun)
 - lock-flight (Games): every boat you lift drains the pound above; pair traffic so no lock is turned empty
 - sea-level-rate (Analysis)
 - cracker-pull (Fun)
