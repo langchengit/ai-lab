@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'bread-oven',
+    title: 'Bread Oven',
+    description: 'A wood-fired masonry oven in section: fire it, rake it out and bake on the stored heat.',
+    category: 'Simulations',
+    date: '2026-12-26',
+    component: lazy(() => import('./sites/bread-oven')),
+  },
+  {
     slug: 'seed-spacing',
     title: 'Seed Spacing',
     description: 'Lays out a vegetable bed at seed-packet spacing and counts the plants and seeds to sow.',

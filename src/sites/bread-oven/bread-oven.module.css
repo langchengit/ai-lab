@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* Reference: a plate from a baker's trade manual. Toned paper, black line work, heat shown as a
+   ramp of ochre to oxblood like a hand-coloured engraving, Caslon captions. */
+.page { --paper: #ece4d2; --sheet: #f5efe2; --ink: #161616; --verm: #c2410c; --ochre: #d49a2a; --brick: #6b4226; --dim: #5d584e; --rule: #cbbd9c;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Libre Caslon Text', Georgia, serif; padding: 56px 20px 48px; }
+.head { max-width: 1160px; margin: 0 auto 16px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.kick { margin: 0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); }
+.title { margin: 2px 0 6px; font-weight: 700; font-size: clamp(44px, 9vw, 84px); line-height: .95; letter-spacing: -.01em; }
+.lede { margin: 0; max-width: 64ch; font-size: 17px; line-height: 1.5; }
+.grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr 330px; gap: 20px; align-items: start; }
+.plate { background: var(--sheet); border: 1px solid var(--ink); }
+.cv { display: block; width: 100%; height: 400px; }
+.scale { display: flex; margin: 0 12px; border: 1px solid var(--ink); }
+.scale span { flex: 1; font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 4px; color: var(--ink); }
+.scale span:nth-child(n+5) { color: var(--sheet); }
+.readout { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); margin-top: 12px; }
+.readout > div { padding: 6px 10px; border-right: 1px solid var(--rule); min-width: 0; }
+.readout > div:last-child { border-right: 0; }
+.k { margin: 0; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.v { margin: 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.controls { background: var(--sheet); border: 1px solid var(--ink); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.btnRow { display: flex; flex-wrap: wrap; }
+.btnRow button, .speed button { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 8px 10px; cursor: pointer; margin: 0 -1px -1px 0; flex: 1 1 auto; }
+.btnRow button:hover:not(:disabled), .speed button:hover { background: var(--ink); color: var(--sheet); }
+.btnRow button:disabled { color: var(--dim); border-color: var(--rule); cursor: default; }
+.main { background: var(--verm) !important; color: var(--sheet) !important; border-color: var(--verm) !important; }
+.main[aria-pressed='true'] { background: var(--ink) !important; border-color: var(--ink) !important; }
+.speed { display: flex; flex-wrap: wrap; }
+.speed button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.slider { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.slider b { font-family: 'DM Mono', monospace; font-weight: 500; float: right; }
+.slider input { width: 100%; accent-color: var(--verm); }
+.hint { margin: 0; font-size: 12px; color: var(--dim); font-style: italic; }
+.status { margin: 0; padding: 6px 8px; border-left: 3px solid var(--ochre); font-size: 14px; }
+.log { width: 100%; border-collapse: collapse; font-family: 'DM Mono', monospace; font-size: 12px; }
+.log caption { text-align: left; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: 15px; padding-bottom: 4px; }
+.log th { text-align: left; font-weight: 400; color: var(--dim); border-bottom: 1px solid var(--ink); padding: 3px 4px; }
+.log td { border-bottom: 1px solid var(--rule); padding: 3px 4px; }
+.log td[data-c='burnt'] { color: var(--verm); font-weight: 500; }
+.log td[data-c='pale'] { color: var(--dim); }
+.chartBox { max-width: 1160px; margin: 20px auto 0; background: var(--sheet); border: 1px solid var(--ink); padding: 6px; }
+.chart { display: block; width: 100%; height: auto; }
+.band { fill: #e8d7a6; }
+.bandLab { font-family: 'DM Mono', monospace; font-size: 11px; fill: var(--brick); }
+.grid0 { stroke: var(--rule); stroke-width: 1; }
+.ax { font-family: 'DM Mono', monospace; font-size: 11px; fill: var(--dim); }
+.lDome, .lFloor, .lMid, .lSkin { fill: none; stroke-width: 2; }
+.lDome { stroke: var(--verm); }
+.lFloor { stroke: var(--ochre); }
+.lMid { stroke: var(--brick); }
+.lSkin { stroke: var(--ink); stroke-dasharray: 4 3; stroke-width: 1.5; }
+.legend text { font-family: 'DM Mono', monospace; font-size: 11px; fill: var(--ink); }
+.notes { max-width: 760px; margin: 22px auto 0; font-size: 15px; line-height: 1.6; }
+.h2 { font-size: 22px; margin: 0 0 6px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.notes p { margin: 0 0 10px; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .readout { grid-template-columns: repeat(3, 1fr); } .readout > div:nth-child(3) { border-right: 0; } .readout > div:nth-child(-n+3) { border-bottom: 1px solid var(--rule); } }
+@media (max-width: 480px) { .page { padding: 52px 12px 36px; } .cv { height: 300px; } .v { font-size: 18px; } .lede { font-size: 15px; } }
