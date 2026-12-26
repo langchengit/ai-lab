@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'pass-the-parcel',
+    title: 'Pass the Parcel',
+    description: 'A 3D parcel goes round a party table to music; when it stops, someone unwraps a layer.',
+    category: 'Fun',
+    date: '2026-12-26',
+    component: lazy(() => import('./sites/pass-the-parcel')),
+  },
+  {
     slug: 'penny-whistle',
     title: 'Penny Whistle',
     description: 'A six-hole whistle played from the keyboard, with a fingering chart and tunes to follow.',

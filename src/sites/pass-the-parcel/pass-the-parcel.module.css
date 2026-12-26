@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap');
+
+/* Reference: a 1950s party-games booklet and a raffle ticket. Cream card, a red rule, a plain
+   serif title, the game's instructions set like printed rules. */
+.page { --paper: #eee6d4; --card: #f8f3e7; --ink: #161616; --red: #b3261e; --dim: #5d584e; --rule: #cbbd9c;
+  position: fixed; inset: 0; background: var(--paper); color: var(--ink); font-family: 'Work Sans', sans-serif; overflow: hidden; }
+.stage { position: absolute; inset: 0; }
+.no3d { position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; border: 1px solid var(--ink); padding: 10px; background: var(--card); }
+.card { position: absolute; top: 52px; left: 16px; width: 340px; max-height: calc(100% - 68px); overflow: auto; background: var(--card); border: 1px solid var(--ink); border-top: 6px solid var(--red); padding: 14px 16px; }
+.kick { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.title { margin: 2px 0 8px; font-family: 'Young Serif', serif; font-weight: 400; font-size: 40px; line-height: 1; }
+.how { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.status { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0; min-height: 64px; }
+.status p { margin: 0; font-size: 15px; line-height: 1.45; }
+.under { color: var(--dim); font-size: 13px !important; }
+.reveal { font-family: 'Young Serif', serif; font-size: 22px !important; line-height: 1.25 !important; margin: 4px 0 !important; }
+.actions { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.go { font: inherit; font-weight: 600; font-size: 15px; background: var(--red); color: var(--card); border: 1px solid var(--red); padding: 10px 14px; cursor: pointer; }
+.go:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+.go:disabled { background: var(--card); color: var(--dim); border-color: var(--rule); cursor: default; }
+.count { font-size: 12px; color: var(--dim); }
+.setup { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 14px; }
+.setup summary { cursor: pointer; font-weight: 600; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 8px 0; }
+.names label { display: flex; flex-direction: column; font-size: 11px; color: var(--dim); }
+.names input, .row input, .row select { font: inherit; font-size: 14px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 4px 6px; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 8px; margin: 6px 0; }
+.check { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.check input { accent-color: var(--red); width: 16px; height: 16px; }
+.small { margin: 6px 0 0; font-size: 12px; color: var(--dim); line-height: 1.4; }
+.log { margin: 12px 0 0; padding: 8px 0 0 20px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.45; }
+.log li { margin-bottom: 3px; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .card { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; max-height: 52%; padding: 10px 12px; }
+  .title { font-size: 28px; }
+  .how { display: none; }
+}
