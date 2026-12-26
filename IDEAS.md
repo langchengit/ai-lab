@@ -35,6 +35,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Come By hook** (built 2026-12-17): you never touch the dog or the sheep. Four whistles steer a dog that obeys a beat late, the flock runs on flocking rules, and the score sheet is a trial judge's: gates, splits and the pen.
 - **Quarry Signal**: a party game for two on one keyboard. One player is a blaster who can only see the fuse timer; the other sees the quarry floor and calls the shot with a horn code.
 - **Lock Flight hook** (built 2026-12-25): a canal flight where water is the budget. Every boat you lift drains the pound above it and every boat you lower fills the pound below, so you pair up and down traffic so no lock is turned empty, and short pounds flood or run dry if you work them in the wrong order.
+- **Crest hook** (built 2026-12-26): a flood fight where there are never enough sandbags. The crest runs down the river past your town, so the moment it has gone by a wall upstream you tear that wall down and race the bags downstream to meet it again, and each layer costs one more bag than the one under it.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
@@ -82,6 +83,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- crest (Games): the crest moves downstream, so walls behind it are bags for the walls ahead of it
 - lock-flight (Games): every boat you lift drains the pound above; pair traffic so no lock is turned empty
 - sea-level-rate (Analysis)
 - cracker-pull (Fun)

@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'crest',
+    title: 'Crest',
+    description: 'Sandbag a river town as a flood crest runs down the bank, then move the wall after it.',
+    category: 'Games',
+    date: '2026-12-26',
+    component: lazy(() => import('./sites/crest')),
+  },
+  {
     slug: 'frost-pane',
     title: 'Frost Pane',
     description: 'Frost ferns grow across a sash window by random-walk freezing. Hold to breathe on it.',
