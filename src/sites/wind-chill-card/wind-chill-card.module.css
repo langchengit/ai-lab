@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: the laminated wind chill wallet card a weather service hands out, printed in
+   black and a stepped blue scale on white card, with red kept for the worst band. */
+.page { --card: #f7f6f1; --ink: #161616; --dim: #55534d; --rule: #cfccc2; --b0: #f7f6f1; --b1: #d6e4ee; --b2: #9cc0d8; --b3: #3a7ca5; --b4: #1b2a4a; --b5: #b3261e;
+  min-height: 100vh; background: var(--card); color: var(--ink); font-family: 'IBM Plex Sans Condensed', sans-serif; padding: 64px 20px 40px; max-width: 1040px; margin: 0 auto; box-sizing: border-box; }
+.head { border-top: 10px solid var(--ink); padding-top: 10px; }
+.kicker { margin: 0; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--b3); }
+.title { margin: 2px 0 8px; font-size: clamp(48px, 11vw, 96px); line-height: .9; font-weight: 700; letter-spacing: -.02em; }
+.lede { margin: 0 0 24px; max-width: 62ch; font-size: 18px; line-height: 1.45; }
+.h2 { margin: 0 0 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.calc { margin-bottom: 28px; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px 24px; align-items: end; margin: 12px 0 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.field b { font-family: 'IBM Plex Mono', monospace; }
+.field input { width: 100%; accent-color: var(--b3); }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--b5); outline-offset: 2px; }
+.units { display: flex; }
+.units button { font: 600 13px 'IBM Plex Mono', monospace; background: var(--card); color: var(--ink); border: 1px solid var(--ink); padding: 8px 10px; margin-left: -1px; cursor: pointer; min-height: 38px; }
+.units button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+.result { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; border: 1px solid var(--ink); padding: 14px 18px; }
+.big { margin: 0; font: 600 clamp(56px, 12vw, 96px)/1 'IBM Plex Mono', monospace; min-width: 3ch; }
+.big span { font-size: .35em; }
+.band { margin: 0 0 4px; font-size: 26px; font-weight: 700; }
+.note { margin: 0; font-size: 16px; line-height: 1.4; max-width: 56ch; }
+.result[data-band='1'] { background: var(--b1); }
+.result[data-band='2'] { background: var(--b2); }
+.result[data-band='3'] { background: var(--b3); color: #fff; }
+.result[data-band='4'] { background: var(--b4); color: #fff; }
+.result[data-band='5'] { background: var(--b5); color: #fff; }
+.small { margin: 6px 0 10px; font-size: 14px; line-height: 1.45; color: var(--dim); max-width: 64ch; }
+.scroll { overflow-x: auto; margin-bottom: 28px; }
+.chart { border-collapse: collapse; font: 13px 'IBM Plex Mono', monospace; width: 100%; min-width: 620px; }
+.chart th { font-weight: 600; padding: 5px 4px; text-align: right; }
+.chart thead th { border-bottom: 2px solid var(--ink); }
+.chart tbody th { border-right: 2px solid var(--ink); }
+.chart td { text-align: right; padding: 5px 6px; border: 1px solid var(--card); }
+.chart td[data-band='1'], .bands i[data-band='1'] { background: var(--b1); }
+.chart td[data-band='2'], .bands i[data-band='2'] { background: var(--b2); }
+.chart td[data-band='3'], .bands i[data-band='3'] { background: var(--b3); color: #fff; }
+.chart td[data-band='4'], .bands i[data-band='4'] { background: var(--b4); color: #fff; }
+.chart td[data-band='5'], .bands i[data-band='5'] { background: var(--b5); color: #fff; }
+.bands i[data-band='0'] { background: var(--b0); }
+.chart td[data-here='1'] { outline: 3px solid var(--ink); outline-offset: -3px; font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+.bands { border-collapse: collapse; width: 100%; font-size: 14px; }
+.bands td, .bands th { padding: 6px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.bands i { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--ink); }
+.range { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+.formula { font: 600 15px 'IBM Plex Mono', monospace; border-left: 4px solid var(--b3); padding: 4px 10px; margin: 10px 0; }
+.foot { margin-top: 32px; border-top: 1px solid var(--ink); padding-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.5; }
+.foot a { color: var(--ink); }
+@media (max-width: 760px) {
+  .inputs { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: 1fr; }
+  .result { grid-template-columns: 1fr; gap: 6px; }
+}

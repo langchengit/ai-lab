@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'wind-chill-card',
+    title: 'Wind Chill Card',
+    description: 'Works out the wind chill and the frostbite risk band from air temperature and wind.',
+    category: 'Resources',
+    date: '2026-12-27',
+    component: lazy(() => import('./sites/wind-chill-card')),
+  },
+  {
     slug: 'toboggan-run',
     title: 'Toboggan Run',
     description: 'A sled race where every run packs your line faster, until it turns to ice. 12 hills.',
