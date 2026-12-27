@@ -4,7 +4,6 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Games (ambitious, mostly three.js)
 - **Swing Bridge**: a road-and-canal crossing where you swing the bridge for boats while the road queue grows; the hook is that cars and boats both have patience, and the bridge takes ten seconds to swing either way.
-- **Toboggan Run**: a two-player sled game where each run packs the snow it slides over, so the fast line gets faster for whoever goes next, and icy for the one after.
 - **Radio Relay**: a party game where one player sees a 3D valley and describes it over a crackling radio, and the other draws the route on a blank map; the hook is that the radio drops words when the two players talk at once.
 - **Snow Groomer**: a night-shift game on a ski hill where your groomer lays corduroy, and the morning's skiers carve it up in the order you groomed; the hook is that you groom for where the crowd will go, not where it is.
 - **Night Ferry Dispatcher**: a two-player party game where one player loads cars onto a ferry deck by call sign and the other drives them on, and the deck has to stay level.
@@ -36,12 +35,13 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Quarry Signal**: a party game for two on one keyboard. One player is a blaster who can only see the fuse timer; the other sees the quarry floor and calls the shot with a horn code.
 - **Lock Flight hook** (built 2026-12-25): a canal flight where water is the budget. Every boat you lift drains the pound above it and every boat you lower fills the pound below, so you pair up and down traffic so no lock is turned empty, and short pounds flood or run dry if you work them in the wrong order.
 - **Crest hook** (built 2026-12-26): a flood fight where there are never enough sandbags. The crest runs down the river past your town, so the moment it has gone by a wall upstream you tear that wall down and race the bags downstream to meet it again, and each layer costs one more bag than the one under it.
+- **Toboggan Run hook** (built 2026-12-27): every run packs the snow under your sled, so the line you rode is faster next time, until the third pass glazes it to ice that is the fastest snow on the hill and will not turn. You plan lines across runs: ice on the straights, packed snow on the turns.
+- **Lift Line**: a party game for two at a ski hill's chairlift where each player loads chairs from their own queue; singles fill gaps, and the hook is that a half-empty chair costs both of you time on the queue clock.
 - **Ice Harvest**: a strategy game on a frozen lake where you saw ice blocks for the icehouse; every channel you cut weakens the sheet you stand on and refreezes thinner overnight, so the best ice is always the ice you can no longer reach.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
 ## Analysis (real public data only; cite the source on the page)
-- **Hottest year on record, by dataset**: global temperature anomalies from github.com/datasets/global-temp (GISTEMP and NOAA), showing when each record year was set and by how much.
 - **Coal plant retirements**: when each country's coal fleet peaked and how fast it is shrinking, from Global Energy Monitor's tracker, committed with source.
 - **Lake ice thickness and safe loads**: the published ice-thickness load tables from provincial winter road guides, charted as load against inches of clear ice, with white ice counted at half.
 - **Clock change map**: which places stopped changing their clocks (Alberta did on 1 November 2026), from the IANA tz database, on a timeline and a map.
@@ -54,6 +54,8 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 - **Meteor shower calendar**: every major shower of the year with IMO dates, ZHR and the Moon's phase at each peak, computed in the browser.
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
+
+- **Pond hockey ice**: how a backyard rink thickens night by night from air temperature, wind and flooding, using the Stefan freezing-degree-day model, with a chart of a real winter's temperatures.
 
 ## Simulations
 - **Levee seepage**: water pushing under a flood wall, drawn as flow lines through layers of sand and clay, with boils where the exit gradient gets too steep.
@@ -72,7 +74,10 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
+- **Snow load calculator**: roof snow load from snow depth and density, against the ground snow loads in the National Building Code tables, for a shed or carport.
+
 ## Visual / Sound / Fun
+- **Tartan sett**: write a sett thread count (like K4 R24 G4) and see the twill-woven tartan it makes in 3D, with a few real registered setts.
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
 - **Organ crawl**: a Sound page that builds a pipe from its scale (diameter, mouth, length) and lets you hear how each one changes the tone.
@@ -83,6 +88,11 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- toboggan-run (Games): each run packs your line faster until the third pass glazes it to ice that will not turn
+- wind-chill-card (Resources)
+- weave-draft (Visual)
+- record-years (Analysis)
+- pay-stub-2027 (News)
 - crest (Games): the crest moves downstream, so walls behind it are bags for the walls ahead of it
 - seed-spacing (Tools)
 - bread-oven (Simulations)
