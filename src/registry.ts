@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'record-years',
+    title: 'Record Years',
+    description: 'Charts every year that set a global temperature record, in NASA and Met Office data.',
+    category: 'Analysis',
+    date: '2026-12-27',
+    component: lazy(() => import('./sites/record-years')),
+  },
+  {
     slug: 'weave-draft',
     title: 'Weave Draft',
     description: 'Edit a four-shaft weaving draft and turn the cloth it makes in 3D, thread by thread.',

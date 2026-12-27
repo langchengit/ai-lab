@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* Reference: a Swiss statistical yearbook. White page, black type on a strict column,
+   one red for the thing that matters, grey for everything else. */
+.page { --ink: #161616; --dim: #5f5f5a; --rule: #d6d4cd; --red: #c2410c; --grey: #a7a59c; --blue: #7d93a6; --bg: #fbfaf6;
+  min-height: 100vh; background: var(--bg); color: var(--ink); font-family: 'Libre Franklin', sans-serif; padding: 64px 24px 40px; max-width: 1040px; margin: 0 auto; box-sizing: border-box; }
+.kicker { margin: 0; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.title { margin: 4px 0 8px; font-size: clamp(44px, 10vw, 88px); font-weight: 800; line-height: .92; letter-spacing: -.03em; }
+.lede { margin: 0 0 20px; font-size: 18px; line-height: 1.45; max-width: 60ch; }
+.switch { display: flex; flex-wrap: wrap; margin-bottom: 16px; padding-left: 1px; }
+.switch button { font: 600 14px 'Libre Franklin', sans-serif; background: var(--bg); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; margin-left: -1px; cursor: pointer; min-height: 40px; }
+.switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 16px; }
+.facts > div { padding: 10px 12px 10px 0; border-right: 1px solid var(--rule); }
+.facts > div + div { padding-left: 12px; }
+.facts > div:last-child { border-right: 0; }
+.fk { margin: 0; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.fv { margin: 2px 0; font-size: 36px; font-weight: 800; line-height: 1; }
+.fs { margin: 0; font: 13px 'JetBrains Mono', monospace; color: var(--dim); }
+.fig { margin: 0 0 24px; }
+.svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.zero { stroke: var(--ink); stroke-width: 1; }
+.ax { font: 11px 'JetBrains Mono', monospace; fill: var(--dim); }
+.pos { fill: var(--grey); }
+.neg { fill: var(--blue); }
+.rec { fill: var(--red); }
+.svg rect[data-hover='1'] { fill: var(--ink); }
+.stair { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.cap { font-size: 14px; color: var(--dim); min-height: 2.8em; border-top: 1px solid var(--rule); padding-top: 6px; }
+.cap b { color: var(--ink); }
+.h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font: 14px 'JetBrains Mono', monospace; }
+.table th { text-align: left; font: 600 12px 'Libre Franklin', sans-serif; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--ink); }
+.table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.table td:first-child { color: var(--red); font-weight: 600; }
+.note { font-size: 14px; color: var(--dim); line-height: 1.45; max-width: 64ch; }
+.foot { margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.5; }
+.foot a { color: var(--ink); }
+@media (max-width: 720px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div { border-bottom: 1px solid var(--rule); padding-left: 0 !important; padding-right: 8px; }
+  .facts > div:nth-child(2n) { border-right: 0; padding-left: 10px !important; }
+  .fv { font-size: 28px; }
+}
