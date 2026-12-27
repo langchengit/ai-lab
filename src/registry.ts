@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'toboggan-run',
+    title: 'Toboggan Run',
+    description: 'A sled race where every run packs your line faster, until it turns to ice. 12 hills.',
+    category: 'Games',
+    date: '2026-12-27',
+    component: lazy(() => import('./sites/toboggan-run')),
+  },
+  {
     slug: 'pass-the-parcel',
     title: 'Pass the Parcel',
     description: 'A 3D parcel goes round a party table to music; when it stops, someone unwraps a layer.',
