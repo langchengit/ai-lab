@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'pay-stub-2027',
+    title: 'Pay Stub 2027',
+    description: 'The 2027 Canadian CPP, EI, TFSA, RRSP and tax bracket figures, with a pay calculator.',
+    category: 'News',
+    date: '2026-12-27',
+    component: lazy(() => import('./sites/pay-stub-2027')),
+  },
+  {
     slug: 'record-years',
     title: 'Record Years',
     description: 'Charts every year that set a global temperature record, in NASA and Met Office data.',
