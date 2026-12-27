@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap');
+
+/* Reference: drafts in a handweaver's pattern book, inked on squared paper, with yarn samples
+   pinned beside them. Cream page, black squares, red rules where the sections meet. */
+.page { --paper: #f3eee2; --ink: #161616; --red: #b3261e; --dim: #5d574b; --grid: #c9c1ae;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Alegreya Sans', sans-serif; padding: 60px 20px 32px; box-sizing: border-box; }
+.head { max-width: 1180px; margin: 0 auto 16px; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+.title { margin: 0; font: 800 clamp(40px, 8vw, 72px)/1 'Alegreya', serif; }
+.lede { margin: 6px 0 0; font-size: 17px; max-width: 64ch; line-height: 1.45; }
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: 24px; align-items: start; }
+.presets { display: flex; flex-wrap: wrap; margin-bottom: 12px; padding-left: 1px; }
+.presets button { font: 500 14px 'Alegreya Sans', sans-serif; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; margin: 0 0 -1px -1px; cursor: pointer; }
+.presets button:hover { background: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; position: relative; z-index: 1; }
+.draft { --c: min(22px, calc((100vw - 48px) / 21)); display: grid; grid-template-columns: calc(var(--c) * 16) calc(var(--c) * 4); grid-template-rows: calc(var(--c) * 4) calc(var(--c) * 16); gap: 6px; }
+.threading, .tieup, .treadling, .drawdown { display: grid; border: 1px solid var(--ink); background: var(--grid); gap: 1px; }
+.threading { grid-template-columns: repeat(16, 1fr); border-bottom: 2px solid var(--red); }
+.tieup { grid-template-columns: repeat(4, 1fr); border-bottom: 2px solid var(--red); border-left: 2px solid var(--red); }
+.treadling { grid-template-columns: repeat(4, 1fr); border-left: 2px solid var(--red); }
+.drawdown { grid-template-columns: repeat(16, 1fr); }
+.drawdown i { display: block; }
+.cell { border: 0; padding: 0; margin: 0; background: var(--paper); cursor: pointer; min-width: 0; min-height: 0; }
+.cell[data-on='1'] { background: var(--ink); }
+.cell[data-tie='1'][data-on='1'] { background: var(--red); }
+.cell:hover { background: var(--grid); }
+.cell[data-on='1']:hover { background: #444; }
+.key { font-size: 13px; color: var(--dim); margin: 8px 0 12px; line-height: 1.4; }
+.yarns { display: flex; flex-wrap: wrap; gap: 12px; }
+.yarns fieldset { border: 1px solid var(--ink); margin: 0; padding: 6px 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.yarns legend { font-weight: 700; font-size: 13px; padding: 0 4px; }
+.yarns button { width: 24px; height: 24px; border: 1px solid var(--ink); cursor: pointer; padding: 0; }
+.yarns button[aria-pressed='true'] { outline: 2px solid var(--red); outline-offset: 2px; }
+.yarns span { font-size: 13px; margin-left: 6px; min-width: 52px; }
+.note { font-size: 15px; margin: 12px 0 0; border-left: 3px solid var(--ink); padding-left: 8px; }
+.note[data-warn='1'] { border-color: var(--red); color: var(--red); }
+.clothBox { position: relative; border: 1px solid var(--ink); height: min(78vh, 680px); min-height: 360px; }
+.stage { position: absolute; inset: 0; cursor: grab; }
+.no3d { position: absolute; left: 12px; right: 12px; top: 12px; margin: 0; background: var(--paper); border: 1px solid var(--ink); padding: 8px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .clothBox { height: 60vh; } }
