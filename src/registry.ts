@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'freezing-degree-days',
+    title: 'Freezing Degree Days',
+    description: 'Tracks how cold this winter has been so far against every winter since 1995, city by city.',
+    category: 'Analysis',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/freezing-degree-days')),
+  },
+  {
     slug: 'wall-planner',
     title: 'Wall Planner',
     description: 'A one-page column year planner with ISO weeks and Ontario holidays, to mark up and print.',
