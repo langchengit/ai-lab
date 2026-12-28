@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;600&display=swap');
+
+/* Reference: the Swiss column wall planner pinned in railway and post offices:
+   one column per month, a strict grid, red for holidays and grey for weekends. */
+.page { --paper: #fbfaf6; --ink: #161616; --red: #c8102e; --grey: #e4e1d9; --rule: #b8b4aa; --blue: #2856a3;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Barlow', sans-serif; padding: 56px 16px 32px; box-sizing: border-box; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 4px solid var(--ink); padding-bottom: 8px; }
+.kicker { margin: 0; font: 600 13px 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.title { margin: 0; font: 700 clamp(64px, 12vw, 120px)/.85 'Barlow Condensed', sans-serif; letter-spacing: -.02em; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools button, .group button { font: 600 14px 'Barlow Condensed', sans-serif; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; min-height: 34px; letter-spacing: .04em; }
+.group { display: flex; align-items: center; }
+.group button { margin-right: -1px; }
+.group button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.yr { font: 700 18px 'Barlow Condensed', sans-serif; padding: 0 12px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); line-height: 32px; }
+.tog { font-size: 14px; display: flex; align-items: center; gap: 5px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.sw { display: inline-block; width: 10px; height: 10px; border: 1px solid currentColor; vertical-align: -1px; }
+.sw[data-m='a'] { background: var(--red); }
+.sw[data-m='b'] { background: var(--blue); }
+.sw[data-m='c'] { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 4px); }
+.help { font-size: 14px; margin: 8px 0 10px; color: #4a4740; }
+.link { background: none; border: 0; padding: 0; color: var(--red); text-decoration: underline; cursor: pointer; font: inherit; }
+.scroll { overflow-x: auto; }
+.grid { border-collapse: collapse; width: 100%; min-width: 1100px; table-layout: fixed; font-family: 'Barlow Condensed', sans-serif; }
+.grid th { font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; text-align: left; padding: 4px 4px; border-bottom: 2px solid var(--ink); border-left: 1px solid var(--ink); }
+.grid td { border-bottom: 1px solid var(--rule); height: 22px; padding: 0; vertical-align: middle; }
+.wd { width: 14px; font-size: 11px; color: #6b675e; text-align: center; border-left: 1px solid var(--ink); }
+.day { position: relative; }
+.day button { display: flex; align-items: center; gap: 4px; width: 100%; height: 22px; background: transparent; border: 0; padding: 0 3px; cursor: pointer; text-align: left; font: inherit; color: inherit; overflow: hidden; white-space: nowrap; }
+.day b { font-weight: 600; font-size: 13px; min-width: 15px; }
+.we { background: var(--grey); }
+.hol { color: var(--red); }
+.hol b { font-weight: 700; }
+.civic b { text-decoration: underline; }
+.hn { font-size: 10.5px; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; }
+.wk { position: absolute; right: 2px; top: 1px; font-size: 9px; color: #6b675e; }
+.day[data-m='a'] { background: var(--red); color: #fff; }
+.day[data-m='b'] { background: var(--blue); color: #fff; }
+.day[data-m='c'] { background: repeating-linear-gradient(45deg, #161616 0 1px, transparent 1px 5px); }
+.day[data-m='a'] .wk, .day[data-m='b'] .wk { color: #fff; }
+.none { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--rule) 3px 4px); border-left: 0; }
+.legend { margin-top: 18px; max-width: 760px; font-size: 14px; line-height: 1.5; }
+.legend h2 { font: 700 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; border-bottom: 1px solid var(--ink); }
+.legend ul { list-style: none; margin: 0 0 8px; padding: 0; columns: 2; }
+.legend li span { display: inline-block; min-width: 92px; font-weight: 600; }
+.legend a { color: var(--blue); }
+@media (max-width: 600px) { .legend ul { columns: 1; } }
+@media print {
+  @page { size: landscape; margin: 8mm; }
+  .page { padding: 0; }
+  .tools, .help { display: none; }
+  .grid { min-width: 0; }
+  .grid td { height: 15px; }
+  .day button { height: 15px; }
+  .legend { display: none; }
+}

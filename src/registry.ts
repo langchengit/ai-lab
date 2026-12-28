@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'wall-planner',
+    title: 'Wall Planner',
+    description: 'A one-page column year planner with ISO weeks and Ontario holidays, to mark up and print.',
+    category: 'Tools',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/wall-planner')),
+  },
+  {
     slug: 'dough-water',
     title: 'Dough Water',
     description: 'Works out the water temperature, and the ice, that gets a bread dough to its target.',
