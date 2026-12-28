@@ -28,7 +28,8 @@
     "solve:snowfort": "node --experimental-strip-types scripts/solve-snowfort.ts",
     "solve:lock": "node --experimental-strip-types scripts/solve-lock.ts",
     "solve:crest": "node --experimental-strip-types scripts/solve-crest.ts",
-    "solve:toboggan": "node --experimental-strip-types scripts/solve-toboggan.ts"
+    "solve:toboggan": "node --experimental-strip-types scripts/solve-toboggan.ts",
+    "solve:corbel": "node --experimental-strip-types scripts/solve-corbel.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'corbel',
+    title: 'Corbel',
+    description: 'Bridge a gorge with dry stone: every stone pushed out must be held down by one behind it.',
+    category: 'Games',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/corbel')),
+  },
+  {
     slug: 'pay-stub-2027',
     title: 'Pay Stub 2027',
     description: 'The 2027 Canadian CPP, EI, TFSA, RRSP and tax bracket figures, with a pay calculator.',
