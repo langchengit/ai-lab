@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a carbon-copy bakery production sheet, blue rules on buff paper, with a rubber-stamped red result. */
+.page { --buff: #f4efe2; --ink: #1b2a4a; --rule: #9fb2cf; --stamp: #b3261e; --dim: #4e5a70;
+  min-height: 100vh; background: var(--buff); color: var(--ink); font-family: 'Archivo Narrow', sans-serif; padding: 60px 20px 40px; box-sizing: border-box; max-width: 980px; margin: 0 auto; }
+.head { border-bottom: 3px double var(--ink); padding-bottom: 12px; margin-bottom: 16px; }
+.kicker { margin: 0; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.title { margin: 4px 0 6px; font-size: clamp(44px, 10vw, 80px); line-height: .95; font-weight: 700; }
+.lede { margin: 0; max-width: 64ch; font-size: 18px; line-height: 1.45; }
+.units { display: flex; margin-bottom: 16px; }
+.units button, .mres button { font: 600 14px 'IBM Plex Mono', monospace; background: var(--buff); color: var(--ink); border: 1px solid var(--ink); padding: 6px 14px; margin-right: -1px; cursor: pointer; min-height: 36px; }
+.units button[aria-pressed='true'] { background: var(--ink); color: var(--buff); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.h2 { margin: 18px 0 6px; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.col > .h2:first-child { margin-top: 0; }
+.field { display: grid; grid-template-columns: 1fr 130px; align-items: center; gap: 2px 10px; border-bottom: 1px solid var(--rule); padding: 7px 0; font-size: 17px; }
+.field small { grid-column: 1 / 3; font-size: 13px; color: var(--dim); }
+.inputWrap { display: flex; align-items: center; border: 1px solid var(--ink); background: #fff; }
+.inputWrap input { width: 100%; border: 0; background: transparent; font: 600 17px 'IBM Plex Mono', monospace; color: var(--ink); padding: 6px 6px; min-width: 0; }
+.inputWrap em { font: 400 13px 'IBM Plex Mono', monospace; font-style: normal; padding: 0 8px; color: var(--dim); }
+.check { display: flex; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.result { border: 2px solid var(--stamp); color: var(--stamp); padding: 12px 16px; }
+.rLabel { margin: 0; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.big { margin: 2px 0; font: 600 clamp(56px, 11vw, 88px)/1 'IBM Plex Mono', monospace; }
+.big span { font-size: .4em; margin-left: 4px; }
+.sum { margin: 4px 0 0; font: 400 13px 'IBM Plex Mono', monospace; color: var(--ink); }
+.warn { margin: 8px 0 0; font-size: 15px; color: var(--ink); }
+.ice { font-size: 17px; line-height: 1.45; margin: 10px 0 0; }
+.measure { margin-top: 30px; border-top: 1px solid var(--ink); }
+.p { margin: 0 0 8px; max-width: 70ch; font-size: 16px; line-height: 1.45; }
+.mrow { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0 24px; align-items: end; }
+.mres { padding: 6px 0; }
+.mid { margin: 0 0 6px; font: 600 32px 'IBM Plex Mono', monospace; }
+.foot { margin-top: 30px; border-top: 3px double var(--ink); padding-top: 10px; font-size: 14px; color: var(--dim); max-width: 75ch; line-height: 1.5; }
+@media (max-width: 720px) {
+  .sheet, .mrow { grid-template-columns: 1fr; }
+  .field { grid-template-columns: 1fr 120px; }
+  .result { margin-top: 16px; }
+}

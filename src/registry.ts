@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'dough-water',
+    title: 'Dough Water',
+    description: 'Works out the water temperature, and the ice, that gets a bread dough to its target.',
+    category: 'Tools',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/dough-water')),
+  },
+  {
     slug: 'corbel',
     title: 'Corbel',
     description: 'Bridge a gorge with dry stone: every stone pushed out must be held down by one behind it.',
