@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Cormorant:ital,wght@0,500;1,500&display=swap');
+
+/* Reference: an engraved menu card from a hotel's New Year's Eve dinner: small caps, a thin gold rule, cream stock. */
+.page { --cream: #faf6ec; --ink: #1c1a16; --gold: #a8812e; --dim: #6a6253; --red: #b3261e;
+  position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 340px; background: #eee6d6; color: var(--ink); font-family: 'Cormorant', Georgia, serif; }
+.stage { min-height: 0; cursor: pointer; touch-action: none; user-select: none; }
+.card { background: var(--cream); border-left: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -8px; padding: 22px 22px 18px; overflow-y: auto; box-sizing: border-box; }
+.kicker { margin: 0; font: italic 500 15px 'Cormorant', serif; color: var(--gold); text-align: center; }
+.title { margin: 2px 0 6px; font: 700 34px/1.05 'Playfair Display SC', serif; text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
+.lede { font-size: 18px; line-height: 1.4; margin: 0 0 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.row button, .reset { font: 400 13px 'Playfair Display SC', serif; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 5px 8px; cursor: pointer; min-height: 32px; }
+.row button[aria-pressed='true'] { background: var(--ink); color: var(--cream); }
+.pour { width: 100%; font: 700 15px 'Playfair Display SC', serif; background: var(--gold); color: #fff; border: 0; padding: 12px; cursor: pointer; margin: 4px 0 12px; touch-action: none; user-select: none; }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+.tbl th { text-align: left; font: 400 13px 'Playfair Display SC', serif; color: var(--dim); padding: 4px 6px 4px 0; border-bottom: 1px solid #e3d8bf; vertical-align: top; }
+.tbl td { padding: 4px 0; border-bottom: 1px solid #e3d8bf; }
+.bad { color: var(--red); }
+.result { font-size: 18px; font-style: italic; line-height: 1.4; margin: 12px 0; }
+.note { font-size: 15px; color: var(--dim); line-height: 1.4; margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .page { grid-template-columns: 1fr; grid-template-rows: 48vh 1fr; }
+  .card { border-left: 0; border-top: 1px solid var(--gold); }
+}

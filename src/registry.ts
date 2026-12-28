@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'champagne-tower',
+    title: 'Champagne Tower',
+    description: 'Pour into a 3D tower of coupes and count how much ends up on the tablecloth.',
+    category: 'Fun',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/champagne-tower')),
+  },
+  {
     slug: 'hurdy-gurdy',
     title: 'Hurdy-Gurdy',
     description: 'Crank the wheel and play the keys of a hurdy-gurdy, with two drones and a buzzing bridge.',
