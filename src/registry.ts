@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'ontario-january-2027',
+    title: 'January 1, Ontario',
+    description: 'Four Ontario rules that change on January 1, 2027, for drivers, tenants and home buyers.',
+    category: 'News',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/ontario-january-2027')),
+  },
+  {
     slug: 'sundial-card',
     title: 'Sundial Card',
     description: 'Explains the equation of time and prints a sundial correction card for your longitude.',

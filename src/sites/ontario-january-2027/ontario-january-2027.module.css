@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap');
+
+/* Reference: a government public notice pinned to a service counter: a heavy black bar, numbered items,
+   plain sans heads, and one trillium green for the numbers. */
+.page { --paper: #fdfdfb; --ink: #1a1a1a; --green: #1f6f4a; --dim: #565656; --rule: #d6d6d0;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Newsreader', Georgia, serif; padding: 56px 20px 40px; max-width: 860px; margin: 0 auto; box-sizing: border-box; }
+.mast { border-top: 14px solid var(--ink); padding-top: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+.dateline { margin: 0; font: 600 13px 'Public Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.title { margin: 6px 0 10px; font: 800 clamp(42px, 9vw, 76px)/.95 'Public Sans', sans-serif; letter-spacing: -.02em; }
+.sub { margin: 0; font-size: 20px; line-height: 1.4; max-width: 56ch; }
+.list { list-style: none; margin: 0; padding: 0; }
+.notice { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.num { font: 800 54px/1 'Public Sans', sans-serif; color: var(--green); }
+.h2 { margin: 2px 0 8px; font: 800 24px/1.2 'Public Sans', sans-serif; }
+.p { margin: 0 0 10px; font-size: 18px; line-height: 1.55; }
+.who { margin: 0 0 4px; font: 400 14px 'Public Sans', sans-serif; color: var(--dim); }
+.links { margin: 0; font: 400 14px 'Public Sans', sans-serif; }
+.links a, .foot a { color: var(--green); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.foot { margin-top: 20px; font: 400 14px/1.5 'Public Sans', sans-serif; color: var(--dim); }
+@media (max-width: 560px) { .notice { grid-template-columns: 1fr; gap: 0; } .num { font-size: 40px; } }
