@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'under-seepage',
+    title: 'Under-Seepage',
+    description: 'Solves the seepage under a flood wall and shows where the water lifts the sand into boils.',
+    category: 'Simulations',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/under-seepage')),
+  },
+  {
     slug: 'freezing-degree-days',
     title: 'Freezing Degree Days',
     description: 'Tracks how cold this winter has been so far against every winter since 1995, city by city.',
