@@ -36,6 +36,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Lock Flight hook** (built 2026-12-25): a canal flight where water is the budget. Every boat you lift drains the pound above it and every boat you lower fills the pound below, so you pair up and down traffic so no lock is turned empty, and short pounds flood or run dry if you work them in the wrong order.
 - **Crest hook** (built 2026-12-26): a flood fight where there are never enough sandbags. The crest runs down the river past your town, so the moment it has gone by a wall upstream you tear that wall down and race the bags downstream to meet it again, and each layer costs one more bag than the one under it.
 - **Toboggan Run hook** (built 2026-12-27): every run packs the snow under your sled, so the line you rode is faster next time, until the third pass glazes it to ice that is the fastest snow on the hill and will not turn. You plan lines across runs: ice on the straights, packed snow on the turns.
+- **Corbel hook** (built 2026-12-28): a bridge-building game with no mortar. Every stone you push out over the gorge has to be held down by stones behind it, so half of what you build points the wrong way, and then the mason walks every stone on the way across.
 - **Lift Line**: a party game for two at a ski hill's chairlift where each player loads chairs from their own queue; singles fill gaps, and the hook is that a half-empty chair costs both of you time on the queue clock.
 - **Ice Harvest**: a strategy game on a frozen lake where you saw ice blocks for the icehouse; every channel you cut weakens the sheet you stand on and refreezes thinner overnight, so the best ice is always the ice you can no longer reach.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
@@ -55,10 +56,10 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Meteor shower calendar**: every major shower of the year with IMO dates, ZHR and the Moon's phase at each peak, computed in the browser.
 - **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
-- **Pond hockey ice**: how a backyard rink thickens night by night from air temperature, wind and flooding, using the Stefan freezing-degree-day model, with a chart of a real winter's temperatures.
+- **Snowfall by decade**: how much of each winter's precipitation fell as snow in a few cities since 1950, from the Open-Meteo archive, as a stacked bar per winter.
 
 ## Simulations
-- **Levee seepage**: water pushing under a flood wall, drawn as flow lines through layers of sand and clay, with boils where the exit gradient gets too steep.
+- **Frost heave**: a 2D soil column where ice lenses grow at the freezing front and lift a fence post a little more each winter; sliders for soil grain size and water table.
 - **Snow load on a roof**: drifts build on the lee side of a ridge or a step; wind and pitch sliders, using the ground-to-roof snow load factors from building codes.
 - **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
@@ -67,7 +68,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
 
 ## Tools
-- **Dough temperature**: the water temperature that gets a dough to its target, from flour, room and preferment temperatures and the mixer's friction factor.
+- **Tide clock card**: a printable card for a harbour that gives high and low water from a known reference time and the 12 h 25 min rhythm, with its error band.
 - **Firewood stack**: how many cords or cubic metres a woodpile holds from its size and how it is stacked, with drying time by species.
 - **Ribbon length**: how much ribbon a bow and a cross-tie need for a box, with the bow style picked from a few standard loops.
 - **Typing tester**: uses passages from real books.
@@ -88,6 +89,16 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- corbel (Games): every stone pushed out over the gorge must be held down by one behind it; the mason walks it
+- dough-water (Tools)
+- wall-planner (Tools)
+- freezing-degree-days (Analysis)
+- under-seepage (Simulations)
+- sundial-card (Resources)
+- ontario-january-2027 (News)
+- shell-catalogue (Visual)
+- hurdy-gurdy (Sound)
+- champagne-tower (Fun)
 - toboggan-run (Games): each run packs your line faster until the third pass glazes it to ice that will not turn
 - wind-chill-card (Resources)
 - weave-draft (Visual)
