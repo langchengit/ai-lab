@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'shell-catalogue',
+    title: 'Shell Catalogue',
+    description: 'Fires six types of firework shell over a 3D harbour, in the colours their salts burn.',
+    category: 'Visual',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/shell-catalogue')),
+  },
+  {
     slug: 'ontario-january-2027',
     title: 'January 1, Ontario',
     description: 'Four Ontario rules that change on January 1, 2027, for drivers, tenants and home buyers.',

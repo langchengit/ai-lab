@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: Japanese fireworks makers' shell catalogues: numbered entries, a thin vermillion frame,
+   black serif type on warm paper, laid beside the night sky they describe. */
+.page { --paper: #f2ece0; --ink: #141414; --verm: #c2410c; --dim: #5f584c;
+  position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 330px; background: #0d0e11; color: var(--ink); font-family: 'Zen Old Mincho', Georgia, serif; }
+.sky { position: relative; min-height: 0; cursor: crosshair; touch-action: manipulation; }
+.cat { background: var(--paper); border-left: 6px solid var(--verm); padding: 16px 16px 14px; overflow-y: auto; box-sizing: border-box; }
+.head { border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+.kicker { margin: 0; font: 400 11px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--verm); }
+.title { margin: 4px 0 0; font-size: 34px; line-height: 1.05; font-weight: 700; }
+.list { list-style: none; margin: 8px 0; padding: 0; }
+.list button { display: grid; grid-template-columns: 38px 1fr; gap: 8px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #cfc5b0; padding: 7px 4px; cursor: pointer; color: var(--ink); font: inherit; }
+.list button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.no { font: 600 13px 'IBM Plex Mono', monospace; color: var(--verm); padding-top: 2px; }
+.list button[aria-pressed='true'] .no { color: #ffb08a; }
+.list b { display: block; font-size: 17px; }
+.list small { display: block; font-size: 13px; line-height: 1.35; opacity: .8; }
+.row { border: 0; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.row legend { font: 600 11px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; padding: 0; }
+.row button, .fire button { font: 400 13px 'IBM Plex Mono', monospace; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 5px 8px; cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; gap: 5px; }
+.row button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.row i { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--ink); }
+.fire { display: flex; gap: 6px; margin-top: 10px; }
+.fire .go { flex: 1; background: var(--verm); border-color: var(--verm); color: #fff; font-weight: 600; justify-content: center; min-height: 42px; }
+button:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.note { font-size: 13px; line-height: 1.45; color: var(--dim); margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .page { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
+  .cat { border-left: 0; border-top: 6px solid var(--verm); }
+  .list { display: grid; grid-template-columns: 1fr 1fr; }
+  .list small { display: none; }
+  .title { font-size: 26px; }
+}
