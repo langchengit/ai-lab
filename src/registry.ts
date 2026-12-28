@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'sundial-card',
+    title: 'Sundial Card',
+    description: 'Explains the equation of time and prints a sundial correction card for your longitude.',
+    category: 'Resources',
+    date: '2026-12-28',
+    component: lazy(() => import('./sites/sundial-card')),
+  },
+  {
     slug: 'under-seepage',
     title: 'Under-Seepage',
     description: 'Solves the seepage under a flood wall and shows where the water lifts the sand into boils.',

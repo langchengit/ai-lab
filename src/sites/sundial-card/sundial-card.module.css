@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: the engraved equation-of-time cards and almanac tables sold with brass garden sundials:
+   copperplate figures, a brass-coloured rule, black ink on cream. */
+.page { --cream: #f6f0e1; --ink: #1e1a14; --brass: #9a7425; --dim: #5f574a; --rule: #d6c9a8; --red: #b3261e;
+  min-height: 100vh; background: var(--cream); color: var(--ink); font-family: 'Cormorant Garamond', Georgia, serif; padding: 60px 20px 40px; max-width: 1040px; margin: 0 auto; box-sizing: border-box; }
+.head { text-align: center; border-bottom: 1px solid var(--brass); padding-bottom: 14px; }
+.kicker { margin: 0; font: 400 12px 'IBM Plex Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+.title { margin: 4px 0 8px; font-size: clamp(48px, 10vw, 84px); line-height: 1; font-weight: 700; }
+.lede { margin: 0 auto; max-width: 62ch; font-size: 20px; line-height: 1.45; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 18px; }
+.places { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.places button, .cardHead button { font: 400 13px 'IBM Plex Mono', monospace; background: transparent; color: var(--ink); border: 1px solid var(--brass); padding: 5px 10px; cursor: pointer; min-height: 32px; }
+.places button[aria-pressed='true'] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.controls input[type='number'] { width: 90px; font: 400 15px 'IBM Plex Mono', monospace; background: #fffaf0; border: 1px solid var(--ink); padding: 4px 6px; color: var(--ink); }
+.controls small { font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
+.chk { display: flex; align-items: center; gap: 6px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.now { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+.now > div { padding: 14px 12px; border-left: 1px solid var(--rule); }
+.now > div:first-child { border-left: 0; }
+.hl { background: var(--ink); color: var(--cream); }
+.l { margin: 0; font: 400 12px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.v { margin: 4px 0; font: 600 34px 'IBM Plex Mono', monospace; }
+.sm { margin: 0; font-size: 16px; }
+.charts { display: grid; grid-template-columns: 1fr 230px; gap: 24px; margin-top: 20px; }
+.fig { margin: 0; }
+.fig svg { width: 100%; height: auto; display: block; }
+.fig figcaption { font-size: 16px; font-style: italic; margin-top: 4px; line-height: 1.35; }
+.ana { max-height: 320px; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.zero { stroke: var(--brass); stroke-width: 1.5; }
+.yt { font: 11px 'IBM Plex Mono', monospace; fill: var(--dim); text-anchor: end; }
+.xt { font: 11px 'IBM Plex Mono', monospace; fill: var(--dim); }
+.curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.dot { fill: var(--red); }
+.mk { fill: var(--brass); }
+.card { margin-top: 28px; border: 3px double var(--ink); padding: 16px 18px; background: #fffaf0; }
+.cardHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.cardHead h2 { margin: 0; font-size: 28px; }
+.cardHead p { margin: 0; font-size: 17px; flex: 1 1 300px; }
+.tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+.tbl th { font-weight: 600; border-bottom: 1px solid var(--ink); padding: 4px 2px; text-align: center; }
+.tbl tbody th { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--ink); }
+.tbl td { text-align: center; border-bottom: 1px solid var(--rule); padding: 5px 2px; }
+.foot { margin-top: 24px; font-size: 16px; line-height: 1.5; color: var(--dim); border-top: 1px solid var(--brass); padding-top: 8px; }
+.foot a { color: var(--ink); }
+@media (max-width: 720px) {
+  .now { grid-template-columns: 1fr; }
+  .now > div { border-left: 0; border-top: 1px solid var(--rule); }
+  .charts { grid-template-columns: 1fr; }
+  .ana { max-width: 220px; margin: 0 auto; }
+  .tbl { font-size: 11px; }
+  .card { padding: 10px 6px; overflow-x: auto; }
+}
+@media print {
+  .head, .controls, .now, .charts, .foot, .cardHead button { display: none; }
+  .page { padding: 0; }
+}
