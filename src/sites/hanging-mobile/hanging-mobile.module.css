@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&display=swap');
+
+/* Reference: a mid-century gallery card on a white wall: black condensed type, one thin rule. */
+.page { position: fixed; inset: 0; background: #efeadf; color: #161616; font-family: 'Archivo Narrow', sans-serif; }
+.stage { position: absolute; inset: 0; cursor: ew-resize; touch-action: pan-y; }
+.fail { position: absolute; top: 45%; width: 100%; text-align: center; }
+.panel { position: absolute; left: 16px; bottom: 16px; width: 280px; background: #f8f5ee; border: 1px solid #161616; padding: 12px 14px; box-sizing: border-box; }
+.panel h1 { font-size: 30px; line-height: 1; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .02em; border-bottom: 1px solid #161616; padding-bottom: 6px; }
+.panel p { font-size: 15px; line-height: 1.35; margin: 0 0 10px; }
+.panel label { display: grid; grid-template-columns: 62px 1fr 38px; align-items: center; font-size: 14px; margin: 6px 0; }
+.panel label span { text-align: right; font-variant-numeric: tabular-nums; }
+input[type='range'] { accent-color: #b3261e; width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+button { font: 700 13px 'Archivo Narrow', sans-serif; text-transform: uppercase; letter-spacing: .05em; background: transparent; border: 1px solid #161616; padding: 6px 10px; cursor: pointer; color: #161616; }
+button[aria-pressed='true'], .primary { background: #161616; color: #f8f5ee; }
+button:focus-visible, input:focus-visible { outline: 2px solid #b3261e; outline-offset: 2px; }
+@media (max-width: 600px) { .panel { left: 8px; right: 8px; bottom: 8px; width: auto; } .panel p { font-size: 13px; } }

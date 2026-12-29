@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'hanging-mobile',
+    title: 'Hanging Mobile',
+    description: 'Hangs a 3D mobile where every bar balances by moments, and turns it in a draught.',
+    category: 'Visual',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/hanging-mobile')),
+  },
+  {
     slug: 'bottle-sizes',
     title: 'Bottle Sizes',
     description: 'Draws the champagne bottle sizes to scale, from quarter to Melchizedek, and plans a party.',
