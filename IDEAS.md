@@ -3,7 +3,6 @@
 Starting points, not specs. Every daily run takes ideas from here or comes up with better ones. When you build one, move it to "Done" with its slug. Add at least two new ideas each run so the list never runs dry. Every game must be original: no copying an existing game's name, characters, art or levels.
 
 ## Games (ambitious, mostly three.js)
-- **Swing Bridge**: a road-and-canal crossing where you swing the bridge for boats while the road queue grows; the hook is that cars and boats both have patience, and the bridge takes ten seconds to swing either way.
 - **Radio Relay**: a party game where one player sees a 3D valley and describes it over a crackling radio, and the other draws the route on a blank map; the hook is that the radio drops words when the two players talk at once.
 - **Snow Groomer**: a night-shift game on a ski hill where your groomer lays corduroy, and the morning's skiers carve it up in the order you groomed; the hook is that you groom for where the crowd will go, not where it is.
 - **Night Ferry Dispatcher**: a two-player party game where one player loads cars onto a ferry deck by call sign and the other drives them on, and the deck has to stay level.
@@ -37,15 +36,18 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Crest hook** (built 2026-12-26): a flood fight where there are never enough sandbags. The crest runs down the river past your town, so the moment it has gone by a wall upstream you tear that wall down and race the bags downstream to meet it again, and each layer costs one more bag than the one under it.
 - **Toboggan Run hook** (built 2026-12-27): every run packs the snow under your sled, so the line you rode is faster next time, until the third pass glazes it to ice that is the fastest snow on the hill and will not turn. You plan lines across runs: ice on the straights, packed snow on the turns.
 - **Corbel hook** (built 2026-12-28): a bridge-building game with no mortar. Every stone you push out over the gorge has to be held down by stones behind it, so half of what you build points the wrong way, and then the mason walks every stone on the way across.
+- **Swing Bridge hook** (built 2026-12-29): you keep a canal swing bridge where nothing stops in a hurry. The deck takes eight seconds to swing, a boat needs a long way to brake and goes through anyway once it is past its stop line, and every second the bridge stands open both road queues grow toward the junction.
 - **Lift Line**: a party game for two at a ski hill's chairlift where each player loads chairs from their own queue; singles fill gaps, and the hook is that a half-empty chair costs both of you time on the queue clock.
 - **Ice Harvest**: a strategy game on a frozen lake where you saw ice blocks for the icehouse; every channel you cut weakens the sheet you stand on and refreezes thinner overnight, so the best ice is always the ice you can no longer reach.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
+- **Level Crossing**: a signal box game where you hold road barriers for trains that each run a little early or late; the hook is that the timetable on the wall is a lie, and you learn each driver's habits over a week of shifts.
+- **Ferry Ramp**: load a small car ferry on a tidal slipway where the ramp angle changes with the tide; heavy trucks scrape at low water, so you reorder the queue by tide as well as by size.
+
 ## Analysis (real public data only; cite the source on the page)
 - **Coal plant retirements**: when each country's coal fleet peaked and how fast it is shrinking, from Global Energy Monitor's tracker, committed with source.
 - **Lake ice thickness and safe loads**: the published ice-thickness load tables from provincial winter road guides, charted as load against inches of clear ice, with white ice counted at half.
-- **Clock change map**: which places stopped changing their clocks (Alberta did on 1 November 2026), from the IANA tz database, on a timeline and a map.
 - **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
@@ -54,11 +56,12 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
 
 - **Meteor shower calendar**: every major shower of the year with IMO dates, ZHR and the Moon's phase at each peak, computed in the browser.
-- **Daylight savings drift**: when each country changed its clocks, from the IANA tz database, on a timeline.
 
 - **Snowfall by decade**: how much of each winter's precipitation fell as snow in a few cities since 1950, from the Open-Meteo archive, as a stacked bar per winter.
 
 ## Simulations
+- **Ice on a pond**: the Stefan rule for ice growth on a still pond, with snow on top slowing it; sliders for air temperature and snow depth.
+- **Pendulum clocks on a wall**: Huygens' two clocks on a shared beam falling into anti-phase, as a companion to metronome-sync.
 - **Frost heave**: a 2D soil column where ice lenses grow at the freezing front and lift a fence post a little more each winter; sliders for soil grain size and water table.
 - **Snow load on a roof**: drifts build on the lee side of a ridge or a step; wind and pitch sliders, using the ground-to-roof snow load factors from building codes.
 - **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
@@ -69,7 +72,6 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Tools
 - **Tide clock card**: a printable card for a harbour that gives high and low water from a known reference time and the 12 h 25 min rhythm, with its error band.
-- **Firewood stack**: how many cords or cubic metres a woodpile holds from its size and how it is stacked, with drying time by species.
 - **Ribbon length**: how much ribbon a bow and a cross-tie need for a box, with the bow style picked from a few standard loops.
 - **Typing tester**: uses passages from real books.
 
@@ -78,10 +80,11 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Snow load calculator**: roof snow load from snow depth and density, against the ground snow loads in the National Building Code tables, for a shed or carport.
 
 ## Visual / Sound / Fun
+- **Kettle drum**: tune a 3D timpani by its six tension rods and hear the head's modes go in and out of tune with each other.
+- **Wind-up music box**: punch a paper strip in 3D and hear it play through a comb, with the strip's speed set by a spring that runs down.
 - **Tartan sett**: write a sett thread count (like K4 R24 G4) and see the twill-woven tartan it makes in 3D, with a few real registered setts.
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
-- **Organ crawl**: a Sound page that builds a pipe from its scale (diameter, mouth, length) and lets you hear how each one changes the tone.
 - **Rose window**: build a rose window ring by ring with tracery rules, then light it at different hours.
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
@@ -89,6 +92,16 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- swing-bridge (Games): the deck takes eight seconds to swing and boats cannot stop; open early, shut on the stern
+- firewood-stack (Tools)
+- clock-changes (Analysis)
+- no-leap-second (News)
+- bottle-sizes (Resources)
+- hanging-mobile (Visual)
+- flue-pipe (Sound)
+- lake-turnover (Simulations)
+- metronome-sync (Simulations)
+- midnight-somewhere (Fun)
 - corbel (Games): every stone pushed out over the gorge must be held down by one behind it; the mason walks it
 - dough-water (Tools)
 - wall-planner (Tools)
