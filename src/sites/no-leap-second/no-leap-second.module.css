@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: the plain-text IERS bulletins and a typed telex: white stock, black type, one red for the second that is not added. */
+.page { --ink: #141414; --dim: #5a5a5a; --red: #b3261e; --rule: #cfcfcf;
+  min-height: 100vh; background: #fbfaf6; color: var(--ink); font-family: 'IBM Plex Serif', Georgia, serif; padding: 56px 18px 48px; box-sizing: border-box; }
+.head, .clocks, .small, .body, .chart, .foot { max-width: 760px; margin-left: auto; margin-right: auto; }
+.mast { font: 12px/1.5 'Courier Prime', monospace; margin: 0 0 14px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; white-space: pre-wrap; }
+h1 { font: 700 clamp(36px, 7vw, 58px)/1.02 'Courier Prime', monospace; margin: 0 0 12px; letter-spacing: -.01em; }
+.lede { font-size: 20px; line-height: 1.45; margin: 0 0 22px; }
+.clocks { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); }
+.clocks div { padding: 10px 12px; border-right: 1px solid var(--ink); }
+.clocks div:last-child { border-right: 0; }
+.clocks span { display: block; font: 700 12px 'Courier Prime', monospace; color: var(--red); }
+.clocks b { display: block; font: 700 18px 'Courier Prime', monospace; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.clocks em { font: 12px 'Courier Prime', monospace; color: var(--dim); font-style: normal; }
+.small { font: 12px 'Courier Prime', monospace; color: var(--dim); margin-top: 6px; margin-bottom: 26px; }
+h2 { font: 700 18px 'Courier Prime', monospace; text-transform: uppercase; letter-spacing: .04em; margin: 22px 0 6px; }
+.body p { font-size: 17px; line-height: 1.6; margin: 0 0 10px; }
+sup { font: 11px 'Courier Prime', monospace; margin-left: 1px; }
+sup a, .foot a { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.chart svg { width: 100%; height: auto; display: block; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.grid { stroke: var(--rule); }
+.ax { font: 11px 'Courier Prime', monospace; fill: var(--dim); }
+.step { fill: none; stroke: var(--ink); stroke-width: 2; }
+.tick { stroke: var(--ink); }
+.flat { stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+.nowDot { fill: var(--red); }
+.list { columns: 5; font: 12px/1.7 'Courier Prime', monospace; padding-left: 26px; margin: 10px 0 0; }
+.foot { border-top: 1px solid var(--ink); margin-top: 28px; }
+.foot ol { padding-left: 22px; font-size: 14px; line-height: 1.6; }
+.foot span { font: 12px 'Courier Prime', monospace; color: var(--dim); margin-left: 4px; }
+@media (max-width: 640px) { .clocks { grid-template-columns: 1fr; } .clocks div { border-right: 0; border-bottom: 1px solid var(--ink); } .clocks div:last-child { border-bottom: 0; } .list { columns: 3; } }

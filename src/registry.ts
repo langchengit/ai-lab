@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'no-leap-second',
+    title: 'No Leap Second',
+    description: 'Why this New Year has no leap second, what changed in October, with a live TAI clock.',
+    category: 'News',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/no-leap-second')),
+  },
+  {
     slug: 'clock-changes',
     title: 'Clock Changes',
     description: 'Counts the time zones that change clocks each summer since 1970, and those that stopped.',
