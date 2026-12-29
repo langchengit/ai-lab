@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@500;800&family=Inconsolata:wght@400;600&display=swap');
+
+/* Reference: an organ builder's pencil scaling sheet on squared draughting paper, pipe metal in grey, one red for dimensions. */
+.page { --paper: #f4f1e8; --ink: #1d1d1b; --grid: #d9e0d4; --metal: #9ea3a3; --red: #b3261e; --dim: #5c5b55;
+  min-height: 100vh; color: var(--ink); font-family: 'Inconsolata', monospace; font-size: 15px; padding: 56px 18px 40px; box-sizing: border-box;
+  background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
+.head, .layout, .rank { max-width: 980px; margin: 0 auto; }
+.kicker { margin: 0; font: 500 13px 'Alegreya Sans SC', sans-serif; letter-spacing: .14em; color: var(--red); }
+h1 { font: 800 clamp(48px, 9vw, 80px)/1 'Alegreya Sans SC', sans-serif; margin: 0 0 6px; }
+h2 { font: 800 20px 'Alegreya Sans SC', sans-serif; margin: 16px 0 6px; border-bottom: 1px solid var(--ink); }
+.lede { font-size: 17px; line-height: 1.45; max-width: 620px; margin: 0 0 20px; background: var(--paper); }
+.layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; }
+.drawing { margin: 0; background: var(--paper); border: 1px solid var(--ink); padding: 8px; align-self: start; }
+.drawing svg { width: 100%; height: auto; max-height: 70vh; display: block; }
+.drawing figcaption { font-size: 12px; color: var(--dim); }
+.body { fill: var(--metal); stroke: var(--ink); stroke-width: 1; }
+.cap { fill: #6e7373; stroke: var(--ink); }
+.mouth { fill: var(--ink); }
+.ink { stroke: var(--ink); stroke-width: 1.2; }
+.dim { stroke: var(--red); stroke-width: 1; }
+.lab { font: 11px 'Inconsolata', monospace; fill: var(--red); }
+.controls { background: var(--paper); border: 1px solid var(--ink); padding: 12px 14px; }
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 8px; }
+.readout span { display: block; font-size: 12px; color: var(--dim); }
+.readout b { font: 800 26px 'Alegreya Sans SC', sans-serif; }
+.readout small { font: 400 13px 'Inconsolata', monospace; color: var(--dim); }
+.sl { display: grid; grid-template-columns: 130px 1fr 110px; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px dotted #bbb; }
+.sl b { text-align: right; font-weight: 600; }
+input[type='range'] { accent-color: var(--red); width: 100%; }
+.row { display: flex; margin: 10px 0; }
+button { font: 600 14px 'Inconsolata', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; cursor: pointer; }
+.row button + button { border-left: 0; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.blow { width: 100%; min-height: 56px; font: 800 22px 'Alegreya Sans SC', sans-serif; letter-spacing: .06em; touch-action: none; user-select: none; }
+.blow[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+.spec { width: 100%; height: auto; display: block; }
+.bar { fill: var(--ink); }
+.note { font-size: 13px; line-height: 1.5; color: var(--dim); margin: 8px 0 0; background: var(--paper); }
+.rank { margin-top: 20px; background: var(--paper); border: 1px solid var(--ink); padding: 10px 14px 14px; }
+.pipes { display: flex; align-items: flex-end; gap: 4px; overflow-x: auto; padding-top: 6px; }
+.rp { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: transparent; padding: 2px 4px; min-width: 40px; touch-action: none; user-select: none; }
+.rp:active .rpBody { background: var(--red); }
+.rpBody { display: block; background: var(--metal); border: 1px solid var(--ink); }
+.rp kbd { font: 600 11px 'Inconsolata', monospace; border: 1px solid var(--ink); padding: 0 3px; }
+.rp small { font-size: 11px; color: var(--dim); }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .drawing svg { max-height: 300px; } .sl { grid-template-columns: 100px 1fr 90px; font-size: 13px; } .readout b { font-size: 20px; } }

@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'flue-pipe',
+    title: 'Flue Pipe',
+    description: 'Scales an organ flue pipe by length, width and mouth, and plays it and a rank of 13.',
+    category: 'Sound',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/flue-pipe')),
+  },
+  {
     slug: 'hanging-mobile',
     title: 'Hanging Mobile',
     description: 'Hangs a 3D mobile where every bar balances by moments, and turns it in a draught.',
