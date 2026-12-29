@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'clock-changes',
+    title: 'Clock Changes',
+    description: 'Counts the time zones that change clocks each summer since 1970, and those that stopped.',
+    category: 'Analysis',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/clock-changes')),
+  },
+  {
     slug: 'firewood-stack',
     title: 'Firewood Stack',
     description: 'Measures a woodpile in full cords, face cords and steres, and prices a quote per cord.',

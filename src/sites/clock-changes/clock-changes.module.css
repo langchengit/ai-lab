@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Spline+Sans+Mono:wght@400;600&display=swap');
+
+/* Reference: a nautical almanac's tables: off-white stock, navy figures, a rubricated red for exceptions. */
+.page { --paper: #f7f2e6; --ink: #161616; --navy: #1b2a4a; --red: #c2410c; --ochre: #d49a2a; --rule: #d6ccb6; --dim: #5d584d;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Newsreader', Georgia, serif; padding: 56px 18px 48px; box-sizing: border-box; }
+.head, .figures, .block, .foot, .wait, .err { max-width: 900px; margin-left: auto; margin-right: auto; }
+.kicker { margin: 0; font: 600 11px 'Spline Sans Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+h1 { margin: 4px 0 8px; font-size: clamp(44px, 9vw, 76px); line-height: .95; font-weight: 700; letter-spacing: -.01em; border-bottom: 3px double var(--ink); padding-bottom: 10px; }
+.lede { font-size: 20px; line-height: 1.4; margin: 0 0 22px; max-width: 700px; }
+.wait, .err { font: 14px 'Spline Sans Mono', monospace; }
+.err { color: var(--red); }
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 26px; }
+.figures div { padding: 12px 12px 12px 0; border-right: 1px solid var(--rule); }
+.figures div + div { padding-left: 12px; }
+.figures div:last-child { border-right: 0; }
+.figures b { display: block; font-size: 40px; line-height: 1; color: var(--navy); font-weight: 600; }
+.figures span { display: block; font: 12px/1.4 'Spline Sans Mono', monospace; color: var(--dim); margin-top: 4px; }
+.block { margin-bottom: 30px; }
+h2 { font-size: 24px; font-weight: 600; margin: 0 0 10px; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+.chart { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.ax { font: 11px 'Spline Sans Mono', monospace; fill: var(--dim); }
+.line { fill: none; stroke: var(--navy); stroke-width: 2; }
+.dot { fill: var(--navy); }
+.note { font: 600 12px 'Spline Sans Mono', monospace; fill: var(--ink); }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; font: 12px 'Spline Sans Mono', monospace; margin-bottom: 8px; }
+select { font: 12px 'Spline Sans Mono', monospace; border: 1px solid var(--ink); background: #fff; padding: 4px 6px; margin-left: 6px; }
+select:focus-visible, a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.key i { display: inline-block; width: 12px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.kSeason { background: var(--navy); }
+.kOnce { background: var(--red); }
+.kMine { background: #e9c98a; }
+.years { display: flex; justify-content: space-between; font: 11px 'Spline Sans Mono', monospace; color: var(--dim); border-bottom: 1px solid var(--ink); }
+.barcode { display: block; width: 100%; cursor: crosshair; border-bottom: 1px solid var(--ink); image-rendering: pixelated; }
+.readout { font: 13px 'Spline Sans Mono', monospace; min-height: 2.8em; margin: 6px 0 0; }
+.strip { display: grid; grid-template-columns: repeat(58, 1fr); gap: 1px; border: 1px solid var(--ink); padding: 2px; background: #fff; }
+.strip span { height: 22px; background: #efe8d8; }
+.strip span[data-k='1'] { background: var(--navy); }
+.strip span[data-k='2'] { background: var(--red); }
+.small { font: 12px/1.5 'Spline Sans Mono', monospace; color: var(--dim); }
+.table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.table th { text-align: left; font: 600 11px 'Spline Sans Mono', monospace; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--ink); padding: 4px 8px 4px 0; }
+.table td { border-bottom: 1px solid var(--rule); padding: 4px 8px 4px 0; }
+.table td:nth-child(3), .table td:nth-child(4) { font: 13px 'Spline Sans Mono', monospace; }
+.foot { border-top: 3px double var(--ink); padding-top: 10px; font-size: 15px; line-height: 1.5; color: var(--dim); }
+.foot a { color: var(--navy); }
+@media (max-width: 700px) { .figures { grid-template-columns: 1fr 1fr; } .figures div:nth-child(2) { border-right: 0; } .figures div:nth-child(3) { padding-left: 0; } .table th:nth-child(2), .table td:nth-child(2) { display: none; } }
