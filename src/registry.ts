@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'bottle-sizes',
+    title: 'Bottle Sizes',
+    description: 'Draws the champagne bottle sizes to scale, from quarter to Melchizedek, and plans a party.',
+    category: 'Resources',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/bottle-sizes')),
+  },
+  {
     slug: 'no-leap-second',
     title: 'No Leap Second',
     description: 'Why this New Year has no leap second, what changed in October, with a live TAI clock.',

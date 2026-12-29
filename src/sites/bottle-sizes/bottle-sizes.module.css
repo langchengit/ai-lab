@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Mono:wght@400;500&display=swap');
+
+/* Reference: an engraved wine merchant's cellar list: cream card, black type, bottle green and a gilt foil. */
+.page { --card: #f5efe2; --ink: #171512; --green: #1f4d3a; --gilt: #b8862b; --rule: #d5c9ae; --dim: #615a4c;
+  min-height: 100vh; background: var(--card); color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; padding: 56px 18px 40px; box-sizing: border-box; }
+.head, .row, .detail, .table, .calc, .foot { max-width: 980px; margin-left: auto; margin-right: auto; }
+.head { text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 20px; }
+.kicker { font: 500 11px 'DM Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--gilt); margin: 0; }
+h1 { font-size: clamp(48px, 10vw, 84px); line-height: 1; margin: 4px 0 8px; font-weight: 700; }
+.lede { font-size: 21px; line-height: 1.35; max-width: 640px; margin: 0 auto; }
+.row svg { width: 100%; height: auto; display: block; }
+.shelf { stroke: var(--ink); stroke-width: 1.5; }
+.btl { cursor: pointer; }
+.btl path { fill: var(--green); stroke: var(--ink); stroke-width: .8; }
+.btl[data-on='1'] path { fill: #2f7a5a; }
+.foil { fill: var(--gilt); }
+.label { fill: var(--card); }
+.picker { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 10px 0 20px; }
+button { font: 500 12px 'DM Mono', monospace; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 5px 8px; cursor: pointer; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
+.detail { border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); padding: 10px 0 12px; margin-bottom: 26px; }
+h2 { font-size: 32px; font-weight: 700; margin: 0 0 6px; }
+dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+dl div { border-left: 1px solid var(--rule); padding: 0 12px; }
+dl div:first-child { border-left: 0; padding-left: 0; }
+dt { font: 11px 'DM Mono', monospace; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+dd { margin: 2px 0 0; font-size: 30px; font-weight: 700; color: var(--green); }
+.note { font: 12px/1.5 'DM Mono', monospace; color: var(--dim); }
+.table { margin-bottom: 26px; }
+table { width: 100%; border-collapse: collapse; font-size: 19px; }
+th { font: 500 11px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; text-align: left; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+td { border-bottom: 1px dotted var(--rule); padding: 4px 0; }
+td:nth-child(n+2) { font: 14px 'DM Mono', monospace; }
+tr[data-on='1'] td { color: var(--green); font-weight: 700; }
+.calc { margin-bottom: 26px; }
+.inputs { display: flex; flex-wrap: wrap; gap: 18px; font: 13px 'DM Mono', monospace; }
+.inputs input { font: 500 16px 'DM Mono', monospace; width: 90px; border: 1px solid var(--ink); background: #fffbf2; padding: 4px 6px; margin-left: 6px; }
+.need { font-size: 22px; margin: 12px 0 4px; }
+.plan { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.plan li { padding: 8px 10px 8px 0; font-size: 18px; border-right: 1px solid var(--rule); }
+.plan li:last-child { border-right: 0; }
+.plan b { display: block; font-size: 36px; color: var(--green); }
+.foot { font: 12px/1.6 'DM Mono', monospace; color: var(--dim); border-top: 1px solid var(--ink); padding-top: 10px; }
+.foot a { color: var(--green); }
+@media (max-width: 640px) { dl, .plan { grid-template-columns: 1fr 1fr; } dl div:nth-child(3) { border-left: 0; padding-left: 0; } table { font-size: 16px; } }
