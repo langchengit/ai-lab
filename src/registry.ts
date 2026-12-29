@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'metronome-sync',
+    title: 'Metronome Sync',
+    description: 'Puts out-of-step metronomes on a rolling board and lets the board pull them into time.',
+    category: 'Simulations',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/metronome-sync')),
+  },
+  {
     slug: 'lake-turnover',
     title: 'Lake Turnover',
     description: 'Runs a deep lake through a year: summer layers, autumn turnover, ice, and spring mixing.',

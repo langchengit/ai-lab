@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Azeret+Mono:wght@400;600&display=swap');
+
+/* Reference: a music shop's catalogue page for metronomes: cream stock, walnut, a red pendulum weight. */
+.page { --paper: #f3eee2; --ink: #161616; --red: #c2410c; --wood: #6b4226; --dim: #5e584c; --rule: #d3c9b4;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Fraunces', Georgia, serif; padding: 56px 18px 40px; box-sizing: border-box; }
+.head, .stage, .meter, .controls, .model { max-width: 980px; margin-left: auto; margin-right: auto; }
+.kicker { margin: 0; font: 600 11px 'Azeret Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+h1 { margin: 2px 0 6px; font-size: clamp(42px, 8vw, 72px); line-height: 1; font-weight: 800; }
+.lede { font-size: 18px; line-height: 1.45; max-width: 680px; margin: 0 0 16px; }
+.stage { display: block; width: 100%; height: 320px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); background: #faf7ef; }
+.meter { display: grid; grid-template-columns: 70px 1fr 54px; gap: 10px; align-items: center; font: 12px 'Azeret Mono', monospace; margin: 8px auto 14px; }
+.meter b { font: 800 22px 'Fraunces', serif; text-align: right; }
+.plot { width: 100%; height: 44px; display: block; border: 1px solid var(--ink); background: #fff; }
+.controls label { display: grid; grid-template-columns: 140px 1fr 80px; gap: 10px; align-items: center; font: 13px 'Azeret Mono', monospace; padding: 4px 0; border-bottom: 1px dotted var(--rule); }
+.controls b { text-align: right; font-weight: 600; }
+input[type='range'] { accent-color: var(--red); width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+button { font: 600 13px 'Azeret Mono', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; cursor: pointer; }
+button:hover { background: #fff; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+h2 { font-size: 24px; margin: 22px 0 6px; border-bottom: 1px solid var(--ink); }
+.model p { font-size: 17px; line-height: 1.55; max-width: 760px; }
+@media (max-width: 600px) { .stage { height: 240px; } .controls label { grid-template-columns: 110px 1fr 64px; font-size: 12px; } }
