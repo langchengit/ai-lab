@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'lake-turnover',
+    title: 'Lake Turnover',
+    description: 'Runs a deep lake through a year: summer layers, autumn turnover, ice, and spring mixing.',
+    category: 'Simulations',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/lake-turnover')),
+  },
+  {
     slug: 'flue-pipe',
     title: 'Flue Pipe',
     description: 'Scales an organ flue pipe by length, width and mouth, and plays it and a rank of 13.',

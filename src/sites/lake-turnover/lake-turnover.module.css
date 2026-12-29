@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* Reference: a plate from an old limnology textbook: off-white paper, slate for cold water, ochre-red for warm. */
+.page { --paper: #f4f1ea; --ink: #161616; --slate: #3a5a6b; --red: #c2410c; --dim: #5c5a55; --rule: #cfc8b8;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Libre Bodoni', Georgia, serif; padding: 56px 18px 40px; box-sizing: border-box; }
+.head, .grid, .model { max-width: 1000px; margin: 0 auto; }
+.kicker { margin: 0; font: 500 11px 'Fira Code', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+h1 { margin: 2px 0 6px; font-size: clamp(42px, 8vw, 70px); line-height: 1; }
+.lede { font-size: 18px; line-height: 1.45; max-width: 660px; margin: 0 0 20px; }
+.grid { display: grid; grid-template-columns: 210px 1fr; gap: 20px; }
+figure { margin: 0; }
+figcaption { font: 11px/1.4 'Fira Code', monospace; color: var(--dim); margin-top: 4px; }
+.col { width: 100%; height: 460px; display: block; border: 1px solid var(--ink); background: #fff; }
+.sec { width: 100%; height: 220px; display: block; border: 1px solid var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 12px; }
+.stats div { padding: 6px 8px 6px 0; }
+.stats span { display: block; font: 11px 'Fira Code', monospace; color: var(--dim); }
+.stats b { font-size: 22px; }
+.controls { margin-top: 12px; }
+.controls label { display: grid; grid-template-columns: 170px 1fr 90px; align-items: center; gap: 10px; font: 13px 'Fira Code', monospace; border-bottom: 1px dotted var(--rule); padding: 4px 0; }
+.controls b { text-align: right; font-weight: 500; }
+input[type='range'] { accent-color: var(--slate); width: 100%; }
+.btns { display: flex; gap: 8px; margin-top: 10px; }
+button { font: 500 13px 'Fira Code', monospace; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 6px 12px; cursor: pointer; }
+button:hover { background: #fff; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+h2 { font-size: 22px; margin: 18px 0 6px; border-bottom: 1px solid var(--ink); }
+.log { list-style: none; padding: 0; margin: 0; font: 13px/1.7 'Fira Code', monospace; }
+.model p { font-size: 17px; line-height: 1.55; max-width: 760px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .col { height: 260px; } .stats { grid-template-columns: repeat(3, 1fr); } .controls label { grid-template-columns: 1fr 1fr 70px; font-size: 12px; } }
