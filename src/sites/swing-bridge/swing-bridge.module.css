@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a canal company's printed bridge-keeper's log and timetable board:
+   black ink on cream stock, ochre for the bridge paint, vermillion for the barrier stripes. */
+.page { --paper: #f2ecdd; --ink: #161616; --dim: #5d574b; --rule: #cdc2aa; --ochre: #d49a2a; --verm: #c2410c; --teal: #0f6e73;
+  position: fixed; inset: 0; overflow: hidden; background: #e8e0cf; color: var(--ink); font-family: 'IBM Plex Mono', monospace; }
+.stage { position: absolute; inset: 0; }
+.fail3d { position: absolute; top: 50%; left: 0; right: 0; text-align: center; font-size: 16px; }
+button { font: 600 13px 'IBM Plex Mono', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; min-height: 38px; }
+button:hover:not(:disabled) { background: #fffaee; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover:not(:disabled) { background: #333; }
+.mute { position: absolute; top: 10px; right: 10px; z-index: 6; font-size: 12px; min-height: 32px; padding: 4px 10px; }
+
+.card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100vw - 24px)); max-height: calc(100vh - 70px); overflow: auto;
+  background: var(--paper); border: 2px solid var(--ink); padding: 20px 22px 18px; box-sizing: border-box; z-index: 5; }
+.card::before { content: ''; display: block; height: 10px; margin: -6px 0 14px; background: repeating-linear-gradient(90deg, var(--verm) 0 22px, var(--paper) 22px 44px); border: 1px solid var(--ink); }
+.kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.title { margin: 2px 0 8px; font: 800 clamp(58px, 15vw, 104px)/.86 'Big Shoulders Display', sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.title2 { margin: 2px 0 6px; font: 800 52px/1 'Big Shoulders Display', sans-serif; text-transform: uppercase; }
+.lede { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.small { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.h2 { margin: 0 0 8px; font: 800 30px 'Big Shoulders Display', sans-serif; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+
+.ledger { list-style: none; margin: 0 0 14px; padding: 0; }
+.ledger li { border-bottom: 1px solid var(--rule); }
+.ledger button { display: grid; grid-template-columns: 30px 1fr 48px 120px; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 2px; font-weight: 400; min-height: 0; }
+.num { color: var(--dim); }
+.lname { font: 600 20px 'Big Shoulders Display', sans-serif; letter-spacing: .02em; }
+.lname em { display: block; font: italic 400 12px 'IBM Plex Mono', monospace; color: var(--verm); letter-spacing: 0; }
+.lmarks { letter-spacing: 2px; }
+.lbest { font-size: 12px; color: var(--dim); text-align: right; }
+
+.hud { position: absolute; top: 0; left: 130px; right: 120px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 8px 0; z-index: 3; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hudName { margin: 0; font: 800 26px/1 'Big Shoulders Display', sans-serif; text-transform: uppercase; }
+.hudStat { margin: 3px 0 0; font-size: 12px; color: var(--dim); background: rgba(242, 236, 221, .8); display: inline-block; padding: 0 4px; }
+.hudBtns { display: flex; gap: 6px; }
+.hudBtns button { font-size: 12px; min-height: 32px; padding: 4px 10px; }
+
+.road, .board { position: absolute; top: 64px; background: var(--paper); border: 1px solid var(--ink); padding: 8px 10px; z-index: 3; box-sizing: border-box; }
+.road { left: 10px; width: 230px; }
+.board { right: 10px; width: 290px; }
+.panelHead { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+.queue { display: grid; grid-template-columns: 46px 1fr 44px; gap: 6px; align-items: center; font-size: 12px; margin: 4px 0; }
+.bar { height: 10px; border: 1px solid var(--ink); position: relative; background: #fff; }
+.bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+.bar span[data-hot='1'] { background: var(--verm); }
+.qn { text-align: right; }
+.amb { margin: 6px 0 0; padding: 4px 6px; background: var(--verm); color: #fff; font-size: 12px; font-weight: 600; }
+.board table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.board td { padding: 3px 2px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.board td em { color: var(--teal); font-style: normal; font-size: 11px; }
+.board tr[data-warn='1'] td { color: var(--verm); font-weight: 600; }
+.dir { width: 16px; font-weight: 600; }
+.st { text-align: right; white-space: nowrap; position: relative; }
+.pat { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--verm); }
+
+.control { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: stretch; z-index: 3; }
+.state { display: flex; gap: 10px; align-items: center; background: var(--paper); border: 1px solid var(--ink); padding: 6px 12px; font-size: 12px; min-width: 230px; }
+.state strong { display: block; font-size: 13px; }
+.dial { width: 34px; height: 34px; border: 1px solid var(--ink); border-radius:50%; position: relative; flex: 0 0 auto; background: #fff; }
+.dial span { position: absolute; left: 50%; top: 50%; width: 15px; height: 3px; margin-top: -1.5px; background: var(--ochre); transform-origin: 0 50%; border: 1px solid var(--ink); box-sizing: border-box; }
+.wind { display: flex; align-items: center; gap: 6px; color: var(--dim); margin-top: 2px; }
+.windBar { width: 60px; height: 6px; border: 1px solid var(--ink); position: relative; }
+.windBar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--teal); }
+.swing { white-space: nowrap; font: 800 24px 'Big Shoulders Display', sans-serif; text-transform: uppercase; letter-spacing: .04em; background: var(--ochre); border: 2px solid var(--ink); padding: 8px 20px; min-width: 210px; }
+.swing:hover:not(:disabled) { background: #e2ab3d; }
+.swing[data-danger='1'] { background: var(--verm); color: #fff; }
+.swing kbd { font: 400 11px 'IBM Plex Mono', monospace; border: 1px solid currentColor; padding: 0 4px; vertical-align: middle; margin-left: 6px; }
+.msg { position: absolute; left: 50%; transform: translateX(-50%); bottom: 92px; margin: 0; font-size: 13px; z-index: 3; pointer-events: none; background: rgba(242, 236, 221, .9); padding: 3px 8px; max-width: calc(100vw - 40px); text-align: center; }
+
+.sheet { border-collapse: collapse; margin: 0 0 16px; width: 100%; }
+.sheet th, .sheet td { border-bottom: 1px solid var(--rule); padding: 5px 10px 5px 0; text-align: left; font-weight: 400; }
+.sheet th { font-size: 12px; color: var(--dim); }
+.sheet td { font-size: 16px; font-weight: 600; }
+.sheet small { font-size: 11px; font-weight: 400; color: var(--dim); }
+
+@media (max-width: 760px) {
+  .hud { left: 10px; right: 10px; top: 44px; }
+  .hudName { font-size: 20px; }
+  .road { top: auto; bottom: 150px; left: 6px; width: calc(50% - 9px); padding: 5px 6px; }
+  .board { top: auto; bottom: 150px; right: 6px; width: calc(50% - 9px); padding: 5px 6px; }
+  .board td:nth-child(2) em { display: none; }
+  .queue { grid-template-columns: 38px 1fr 36px; font-size: 11px; }
+  .board table { font-size: 11px; }
+  .board tr:nth-child(n+4) { display: none; }
+  .control { left: 6px; right: 6px; transform: none; bottom: 6px; flex-direction: column; gap: 6px; }
+  .state { min-width: 0; padding: 4px 8px; }
+  .swing { min-height: 56px; }
+  .msg { bottom: auto; top: 128px; font-size: 12px; }
+  .ledger button { grid-template-columns: 26px 1fr 44px; }
+  .lbest { display: none; }
+}
