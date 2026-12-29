@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Overpass+Mono:wght@400;600&display=swap');
+
+/* Reference: a timber cruiser's tally card and a log scale stick: buff card, black rules, forest green and ochre. */
+.page { --card: #f1e7cf; --ink: #1b1a16; --dim: #5b5444; --green: #1f6f4a; --ochre: #d49a2a; --rule: #c9b98f;
+  min-height: 100vh; background: #e4d7b6; color: var(--ink); font-family: 'Overpass Mono', monospace; font-size: 14px; padding: 56px 16px 40px; box-sizing: border-box; }
+.head, .grid, .card, .foot { max-width: 980px; margin-left: auto; margin-right: auto; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--green); font-weight: 600; }
+h1 { font: 700 clamp(40px, 8vw, 68px)/1 'Zilla Slab', serif; margin: 2px 0 8px; }
+.lede { max-width: 640px; margin: 0 0 20px; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--ink); padding: 14px 16px; margin-bottom: 14px; box-sizing: border-box; }
+h2 { font: 700 22px 'Zilla Slab', serif; margin: 0 0 10px; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.h2b { margin-top: 18px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.toggles div { display: flex; }
+button { font: 600 12px 'Overpass Mono', monospace; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; }
+.toggles div button + button { border-left: 0; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.field { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 10px; border-bottom: 1px dotted var(--rule); padding: 6px 0; }
+.inp { display: flex; align-items: center; border: 1px solid var(--ink); background: #fffaf0; }
+.inp input { width: 100%; border: 0; background: transparent; font: 600 15px 'Overpass Mono', monospace; padding: 5px 6px; min-width: 0; }
+.inp em { font-style: normal; padding: 0 8px; color: var(--dim); border-left: 1px solid var(--rule); }
+select { font: 600 12px 'Overpass Mono', monospace; border: 1px solid var(--ink); background: #fffaf0; padding: 6px; width: 100%; }
+.quote .field { grid-template-columns: 60px 1fr; }
+.note { color: var(--dim); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+.out { width: 100%; border-collapse: collapse; }
+.out th { text-align: left; font-weight: 600; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.out td { padding: 7px 0; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 12px; }
+.out td:nth-child(2) { font: 700 24px 'Zilla Slab', serif; color: var(--green); padding-right: 12px; text-align: right; white-space: nowrap; }
+.big { font: 700 40px 'Zilla Slab', serif; margin: 12px 0 0; color: var(--green); }
+.big span { font: 400 13px 'Overpass Mono', monospace; color: var(--dim); }
+.draw { width: 100%; height: auto; display: block; background: #fffaf0; border: 1px solid var(--rule); }
+.groundLine { stroke: var(--ink); stroke-width: 1.5; }
+.face { fill: #d7b98a; stroke: var(--ink); stroke-width: 1.2; }
+.log { fill: #e9d3a6; stroke: #6b4226; stroke-width: .8; }
+.course { stroke: #6b4226; stroke-width: .6; }
+.cord { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.lab { font: 8px 'Overpass Mono', monospace; fill: var(--ink); }
+.foot { font-size: 12px; color: var(--dim); line-height: 1.5; }
+.foot a { color: var(--green); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .field { grid-template-columns: 1fr 130px; } .out td:nth-child(3) { display: none; } }

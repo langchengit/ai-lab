@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'firewood-stack',
+    title: 'Firewood Stack',
+    description: 'Measures a woodpile in full cords, face cords and steres, and prices a quote per cord.',
+    category: 'Tools',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/firewood-stack')),
+  },
+  {
     slug: 'swing-bridge',
     title: 'Swing Bridge',
     description: 'Keep a canal swing bridge, opening for boats that cannot stop while the road queues grow.',
