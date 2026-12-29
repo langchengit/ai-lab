@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'midnight-somewhere',
+    title: 'Midnight Somewhere',
+    description: 'Drops a ball on a 3D rooftop every time it turns midnight in another time zone.',
+    category: 'Fun',
+    date: '2026-12-29',
+    component: lazy(() => import('./sites/midnight-somewhere')),
+  },
+  {
     slug: 'metronome-sync',
     title: 'Metronome Sync',
     description: 'Puts out-of-step metronomes on a rolling board and lets the board pull them into time.',

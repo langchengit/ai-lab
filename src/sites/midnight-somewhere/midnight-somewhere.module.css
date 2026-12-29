@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
+
+/* Reference: a railway station's printed timetable board under a rooftop at night: slate dark, cream panels, brass. */
+.page { position: fixed; inset: 0; background: #26343d; color: #161616; font-family: 'Space Mono', monospace; overflow: hidden; }
+.stage { position: absolute; inset: 0; }
+.fail { position: absolute; top: 40%; width: 100%; text-align: center; color: #ece8df; }
+.board, .table { position: absolute; background: #f1ebdc; border: 2px solid #161616; box-sizing: border-box; }
+.board { left: 16px; top: 52px; width: 380px; padding: 12px 16px 14px; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #c2410c; font-weight: 700; }
+h1 { font: 400 40px/1 'Anton', sans-serif; text-transform: uppercase; margin: 2px 0 8px; letter-spacing: .01em; }
+.count { font: 400 64px/1 'Anton', sans-serif; margin: 0; font-variant-numeric: tabular-nums; border-top: 1px solid #161616; border-bottom: 1px solid #161616; padding: 6px 0; }
+.where { font-size: 13px; line-height: 1.5; margin: 8px 0 10px; }
+button { font: 700 13px 'Space Mono', monospace; background: #161616; color: #f1ebdc; border: 0; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #c2410c; }
+button:focus-visible { outline: 2px solid #d49a2a; outline-offset: 2px; }
+.table { right: 16px; bottom: 16px; width: 430px; padding: 8px 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; border-bottom: 2px solid #161616; padding: 3px 6px 3px 0; text-transform: uppercase; font-size: 10px; letter-spacing: .08em; }
+td { border-bottom: 1px solid #cfc6b2; padding: 3px 6px 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+td:nth-child(2) { font-variant-numeric: tabular-nums; }
+tr[data-ny='1'] td { color: #c2410c; font-weight: 700; }
+.small { font-size: 11px; line-height: 1.5; margin: 6px 0 0; color: #4d473d; }
+@media (max-width: 700px) {
+  .board { left: 8px; right: 8px; width: auto; top: 44px; padding: 8px 12px; }
+  h1 { font-size: 28px; }
+  .count { font-size: 44px; }
+  .table { left: 8px; right: 8px; width: auto; bottom: 8px; }
+  tbody tr:nth-child(n+5) { display: none; }
+}
