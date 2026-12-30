@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Reference: an 18th-century broadside ballad sheet. Laid paper, letterpress black, a rubricated red, woodcut rules. */
+.page { --paper: #f1e9d6; --ink: #1d1a16; --red: #b3261e; --dim: #5e5546; --rule: #c9bc9f; --hi: #e6d6ac;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px;
+  padding: 60px 18px 56px; box-sizing: border-box; }
+.head, .player, .sheet, .block, .foot { max-width: 880px; margin-left: auto; margin-right: auto; }
+
+.rule { display: block; width: 100%; height: 16px; color: var(--ink); }
+.masthead { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: center; padding: 18px 0 14px; }
+.cup { width: 120px; height: 100px; color: var(--red); --paper: #f1e9d6; }
+.kicker { margin: 0; font: italic 18px 'IM Fell English', serif; color: var(--red); }
+.title { margin: 0; font: 400 clamp(46px, 10vw, 92px)/0.95 'IM Fell English', serif; letter-spacing: 0.02em; text-transform: uppercase; }
+.by { margin: 6px 0 0; font-size: 18px; color: var(--dim); }
+.lede { font-size: 18px; line-height: 1.5; margin: 16px 0 22px; max-width: 700px; }
+
+.cite { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.cite:hover { color: var(--ink); }
+
+.player { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 12px 0; margin-bottom: 18px; }
+.play { font: 400 20px 'IM Fell English', serif; background: var(--red); color: #fbf6ea; border: 1px solid var(--red); padding: 8px 18px; cursor: pointer; min-width: 150px; }
+.play:hover { background: var(--ink); border-color: var(--ink); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--dim); }
+.field select { font: 16px 'EB Garamond', serif; border: 1px solid var(--ink); background: #fbf6ea; color: var(--ink); padding: 4px 6px; }
+.field input[type='range'] { width: 180px; accent-color: var(--red); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 16px; padding-bottom: 6px; cursor: pointer; }
+.check input { accent-color: var(--red); width: 16px; height: 16px; margin: 0; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.sungNote { font-size: 16px; color: var(--dim); margin: 0 0 8px; font-style: italic; }
+.stanza { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px 0 6px; border-top: 1px solid var(--rule); scroll-margin: 20px; }
+.chorus .body { padding-left: 28px; }
+.margin { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 4px; }
+.num { font: 400 26px/1 'IM Fell English', serif; }
+.chorus .num { font: italic 20px/1 'IM Fell English', serif; color: var(--red); }
+.mark { font-size: 13px; color: var(--red); font-style: italic; }
+.small { font: 14px 'EB Garamond', serif; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 1px 10px; cursor: pointer; }
+.small:hover { background: var(--ink); color: var(--paper); }
+
+.line { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: baseline; padding: 2px 6px; margin: 0 -6px; border-left: 3px solid transparent; }
+.line.solo { grid-template-columns: 1fr; }
+.lineOn { background: var(--hi); border-left-color: var(--red); }
+.scots { margin: 0; font: 400 23px/1.45 'IM Fell English', serif; }
+.eng { margin: 0; font-size: 17px; line-height: 1.4; font-style: italic; color: var(--dim); }
+
+.word { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  text-decoration: underline dotted var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.word:hover { color: var(--red); }
+.wordOn { color: #fbf6ea; background: var(--red); text-decoration: none; }
+.wordOn:hover { color: #fbf6ea; }
+
+.custom { margin: 8px 0 0; font-size: 16px; line-height: 1.45; border-left: 2px solid var(--red); padding-left: 10px; max-width: 620px; }
+.glossBox { min-height: 8px; }
+.glossBox p { margin: 8px 0 4px; font-size: 17px; line-height: 1.45; border: 1px solid var(--ink); background: #fbf6ea; padding: 8px 12px; max-width: 640px; }
+.glossBox b { font: 400 19px 'IM Fell English', serif; color: var(--red); }
+.src { display: block; font-size: 14px; color: var(--dim); margin-top: 2px; }
+
+.block { margin-top: 34px; }
+h2 { font: 400 30px/1.1 'IM Fell English', serif; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 3px double var(--ink); }
+.history { margin: 0; padding-left: 1.4em; line-height: 1.5; }
+.history li { margin-bottom: 10px; padding-left: 4px; }
+.history li::marker { font-family: 'IM Fell English', serif; color: var(--red); }
+.history b { font-weight: 600; }
+
+.words { margin: 0; columns: 2; column-gap: 36px; column-rule: 1px solid var(--rule); }
+.words div { break-inside: avoid; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.words dt { display: inline; font: 400 19px 'IM Fell English', serif; }
+.words dt::after { content: ' '; }
+.words dd { display: inline; margin: 0; font-size: 16px; color: var(--dim); }
+
+.foot { margin-top: 36px; font-size: 16px; line-height: 1.5; }
+.foot ul { margin: 0 0 10px; padding-left: 1.2em; }
+.foot li { margin-bottom: 2px; }
+.foot a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 2px; }
+.foot p { color: var(--dim); }
+
+@media (max-width: 720px) {
+  .page { font-size: 17px; padding-top: 56px; }
+  .masthead { grid-template-columns: 72px 1fr; gap: 14px; }
+  .cup { width: 72px; height: 60px; }
+  .stanza { grid-template-columns: 1fr; gap: 6px; }
+  .margin { flex-direction: row; align-items: baseline; gap: 12px; }
+  .chorus .body { padding-left: 14px; }
+  .line { grid-template-columns: 1fr; gap: 0; padding: 3px 6px; }
+  .scots { font-size: 21px; }
+  .eng { font-size: 16px; }
+  .words { columns: 1; }
+  .field input[type='range'] { width: 150px; }
+}

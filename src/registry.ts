@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'auld-lang-syne',
+    title: 'Auld Lang Syne',
+    description: 'Burns\'s Scots words to Auld Lang Syne, glossed line by line, with the tune to sing along.',
+    category: 'Resources',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/auld-lang-syne')),
+  },
+  {
     slug: 'public-domain-2027',
     title: 'Public Domain Day 2027',
     description: 'What leaves copyright on 1 January 2027 in the US, Europe and Canada, with the sources.',
