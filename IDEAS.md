@@ -42,13 +42,15 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
+- **Fuse Time hook** (built 2026-12-30): a rhythm game where you hit every beat by firing before it. Each shell climbs for its own time, two thirds of a second per inch, so the 6-inch rack fires two bars ahead of the 3-inch, and wind slides the fire line as you play.
+- **Ice Auger Derby**: a party game for two on a frozen lake where each player drills holes for a fishing derby; every hole cools the ice around it, so drilling near your rival's holes is fast and risky.
+- **Pipe Thaw**: a plumbing puzzle in a cold cottage where pipes freeze from the outside wall in, and you route the warm water before the morning's first tap.
 - **Level Crossing**: a signal box game where you hold road barriers for trains that each run a little early or late; the hook is that the timetable on the wall is a lie, and you learn each driver's habits over a week of shifts.
 - **Ferry Ramp**: load a small car ferry on a tidal slipway where the ramp angle changes with the tide; heavy trucks scrape at low water, so you reorder the queue by tide as well as by size.
 
 ## Analysis (real public data only; cite the source on the page)
 - **Coal plant retirements**: when each country's coal fleet peaked and how fast it is shrinking, from Global Energy Monitor's tracker, committed with source.
 - **Lake ice thickness and safe loads**: the published ice-thickness load tables from provincial winter road guides, charted as load against inches of clear ice, with white ice counted at half.
-- **Ice-out dates**: lake freeze and thaw dates over a century (e.g. Lake Mendota records from the Wisconsin State Climatology Office), committed with source.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
 - **Who is in space right now**: live crew and spacecraft, with ISS position on a three.js globe.
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
@@ -60,9 +62,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Snowfall by decade**: how much of each winter's precipitation fell as snow in a few cities since 1950, from the Open-Meteo archive, as a stacked bar per winter.
 
 ## Simulations
+- **Ice dam on an eave**: heat leaking through a roof melts snow that refreezes at the cold eave; insulation, ventilation and snow-depth sliders.
 - **Ice on a pond**: the Stefan rule for ice growth on a still pond, with snow on top slowing it; sliders for air temperature and snow depth.
 - **Pendulum clocks on a wall**: Huygens' two clocks on a shared beam falling into anti-phase, as a companion to metronome-sync.
-- **Frost heave**: a 2D soil column where ice lenses grow at the freezing front and lift a fence post a little more each winter; sliders for soil grain size and water table.
 - **Snow load on a roof**: drifts build on the lee side of a ridge or a step; wind and pitch sliders, using the ground-to-roof snow load factors from building codes.
 - **Wind-driven rain on a wall**: a building in a storm where wind pressure and rain angle decide which walls get wet; height and wind sliders, using the driving-rain index.
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
@@ -80,7 +82,8 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Snow load calculator**: roof snow load from snow depth and density, against the ground snow loads in the National Building Code tables, for a shed or carport.
 
 ## Visual / Sound / Fun
-- **Kettle drum**: tune a 3D timpani by its six tension rods and hear the head's modes go in and out of tune with each other.
+- **Sleigh bells**: a set of crotal bells in 3D where the pea size and slot width change the jingle, with a shake-to-play strap.
+- **Bonfire sparks**: a 3D visual of sparks rising in a bonfire plume, with wind and the buoyant column bending them.
 - **Wind-up music box**: punch a paper strip in 3D and hear it play through a comb, with the strip's speed set by a spring that runs down.
 - **Tartan sett**: write a sett thread count (like K4 R24 G4) and see the twill-woven tartan it makes in 3D, with a few real registered setts.
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
@@ -89,9 +92,18 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
 - **Fold a map**: try to refold a road map along its real crease pattern; a fun page about why it never goes back.
-- **Knot board**: twelve useful knots drawn step by step as a sailor's board, with what each one is for and how it fails.
 
 ## Done
+- fuse-time (Games): each shell climbs for its own time, so you fire the big racks bars ahead of the beat
+- chill-timer (Tools)
+- mendota-ice (Analysis)
+- frost-heave (Simulations)
+- knot-board (Resources)
+- auld-lang-syne (Resources)
+- public-domain-2027 (News)
+- halo-display (Visual)
+- kettle-drum (Sound)
+- tin-pour (Fun)
 - swing-bridge (Games): the deck takes eight seconds to swing and boats cannot stop; open early, shut on the stern
 - firewood-stack (Tools)
 - clock-changes (Analysis)
