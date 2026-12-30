@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'knot-board',
+    title: 'Knot Board',
+    description: 'Twelve useful knots on a board, tied step by step, with what each is for and how it fails.',
+    category: 'Resources',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/knot-board')),
+  },
+  {
     slug: 'fuse-time',
     title: 'Fuse Time',
     description: 'Fire a fireworks show to the beat, though every shell climbs for its own time. 14 shows.',
