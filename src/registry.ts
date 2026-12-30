@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'chill-timer',
+    title: 'Chill Timer',
+    description: 'Times how long a bottle takes to chill in the fridge, freezer, ice or salted ice water.',
+    category: 'Tools',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/chill-timer')),
+  },
+  {
     slug: 'auld-lang-syne',
     title: 'Auld Lang Syne',
     description: 'Burns\'s Scots words to Auld Lang Syne, glossed line by line, with the tune to sing along.',

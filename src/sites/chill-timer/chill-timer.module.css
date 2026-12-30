@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* Reference: a 1950s refrigerator owner's manual and a laboratory thermometer card. Enamel white paper,
+   blue-black print, a red spirit column and a pale ice-blue band. */
+.page {
+  --paper: #f2efe6; --ink: #14202b; --blue: #3a7ca5; --ice: #d6e6ee; --red: #b3261e; --rule: #c9c4b6; --dim: #55606a;
+  min-height: 100vh; background: var(--paper); color: var(--ink); box-sizing: border-box; padding: 56px 20px 48px;
+  font: 15px/1.5 'IBM Plex Mono', ui-monospace, monospace;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.head, .timers, .setup, .results, .chart, .notes { max-width: 1000px; margin-left: auto; margin-right: auto; }
+
+.head { border-top: 6px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0 16px; margin-bottom: 22px; }
+.headRow { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.head h1 { font: 700 clamp(56px, 12vw, 112px)/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 14px 0 10px; color: var(--blue); }
+.lede { max-width: 640px; margin: 0; font-size: 15px; }
+
+h2 { font: 600 24px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+h3 { font: 600 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .04em; margin: 18px 0 6px; }
+
+button {
+  font: 500 12px 'IBM Plex Mono', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
+  padding: 6px 10px; cursor: pointer;
+}
+button:hover { background: var(--ice); }
+button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+button:disabled { opacity: .35; cursor: default; background: var(--paper); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.small { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+
+/* timers */
+.timers { border: 2px solid var(--ink); padding: 12px 14px; margin-bottom: 24px; background: #fbfaf5; }
+.timersHead { display: flex; justify-content: space-between; align-items: baseline; }
+.timers ol { list-style: none; margin: 0; padding: 0; }
+.timers li { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: 'label clock btn' 'note note note'; gap: 0 14px; align-items: center; border-top: 1px solid var(--rule); padding: 8px 0; }
+.tLabel { grid-area: label; }
+.tClock { grid-area: clock; font: 700 34px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.tNote { grid-area: note; font-size: 12px; color: var(--dim); }
+.timers li button { grid-area: btn; }
+.timers li[data-state='ready'] .tClock { color: var(--blue); }
+.timers li[data-state='late'] { background: var(--red); color: var(--paper); padding-left: 8px; padding-right: 8px; }
+.timers li[data-state='late'] .tNote { color: var(--paper); }
+.check { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+
+/* setup */
+.setup { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin-bottom: 26px; }
+fieldset { border: 0; border-top: 1px solid var(--ink); margin: 0; padding: 0; min-width: 0; }
+legend { font: 600 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .03em; padding: 0 8px 0 0; }
+.drinks { display: flex; flex-direction: column; }
+.radio { display: grid; grid-template-columns: 18px 1fr auto 86px; gap: 8px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 14px; }
+.radio input { accent-color: var(--blue); margin: 0; transform: translateY(2px); }
+.radio[data-on='1'] { background: var(--ice); }
+.rName { font-weight: 500; }
+.rMeta { font-size: 12px; color: var(--dim); text-align: right; }
+
+.temps { display: grid; grid-template-columns: 1fr 100px; gap: 16px; align-items: start; }
+.field { display: grid; grid-template-columns: 104px 1fr 92px; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; }
+.field input[type='range'] { width: 100%; accent-color: var(--blue); }
+.field output { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.field output small { font-weight: 400; color: var(--dim); }
+.quick { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+
+.thermo { width: 100px; height: auto; margin-top: 30px; }
+.tube { fill: #fff; stroke: var(--ink); stroke-width: 1.2; }
+.mercury, .bulb { fill: var(--red); }
+.bulb { stroke: var(--ink); stroke-width: 1.2; }
+.band { fill: var(--ice); }
+.tick { stroke: var(--ink); stroke-width: 1; }
+.tickText { font: 10px 'IBM Plex Mono', monospace; fill: var(--ink); }
+.targetLine { stroke: var(--blue); stroke-width: 2; }
+
+/* results */
+.results { margin-bottom: 28px; border-top: 3px solid var(--ink); padding-top: 10px; }
+.results table, .fitTable { width: 100%; border-collapse: collapse; }
+.results th, .fitTable th { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; text-align: left; border-bottom: 1px solid var(--ink); padding: 4px 8px 4px 0; color: var(--dim); }
+.results td { border-bottom: 1px solid var(--rule); padding: 8px 8px 8px 0; vertical-align: middle; }
+.results tr[data-on='1'] td { background: #fbfaf5; }
+.results td:last-child { text-align: right; padding-right: 0; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; }
+.num { font-variant-numeric: tabular-nums; color: var(--dim); white-space: nowrap; }
+.big { font: 600 26px/1 'Barlow Condensed', sans-serif; white-space: nowrap; }
+.tag { font: 500 10px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .1em; background: var(--blue); color: #fff; padding: 2px 5px; margin-left: 8px; vertical-align: 4px; }
+.warn { border-left: 4px solid var(--red); padding: 4px 0 4px 12px; margin: 14px 0 0; font-size: 13px; max-width: 760px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* chart */
+.chart { margin-bottom: 30px; border-top: 3px solid var(--ink); padding-top: 10px; }
+.chartHead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.chartHead .quick { margin-top: 0; }
+.chart svg { width: 100%; height: auto; display: block; background: #fbfaf5; border: 1px solid var(--ink); margin-top: 8px; }
+.grid { stroke: var(--rule); stroke-width: .6; }
+.zero { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.axis { font: 11px 'IBM Plex Mono', monospace; fill: var(--dim); }
+.lineLabel { font: 12px 'IBM Plex Mono', monospace; }
+.dot { stroke: var(--paper); stroke-width: 1.5; }
+.chart path { cursor: pointer; }
+
+/* notes */
+.notes { border-top: 3px solid var(--ink); padding-top: 10px; font-size: 13px; }
+.notes p { max-width: 760px; }
+.fitTable { font-size: 12px; margin: 10px 0; }
+.fitTable td { border-bottom: 1px solid var(--rule); padding: 5px 8px 5px 0; font-variant-numeric: tabular-nums; }
+.sources { padding-left: 18px; margin: 0; }
+.sources li { margin-bottom: 4px; }
+
+@media (max-width: 860px) {
+  .setup { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 56px 12px 40px; }
+  .headRow .kicker:last-child { display: none; }
+  .temps { grid-template-columns: 1fr; }
+  .thermo { display: none; }
+  .field { grid-template-columns: 1fr 92px; }
+  .field label { grid-column: 1 / -1; }
+  .radio { grid-template-columns: 18px 1fr auto; }
+  .radio .rName { grid-column: 2 / -1; }
+  .radio .rMeta:nth-of-type(2) { grid-column: 2; text-align: left; }
+  .radio .rMeta:nth-of-type(3) { grid-column: 3; }
+  .results thead { display: none; }
+  .results tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  .results td, .results tr[data-on='1'] td { border: 0; padding: 2px 0; background: transparent; }
+  .results td:nth-child(2) { text-align: right; }
+  .results td:nth-child(4)::before { content: 'Passes 0 °C: '; }
+  .results td:last-child { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+  .fitWrap { overflow-x: auto; }
+  .fitTable { font-size: 11px; min-width: 560px; }
+  .chartScroll { overflow-x: auto; }
+  .chartScroll svg { min-width: 600px; }
+  .timers li { grid-template-columns: 1fr auto; grid-template-areas: 'label label' 'clock btn' 'note note'; }
+}
