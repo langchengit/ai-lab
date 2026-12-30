@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'kettle-drum',
+    title: 'Kettle Drum',
+    description: 'Tune a 3D timpani rod by rod and hear its modes beat until the head rings clear.',
+    category: 'Sound',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/kettle-drum')),
+  },
+  {
     slug: 'chill-timer',
     title: 'Chill Timer',
     description: 'Times how long a bottle takes to chill in the fridge, freezer, ice or salted ice water.',
