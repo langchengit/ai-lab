@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'halo-display',
+    title: 'Halo Display',
+    description: 'Traces sunlight through ice prisms to build halos, sundogs and arcs on a sky chart.',
+    category: 'Visual',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/halo-display')),
+  },
+  {
     slug: 'kettle-drum',
     title: 'Kettle Drum',
     description: 'Tune a 3D timpani rod by rod and hear its modes beat until the head rings clear.',
