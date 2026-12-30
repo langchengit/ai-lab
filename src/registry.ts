@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'fuse-time',
+    title: 'Fuse Time',
+    description: 'Fire a fireworks show to the beat, though every shell climbs for its own time. 14 shows.',
+    category: 'Games',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/fuse-time')),
+  },
+  {
     slug: 'tin-pour',
     title: 'Tin Pour',
     description: 'Melt tin in a spoon, drop it in water and read the shadow it casts for next year.',
