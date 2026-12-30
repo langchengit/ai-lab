@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'public-domain-2027',
+    title: 'Public Domain Day 2027',
+    description: 'What leaves copyright on 1 January 2027 in the US, Europe and Canada, with the sources.',
+    category: 'News',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/public-domain-2027')),
+  },
+  {
     slug: 'mendota-ice',
     title: 'Mendota Ice',
     description: 'Charts when Lake Mendota froze and thawed every winter since 1852, from the state record.',
