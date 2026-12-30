@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+/* Reference: a limnology paper in an early 1900s academy transactions, with a folded plate of figures. */
+.page { --paper: #ebe5d6; --ink: #1d1b18; --ice: #4f7486; --ice2: #9db3bd; --red: #9c2f1f; --rule: #bdb3a0;
+  background: var(--paper); color: var(--ink); min-height: 100vh; padding: 56px 20px 48px;
+  font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.5; font-variant-numeric: oldstyle-nums; }
+.sheet { max-width: 1040px; margin: 0 auto; }
+.page a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.page a:hover { color: var(--red); }
+.page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.running { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 28px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: lining-nums; }
+
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: start; margin-bottom: 30px; }
+.head h1 { margin: 0; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.02; font-weight: 500; letter-spacing: -.01em; }
+.abstract { margin: 4px 0 0; text-align: justify; hyphens: auto; }
+.abstract b { font-weight: 700; }
+
+.plate { border: 3px double var(--ink); padding: 14px 18px 18px; background: #efeadd; }
+.plateNo { margin: 0 0 8px; text-align: center; font-size: 14px; letter-spacing: .3em; text-transform: uppercase; }
+.figs { min-width: 0; }
+.fig { margin: 0; }
+.fig svg { display: block; touch-action: pan-y; cursor: crosshair; max-width: 100%; }
+.fig figcaption { margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
+.fig figcaption b { font-weight: 700; font-style: normal; }
+
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--ink); stroke-width: 1.2; }
+.tick { fill: var(--ink); font: 13px 'EB Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+.bar { fill: var(--ice); }
+.barTwice { fill: var(--ice2); }
+.barOn { fill: var(--red); }
+.missing { stroke: var(--ink); stroke-width: 1; }
+.mean { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.span { fill: var(--ice); }
+.spanOn { fill: var(--red); }
+.cursor { fill: #d9cfbb; }
+
+.reading { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 28px; align-items: center;
+  margin: 16px 0 18px; padding: 10px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.pager { display: flex; }
+.pager button, .pager select { height: 40px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); appearance: none;
+  font: 500 19px 'EB Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+.pager button { width: 40px; cursor: pointer; font-size: 24px; line-height: 1; }
+.pager button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager select { border-left: 0; border-right: 0; padding: 0 10px; min-width: 96px; }
+.reading dl { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.reading dl > div { display: grid; grid-template-columns: auto auto; gap: 0 10px; align-items: baseline; }
+.reading dt { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.reading dd { margin: 0; font-variant-numeric: lining-nums; }
+.big { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; margin-top: 34px; }
+.cols h2 { margin: 0 0 10px; font-size: 16px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
+.table th, .table td { padding: 5px 4px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.table thead th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+.table th:first-child { text-align: left; padding-left: 0; }
+.note { font-size: 15px; margin: 10px 0 0; }
+.findings { margin: 0; padding-left: 1.4em; }
+.findings li { margin-bottom: 8px; padding-left: 4px; }
+
+.foot { margin-top: 36px; padding-top: 10px; border-top: 3px double var(--ink); font-size: 15px; columns: 2; column-gap: 44px; }
+.foot p { margin: 0 0 10px; break-inside: avoid; }
+
+@media (max-width: 760px) {
+  .page { padding: 52px 12px 36px; font-size: 17px; }
+  .head, .cols { grid-template-columns: 1fr; gap: 16px; }
+  .cols { gap: 30px; }
+  .plate { padding: 10px 8px 12px; }
+  .reading { grid-template-columns: 1fr; }
+  .foot { columns: 1; }
+  .table { font-size: 14px; }
+  .table th, .table td { padding: 5px 2px; }
+}
