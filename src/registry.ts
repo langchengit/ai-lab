@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'frost-heave',
+    title: 'Frost Heave',
+    description: 'Grows ice lenses in a soil column each winter and watches them jack a fence post up.',
+    category: 'Simulations',
+    date: '2026-12-30',
+    component: lazy(() => import('./sites/frost-heave')),
+  },
+  {
     slug: 'halo-display',
     title: 'Halo Display',
     description: 'Traces sunlight through ice prisms to build halos, sundogs and arcs on a sky chart.',
