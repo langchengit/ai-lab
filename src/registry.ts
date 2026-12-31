@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'handover-2027',
+    title: 'Handover Day',
+    description: 'Who takes over the EU, OSCE and G7 chairs and five UN Security Council seats on January 1.',
+    category: 'News',
+    date: '2026-12-31',
+    component: lazy(() => import('./sites/handover-2027')),
+  },
+  {
     slug: 'ice-harvest',
     title: 'Ice Harvest',
     description: 'Saw ice from a frozen lake and pole it to the icehouse without cutting off your way back.',

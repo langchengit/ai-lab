@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;700&display=swap');
+
+/* Reference: a year-end almanac page listing changes of office, black on newsprint with one blue rule colour. */
+.page { --ink: #1a1a1a; --paper: #f4efe3; --dim: #5b564c; --rule: #bfb7a5; --blue: #2856a3; --verm: #c2410c;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font: 17px/1.55 'Libre Caslon Text', Georgia, serif;
+  padding: 64px 20px 48px; box-sizing: border-box; }
+.page > * { max-width: 980px; margin-left: auto; margin-right: auto; }
+.page a { color: var(--blue); }
+.page a:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.mast { border-top: 6px double var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0 16px; margin-bottom: 26px; }
+.date { margin: 0; font: 700 12px 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.title { margin: 4px 0 6px; font: 700 clamp(44px, 9vw, 88px)/1 'Libre Caslon Text', serif; letter-spacing: -.02em; }
+.dek { margin: 0; max-width: 640px; font-style: italic; font-size: 19px; }
+.h2 { font: 700 13px 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin: 0 0 14px; }
+.h3 { margin: 0; font: 700 26px/1.1 'Libre Caslon Text', serif; }
+.office { margin: 2px 0 8px; font: 500 12px 'Libre Franklin', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+.unsc { margin-bottom: 34px; }
+.unscGrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.unscGrid p { margin: 0 0 10px; }
+.horse { width: 100%; height: auto; display: block; }
+.seat_perm { fill: var(--ink); }
+.seat_stay { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.seat_new { fill: var(--blue); }
+.seatName { font: 500 12px 'Libre Franklin', sans-serif; fill: var(--ink); }
+.svgCap { font: italic 14px 'Libre Caslon Text', serif; fill: var(--dim); }
+.key { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 14px; font: 500 13px 'Libre Franklin', sans-serif; }
+.key span { display: inline-block; width: 12px; height: 12px; border-radius:50%; vertical-align: -1px; margin-right: 4px; }
+.k_perm { background: var(--ink); }
+.k_stay { border: 2px solid var(--ink); box-sizing: border-box; }
+.k_new { background: var(--blue); }
+.src { font: 500 12px/1.6 'Libre Franklin', sans-serif; color: var(--dim); }
+.table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 15px; }
+.table th, .table td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table thead th { font: 700 11px 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--ink); }
+.table tbody th { font-weight: 400; }
+.inc { font-weight: 700; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.item { border-top: 1px solid var(--ink); padding: 12px 0 16px; }
+.item p { margin: 0 0 8px; }
+.foot { border-top: 6px double var(--ink); margin-top: 20px; padding-top: 8px; font-size: 14px; color: var(--dim); }
+@media (max-width: 760px) {
+  .unscGrid, .cols { grid-template-columns: 1fr; }
+  .table { font-size: 13px; }
+  .table thead th:nth-child(4), .table td:nth-child(4) { display: none; }
+}
