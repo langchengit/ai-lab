@@ -38,7 +38,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Corbel hook** (built 2026-12-28): a bridge-building game with no mortar. Every stone you push out over the gorge has to be held down by stones behind it, so half of what you build points the wrong way, and then the mason walks every stone on the way across.
 - **Swing Bridge hook** (built 2026-12-29): you keep a canal swing bridge where nothing stops in a hurry. The deck takes eight seconds to swing, a boat needs a long way to brake and goes through anyway once it is past its stop line, and every second the bridge stands open both road queues grow toward the junction.
 - **Lift Line**: a party game for two at a ski hill's chairlift where each player loads chairs from their own queue; singles fill gaps, and the hook is that a half-empty chair costs both of you time on the queue clock.
-- **Ice Harvest**: a strategy game on a frozen lake where you saw ice blocks for the icehouse; every channel you cut weakens the sheet you stand on and refreezes thinner overnight, so the best ice is always the ice you can no longer reach.
+- **Ice Harvest hook** (built 2026-12-31): you stand on the ice you cut. Every cake you saw out and pole to the icehouse chute turns your footing into open water, so the lake has to be cut in an order that still leaves you a way back to shore.
+- **Hockey Rink Zamboni**: a resurfacing game between periods where the water you lay freezes behind you in seconds, and every pass you overlap leaves a ridge the players catch an edge on.
+- **Polar Night Postman**: a dog-sled delivery game where your headlamp battery is the clock and the dogs pull toward the last house they were fed at.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
 
@@ -49,6 +51,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Ferry Ramp**: load a small car ferry on a tidal slipway where the ramp angle changes with the tide; heavy trucks scrape at low water, so you reorder the queue by tide as well as by size.
 
 ## Analysis (real public data only; cite the source on the page)
+- **Security Council seats by region**: every elected member since 1946 from the UN's own list, as a strip chart of who sat when and how often.
 - **Coal plant retirements**: when each country's coal fleet peaked and how fast it is shrinking, from Global Energy Monitor's tracker, committed with source.
 - **Lake ice thickness and safe loads**: the published ice-thickness load tables from provincial winter road guides, charted as load against inches of clear ice, with white ice counted at half.
 - **Aurora odds by city**: the NOAA OVATION aurora forecast grid sampled at the reader's latitude, with the Kp needed to see it there.
@@ -83,17 +86,22 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 
 ## Visual / Sound / Fun
 - **Sleigh bells**: a set of crotal bells in 3D where the pea size and slot width change the jingle, with a shake-to-play strap.
+- **Ship's foghorn**: a diaphone in 3D where air pressure and the piston slot set the two-tone grunt, with a fog-signal timetable to play.
 - **Bonfire sparks**: a 3D visual of sparks rising in a bonfire plume, with wind and the buoyant column bending them.
 - **Wind-up music box**: punch a paper strip in 3D and hear it play through a comb, with the strip's speed set by a spring that runs down.
 - **Tartan sett**: write a sett thread count (like K4 R24 G4) and see the twill-woven tartan it makes in 3D, with a few real registered setts.
 - **Fire finder ring**: a Resources page on how the Osborne fire finder works, with a draggable sight on a 3D brass ring and real lookout procedure.
 - **Carillon**: a bell tower keyboard in 3D where each bell's hum and strike tones follow real carillon tuning, with a practice clavier you can play from the keyboard.
-- **Rose window**: build a rose window ring by ring with tracery rules, then light it at different hours.
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
 - **Fold a map**: try to refold a road map along its real crease pattern; a fun page about why it never goes back.
 
 ## Done
+- ice-harvest (Games): every cake you cut is footing you lose, so you cut in an order that leaves a way back to shore
+- handover-2027 (News)
+- rainstick (Sound)
+- twelve-grapes (Fun)
+- rose-window (Visual)
 - fuse-time (Games): each shell climbs for its own time, so you fire the big racks bars ahead of the beat
 - chill-timer (Tools)
 - mendota-ice (Analysis)
