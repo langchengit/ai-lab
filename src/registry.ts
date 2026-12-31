@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'rainstick',
+    title: 'Rainstick',
+    description: 'Tip a cactus rainstick and hear every seed click off the thorns on its way down.',
+    category: 'Sound',
+    date: '2026-12-31',
+    component: lazy(() => import('./sites/rainstick')),
+  },
+  {
     slug: 'handover-2027',
     title: 'Handover Day',
     description: 'Who takes over the EU, OSCE and G7 chairs and five UN Security Council seats on January 1.',
