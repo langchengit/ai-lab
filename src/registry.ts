@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'twelve-grapes',
+    title: 'Twelve Grapes',
+    description: 'Eat a grape on each stroke of midnight, as in Spain, and see which months come up lucky.',
+    category: 'Fun',
+    date: '2026-12-31',
+    component: lazy(() => import('./sites/twelve-grapes')),
+  },
+  {
     slug: 'rainstick',
     title: 'Rainstick',
     description: 'Tip a cactus rainstick and hear every seed click off the thorns on its way down.',

@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;1,400&family=Work+Sans:wght@500;700&display=swap');
+
+/* Reference: a Spanish New Year's Eve TV listings card and a printed wall calendar: navy night, red cloth, cream type. */
+.page { --navy: #1b2a4a; --cream: #ece8df; --red: #b3261e; --ochre: #d49a2a; --green: #9bb04a;
+  position: fixed; inset: 0; background: var(--navy); color: var(--cream); font: 15px/1.5 'Work Sans', sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+.stage { position: relative; min-height: 0; cursor: pointer; touch-action: manipulation; }
+.stage canvas { display: block; }
+.panel { overflow: auto; border-left: 1px solid var(--cream); padding: 56px 22px 20px; box-sizing: border-box; }
+.kicker { margin: 0; font: 700 11px 'Work Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ochre); }
+.title { margin: 2px 0 8px; font: 700 54px/1 'Bodoni Moda', serif; }
+.lede { margin: 0 0 14px; }
+.opts { display: grid; gap: 10px; border-top: 1px solid var(--cream); padding-top: 12px; }
+.opts select { font: inherit; background: var(--navy); color: var(--cream); border: 1px solid var(--cream); border-radius:0; padding: 3px 6px; margin-left: 4px; }
+.opts input { accent-color: var(--ochre); }
+.go, .eat { font: 700 15px 'Work Sans', sans-serif; background: var(--cream); color: var(--navy); border: 0; border-radius:0; padding: 12px 14px; cursor: pointer; text-align: left; }
+.go:hover, .eat:hover { background: #fff; }
+.go:focus-visible, .eat:focus-visible, .opts select:focus-visible, .opts input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.eat { width: 100%; display: flex; justify-content: space-between; min-height: 56px; align-items: center; }
+.eat span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--navy); padding: 1px 5px; }
+.live { border-top: 1px solid var(--cream); padding-top: 12px; }
+.stroke { margin: 10px 0 4px; font: italic 400 28px 'Bodoni Moda', serif; }
+.mouth { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.mouth span { width: 14px; height: 14px; border-radius:50%; border: 1px solid var(--cream); }
+.mouth span[data-full='1'] { background: var(--green); border-color: var(--green); }
+.note { min-height: 22px; margin: 12px 0; font-weight: 700; }
+.cal { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cream); border-left: 1px solid var(--cream); }
+.cal li { border-right: 1px solid var(--cream); border-bottom: 1px solid var(--cream); padding: 5px 6px; min-height: 46px; font-size: 11px; }
+.cal b { display: block; font: 700 14px 'Bodoni Moda', serif; }
+.cal li[data-mark='lucky'] { background: var(--green); color: var(--navy); }
+.cal li[data-mark='early'], .cal li[data-mark='late'] { background: var(--ochre); color: var(--navy); }
+.cal li[data-mark='dropped'], .cal li[data-mark='missed'] { background: var(--red); }
+.small { margin: 6px 0 0; font-size: 12px; opacity: .85; }
+.small a { color: var(--cream); }
+@media (max-width: 800px) {
+  .page { position: static; min-height: 100vh; grid-template-columns: 1fr; grid-template-rows: 46vh auto; }
+  .panel { border-left: 0; border-top: 1px solid var(--cream); padding-top: 16px; }
+  .title { font-size: 42px; }
+}
