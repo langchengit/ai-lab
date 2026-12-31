@@ -31,7 +31,8 @@
     "solve:toboggan": "node --experimental-strip-types scripts/solve-toboggan.ts",
     "solve:corbel": "node --experimental-strip-types scripts/solve-corbel.ts",
     "solve:swing": "node --experimental-strip-types scripts/solve-swing.ts",
-    "solve:fuse": "node --experimental-strip-types scripts/solve-fuse.ts"
+    "solve:fuse": "node --experimental-strip-types scripts/solve-fuse.ts",
+    "solve:ice": "node --experimental-strip-types scripts/solve-ice.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

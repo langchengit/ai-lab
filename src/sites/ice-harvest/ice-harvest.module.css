@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Courier+Prime:wght@400;700&display=swap');
+
+/* Reference: an ice company's printed delivery ledger and tally card from the 1890s:
+   slate ink on cream stock, the icehouse barn red as the one accent. */
+.page { --paper: #f3efe4; --ink: #1d2a33; --dim: #5a6168; --rule: #c9c3b4; --red: #b3261e; --teal: #0f6e73; --ochre: #d49a2a;
+  position: fixed; inset: 0; overflow: hidden; background: #e9e4d8; color: var(--ink); font-family: 'Courier Prime', monospace; touch-action: none; }
+.stage { position: absolute; inset: 0; }
+.fail3d { position: absolute; top: 50%; left: 0; right: 0; text-align: center; font-size: 16px; }
+button { font: 700 13px 'Courier Prime', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; min-height: 38px; }
+button:hover:not(:disabled) { background: #fffbf0; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover:not(:disabled) { background: #33434e; }
+.mute { position: absolute; top: 10px; right: 10px; z-index: 6; font-size: 12px; min-height: 32px; padding: 4px 10px; }
+
+.card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 70px); overflow: auto;
+  background: var(--paper); border: 2px solid var(--ink); padding: 18px 22px 18px; box-sizing: border-box; z-index: 5; }
+.card::before { content: ''; display: block; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); height: 3px; margin: -4px 0 14px; }
+.kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+.title { margin: 2px 0 10px; font: 700 clamp(54px, 14vw, 92px)/.9 'Zilla Slab', serif; letter-spacing: -.01em; }
+.title2 { margin: 2px 0 6px; font: 700 46px/1 'Zilla Slab', serif; }
+.lede { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.small { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.h2 { margin: 0 0 8px; font: 700 30px 'Zilla Slab', serif; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.bigmarks { letter-spacing: 3px; color: var(--red); }
+
+.ledger { list-style: none; margin: 0 0 14px; padding: 0; }
+.ledger li { border-bottom: 1px solid var(--rule); }
+.ledger button { display: grid; grid-template-columns: 28px 1fr 48px 104px; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: transparent; padding: 5px 2px; font-weight: 400; min-height: 0; }
+.num { color: var(--dim); }
+.lname { font: 500 19px 'Zilla Slab', serif; }
+.lname em { display: block; font: italic 400 12px 'Courier Prime', monospace; color: var(--red); }
+.lmarks { letter-spacing: 2px; }
+.lbest { font-size: 12px; color: var(--dim); text-align: right; }
+
+.hud { position: absolute; top: 0; left: 130px; right: 120px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 8px 0; z-index: 3; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hudName { margin: 0; font: 700 24px/1.05 'Zilla Slab', serif; }
+.hudStat { margin: 3px 0 0; font-size: 13px; background: var(--paper); border: 1px solid var(--ink); display: inline-block; padding: 1px 6px; }
+.hudStat b[data-low='1'] { color: var(--red); }
+.hudBtns { display: flex; gap: 6px; }
+.hudBtns button { font-size: 12px; min-height: 32px; padding: 4px 10px; }
+.daybar { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--rule); z-index: 4; }
+.daybar span { display: block; height: 100%; background: var(--ochre); }
+.msg { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; max-width: min(520px, calc(100vw - 230px)); background: var(--paper); border: 1px solid var(--ink); padding: 6px 10px; font-size: 13px; line-height: 1.4; z-index: 3; }
+.msg:empty { display: none; }
+
+.pad { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 10px; z-index: 3; }
+.sawBtn { min-width: 74px; min-height: 52px; }
+.sawBtn[data-on='1'] { background: var(--red); color: #fff; border-color: var(--red); }
+.dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 40px); gap: 2px; }
+.dpad button { padding: 0; min-height: 0; font-size: 14px; }
+.up { grid-column: 2; grid-row: 1; }
+.left { grid-column: 1; grid-row: 2; }
+.right { grid-column: 3; grid-row: 2; }
+.down { grid-column: 2; grid-row: 3; }
+
+@media (max-width: 720px) {
+  .hud { left: 10px; right: 10px; top: 44px; flex-direction: column; gap: 6px; }
+  .hudName { font-size: 19px; }
+  .msg { left: 10px; right: auto; transform: none; bottom: 140px; max-width: calc(100vw - 20px); }
+}
+@media (min-width: 721px) and (pointer: fine) {
+  .pad { opacity: .85; }
+}

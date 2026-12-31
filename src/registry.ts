@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'ice-harvest',
+    title: 'Ice Harvest',
+    description: 'Saw ice from a frozen lake and pole it to the icehouse without cutting off your way back.',
+    category: 'Games',
+    date: '2026-12-31',
+    component: lazy(() => import('./sites/ice-harvest')),
+  },
+  {
     slug: 'knot-board',
     title: 'Knot Board',
     description: 'Twelve useful knots on a board, tied step by step, with what each is for and how it fails.',
