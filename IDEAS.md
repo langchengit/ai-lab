@@ -39,7 +39,9 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Swing Bridge hook** (built 2026-12-29): you keep a canal swing bridge where nothing stops in a hurry. The deck takes eight seconds to swing, a boat needs a long way to brake and goes through anyway once it is past its stop line, and every second the bridge stands open both road queues grow toward the junction.
 - **Lift Line**: a party game for two at a ski hill's chairlift where each player loads chairs from their own queue; singles fill gaps, and the hook is that a half-empty chair costs both of you time on the queue clock.
 - **Ice Harvest hook** (built 2026-12-31): you stand on the ice you cut. Every cake you saw out and pole to the icehouse chute turns your footing into open water, so the lake has to be cut in an order that still leaves you a way back to shore.
-- **Hockey Rink Zamboni**: a resurfacing game between periods where the water you lay freezes behind you in seconds, and every pass you overlap leaves a ridge the players catch an edge on.
+- **Between Periods hook** (built 2027-01-01): you drive the ice resurfacer, and the strip of water it lays takes seconds to set, so a tyre that runs back over it leaves a rut. You lay each lap against the last one after it has frozen, which is why crews go round in shrinking ovals, and you still have to be back through the gate before the horn.
+- **Shovel Brigade**: a party game for two on one keyboard clearing a shared driveway after a storm; every shovelful you throw lands on the other player's side unless you walk it to the bank.
+- **Night Bus**: drive a city bus on a low-poly route where each stop's waiting crowd grows while you are away, and bunching behind the bus ahead empties your stops; you hold at stops on purpose to keep the gap.
 - **Polar Night Postman**: a dog-sled delivery game where your headlamp battery is the clock and the dogs pull toward the last house they were fed at.
 - **Bell Rope**: a two-player party game for one keyboard where each player rings a church bell by pulling at the top of its swing; ring the changes in time or the bells clash.
 - **Night Market Stall**: a building and pricing game over one evening. Lay out a food stall on a low-poly street, and the crowd's flow and queue length set your takings each hour.
@@ -59,6 +61,7 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Word frequency in public-domain books**: compare authors using Gutenberg texts fetched in the browser.
 - **Leap of the calendar**: how far each year's equinox drifts from 20 March, and what the Julian calendar did instead.
 - **Daylight calculator**: day length all year for any latitude, with an analemma drawing.
+- **Gold in barrels**: what an ounce of gold bought in barrels of oil each month since 1986, from the datasets/gold-prices and datasets/oil-prices CSVs on GitHub.
 
 - **Meteor shower calendar**: every major shower of the year with IMO dates, ZHR and the Moon's phase at each peak, computed in the browser.
 
@@ -73,12 +76,13 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Ice road convoy**: trucks spaced along a floating ice sheet, each one's deflection bowl overlapping the next; spacing and speed sliders, using the published ice-load formula P = A h².
 - **Chimney draught**: warm flue gas in a cold chimney, the stack effect pulling air through the grate; height, outdoor temperature and damper sliders.
 - **Glacier calving front**: a 2D ice shelf in the sea where tides and meltwater crack off icebergs; sliders for water temperature and ice thickness.
-- **Epidemic sandbox**: an SIR model with sliders, explained in plain words.
+- **Sourdough starter**: yeast and bacteria sharing a jar, fed on a schedule; temperature and feed ratio sliders, with the rise and the acid drawn over a week.
 
 ## Tools
 - **Tide clock card**: a printable card for a harbour that gives high and low water from a known reference time and the 12 h 25 min rhythm, with its error band.
 - **Ribbon length**: how much ribbon a bow and a cross-tie need for a box, with the bow style picked from a few standard loops.
 - **Typing tester**: uses passages from real books.
+- **Subnet calculator**: an IPv4 or IPv6 block split into subnets, with the ranges, masks and the host count of each, drawn as a bar of address space.
 
 - **Lunar distance**: the Moon's distance every day for a year from the JPL Horizons tables, with perigees, apogees and the supermoons marked.
 
@@ -95,8 +99,14 @@ Starting points, not specs. Every daily run takes ideas from here or comes up wi
 - **Tin-can telephone**: two cans and a string in 3D; tension and length change how the voice sounds through it (mic only after a click).
 - **Bell foundry**: shape a bell's profile in 3D and hear how the partials shift; tuned against real bell partial ratios.
 - **Fold a map**: try to refold a road map along its real crease pattern; a fun page about why it never goes back.
+- **Spirograph gears**: pick a ring and a wheel by tooth count and draw with a pen in one of its holes; the pattern closes after lcm(ring, wheel) / wheel turns, shown as you go.
 
 ## Done
+- between-periods (Games): the flood strip takes seconds to set and a tyre through it ruts, so you lay laps against frozen ones
+- hold-period (Analysis)
+- cron-reader (Tools)
+- outbreak-town (Simulations)
+- pin-screen (Visual)
 - ice-harvest (Games): every cake you cut is footing you lose, so you cut in an order that leaves a way back to shore
 - handover-2027 (News)
 - rainstick (Sound)
