@@ -32,7 +32,8 @@
     "solve:corbel": "node --experimental-strip-types scripts/solve-corbel.ts",
     "solve:swing": "node --experimental-strip-types scripts/solve-swing.ts",
     "solve:fuse": "node --experimental-strip-types scripts/solve-fuse.ts",
-    "solve:ice": "node --experimental-strip-types scripts/solve-ice.ts"
+    "solve:ice": "node --experimental-strip-types scripts/solve-ice.ts",
+    "solve:periods": "node --experimental-strip-types scripts/solve-periods.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

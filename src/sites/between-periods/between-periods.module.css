@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* Reference: a hockey arena's printed game-night programme and the ice crew's maintenance log:
+   navy ink on newsprint, the red line and blue line as the only colours. */
+.page { --paper: #f4f1ea; --ink: #1b2a4a; --dim: #5a6270; --rule: #c9c3b4; --red: #b3261e; --blue: #2856a3; --ochre: #d49a2a;
+  position: fixed; inset: 0; overflow: hidden; background: #e6dfd1; color: var(--ink); font-family: 'IBM Plex Mono', monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage { position: absolute; inset: 0; }
+.fail3d { position: absolute; top: 50%; left: 0; right: 0; text-align: center; font-size: 16px; }
+button { font: 600 13px 'IBM Plex Mono', monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; min-height: 38px; }
+button:hover:not(:disabled) { background: #fffdf6; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover:not(:disabled) { background: #2c3d61; }
+.topBtns { position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; gap: 6px; }
+.topBtns button { font-size: 12px; min-height: 32px; padding: 4px 10px; }
+
+.card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100vw - 24px)); max-height: calc(100vh - 80px); overflow: auto;
+  background: var(--paper); border: 2px solid var(--ink); padding: 0 22px 18px; box-sizing: border-box; z-index: 5; }
+.card::before { content: ''; display: block; height: 6px; margin: 0 -22px 14px; background: linear-gradient(90deg, var(--blue) 0 33%, var(--paper) 33% 34%, var(--red) 34% 66%, var(--paper) 66% 67%, var(--blue) 67%); }
+.kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.title { margin: 2px 0 10px; font: 700 clamp(52px, 13vw, 88px)/.88 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: -.005em; }
+.title2 { margin: 2px 0 6px; font: 700 44px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.lede { margin: 0 0 14px; font-size: 14px; line-height: 1.55; }
+.small { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.h2 { margin: 0 0 8px; font: 700 32px 'Barlow Condensed', sans-serif; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+.bigmarks { letter-spacing: 3px; color: var(--red); }
+
+.ledger { list-style: none; margin: 0 0 14px; padding: 0; }
+.ledger li { border-bottom: 1px solid var(--rule); }
+.ledger button { display: grid; grid-template-columns: 28px 1fr 48px 112px; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: transparent; padding: 5px 2px; font-weight: 400; min-height: 0; }
+.num { color: var(--dim); }
+.lname { font: 500 21px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.lname em { display: block; font: italic 400 12px 'IBM Plex Mono', monospace; text-transform: none; color: var(--red); }
+.lmarks { letter-spacing: 2px; }
+.lbest { font-size: 12px; color: var(--dim); text-align: right; }
+
+.report { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 13px; }
+.report th { text-align: left; font-weight: 400; color: var(--dim); border-bottom: 1px solid var(--rule); padding: 3px 0; }
+.report td { text-align: right; border-bottom: 1px solid var(--rule); padding: 3px 0; }
+
+.hud { position: absolute; top: 8px; left: 130px; z-index: 3; pointer-events: none; }
+.hudName { margin: 0 0 4px; font: 700 24px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.scoreboard { display: inline-flex; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+.scoreboard div { padding: 3px 10px 4px; border-right: 1px solid #45557a; display: flex; flex-direction: column; min-width: 48px; }
+.scoreboard div:last-child { border-right: 0; }
+.scoreboard span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #aab3c6; }
+.scoreboard b { font: 700 24px/1 'Barlow Condensed', sans-serif; color: var(--ochre); font-variant-numeric: tabular-nums; }
+.scoreboard b[data-low='1'] { color: #ff6b5e; }
+.tank { margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.tank i { display: block; width: 150px; height: 10px; border: 1px solid var(--ink); background: var(--paper); }
+.tank u { display: block; height: 100%; background: var(--blue); text-decoration: none; }
+.map { position: absolute; top: 50px; right: 10px; width: 190px; image-rendering: pixelated; border: 1px solid var(--ink); background: var(--paper); z-index: 3; }
+.msg { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); margin: 0; max-width: min(520px, calc(100vw - 24px)); background: var(--paper); border: 1px solid var(--ink); padding: 6px 10px; font-size: 13px; line-height: 1.4; z-index: 3; }
+.msg:empty { display: none; }
+
+.controls { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; z-index: 3; pointer-events: none; }
+.controls > * { pointer-events: auto; }
+.steer, .pedals { display: flex; gap: 6px; }
+.steer button, .pedals button { min-width: 64px; min-height: 54px; font-size: 16px; touch-action: none; }
+.gas { background: var(--ink); color: var(--paper); }
+.mid { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.waterBtn[data-on='1'] { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+@media (pointer: fine) and (min-width: 721px) {
+  .steer, .pedals { display: none; }
+  .controls { justify-content: center; }
+}
+@media (max-width: 720px) {
+  .hud { left: 10px; top: 48px; }
+  .hudName { font-size: 19px; }
+  .scoreboard b { font-size: 19px; }
+  .scoreboard div { padding: 2px 7px 3px; min-width: 40px; }
+  .map { top: 48px; right: 10px; width: 104px; }
+  .msg { bottom: 80px; left: 10px; right: 10px; transform: none; max-width: none; }
+  .controls { flex-wrap: wrap; }
+  .mid { order: -1; width: 100%; }
+  .mid button { font-size: 12px; min-height: 34px; padding: 4px 8px; }
+  .msg { bottom: 126px; }
+}

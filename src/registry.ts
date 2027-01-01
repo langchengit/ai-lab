@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'between-periods',
+    title: 'Between Periods',
+    description: 'Resurface a hockey rink before the horn, when every tyre through wet water leaves a rut.',
+    category: 'Games',
+    date: '2027-01-01',
+    component: lazy(() => import('./sites/between-periods')),
+  },
+  {
     slug: 'rose-window',
     title: 'Rose Window',
     description: 'Builds a Gothic rose window ring by ring and lights its glass for any hour of the day.',
