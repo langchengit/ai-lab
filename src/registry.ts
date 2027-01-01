@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'cron-reader',
+    title: 'Cron Reader',
+    description: 'Reads a cron expression back in plain English and lists its next runs in any time zone.',
+    category: 'Tools',
+    date: '2027-01-01',
+    component: lazy(() => import('./sites/cron-reader')),
+  },
+  {
     slug: 'hold-period',
     title: 'Hold Period',
     description: 'Real return of the S&P 500 for every pair of buy and sell years since 1871.',

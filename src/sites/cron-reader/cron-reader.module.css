@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* Reference: the yellow departures timetable poster on a European station platform:
+   black on signal yellow, hours down the left, minutes running across, a red rule for notes. */
+.page { --yel: #f4cf3c; --ink: #141414; --dim: #4d4518; --rule: #141414; --red: #c2410c; --paper: #fbf3cf;
+  min-height: 100vh; background: var(--yel); color: var(--ink); font-family: 'Archivo', sans-serif; padding: 56px 20px 60px; box-sizing: border-box; }
+.wrap { max-width: 980px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 6px solid var(--ink); padding-bottom: 6px; gap: 12px; flex-wrap: wrap; }
+.h1 { margin: 0; font: 800 clamp(40px, 8vw, 76px)/.9 'Archivo', sans-serif; letter-spacing: -.03em; }
+.sub { margin: 0; font: 400 14px 'JetBrains Mono', monospace; }
+.entry { margin: 18px 0 6px; display: grid; grid-template-columns: 1fr; gap: 6px; }
+.entry label { font: 600 12px 'Archivo', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.input { font: 700 clamp(22px, 5vw, 40px) 'JetBrains Mono', monospace; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 8px 12px; width: 100%; box-sizing: border-box; }
+.input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(5, 1fr); border-left: 2px solid var(--ink); margin-top: 6px; }
+.fields div { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 4px 8px; }
+.fields b { display: block; font: 700 18px 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.fields span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.say { font: 800 clamp(22px, 3.6vw, 32px)/1.15 'Archivo', sans-serif; margin: 18px 0 8px; max-width: 30ch; }
+.err { font: 600 18px 'Archivo', sans-serif; color: var(--ink); background: var(--paper); border-left: 8px solid var(--red); padding: 10px 12px; margin: 18px 0; }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.examples button { font: 400 13px 'JetBrains Mono', monospace; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 5px 8px; cursor: pointer; }
+.examples button:hover { background: var(--ink); color: var(--yel); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; }
+.h2 { font: 800 22px 'Archivo', sans-serif; margin: 0 0 6px; border-bottom: 2px solid var(--ink); padding-bottom: 3px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.h2 select { font: 400 13px 'JetBrains Mono', monospace; background: var(--paper); border: 1px solid var(--ink); padding: 3px; max-width: 60%; }
+.runs { list-style: none; margin: 0; padding: 0; font: 400 15px 'JetBrains Mono', monospace; }
+.runs li { display: grid; grid-template-columns: 112px 64px 1fr; gap: 8px; border-bottom: 1px solid rgba(20, 20, 20, .35); padding: 4px 0; }
+.runs .in { color: var(--dim); font-size: 13px; }
+.week { width: 100%; border-collapse: collapse; font: 400 11px 'JetBrains Mono', monospace; table-layout: fixed; }
+.week th { font-weight: 400; text-align: left; padding: 0 4px 0 0; width: 34px; }
+.week td { height: 16px; border: 1px solid rgba(20, 20, 20, .3); padding: 0; }
+.week td[data-on='1'] { background: var(--ink); }
+.week thead th { text-align: center; width: auto; }
+.note { font-size: 13px; line-height: 1.5; color: var(--dim); }
+.ref { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.ref td { border-bottom: 1px solid rgba(20, 20, 20, .35); padding: 5px 8px 5px 0; vertical-align: top; }
+.ref td:first-child { font: 700 14px 'JetBrains Mono', monospace; white-space: nowrap; }
+@media (max-width: 760px) {
+  .cols { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fields b { font-size: 14px; }
+  .fields span { font-size: 9px; }
+  .runs li { grid-template-columns: 100px 52px 1fr; font-size: 13px; }
+}
