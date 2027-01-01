@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Azeret+Mono:wght@400;600&display=swap');
+
+/* Reference: a museum gallery card beside a kinetic sculpture: dark walls, a warm spotlight,
+   a small printed label with a thin rule. */
+.page { --wall: #1d1c1a; --card: #efe9dc; --ink: #181715; --dim: #6a6458; --acc: #c2410c;
+  position: fixed; inset: 0; background: var(--wall); color: var(--card); overflow: hidden; font-family: 'Azeret Mono', monospace; }
+.stage { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.label { position: absolute; left: 20px; bottom: 20px; width: 300px; background: var(--card); color: var(--ink); padding: 12px 14px 14px; z-index: 2; }
+.label h1 { margin: 0; font: 800 30px/1 'Fraunces', serif; }
+.label p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.label hr { border: 0; border-top: 1px solid var(--ink); margin: 10px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+button { font: 600 12px 'Azeret Mono', monospace; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 6px 9px; cursor: pointer; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--card); }
+button:hover { background: #e2dccd; }
+button[aria-pressed='true']:hover { background: #33312c; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ctl { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; font-size: 11px; margin-top: 8px; }
+.ctl input { width: 100%; accent-color: var(--acc); }
+.fail { position: absolute; top: 45%; left: 0; right: 0; text-align: center; }
+@media (max-width: 600px) {
+  .label { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 8px 10px 10px; }
+  .label h1 { font-size: 22px; }
+  .label p { display: none; }
+  .label hr { margin: 6px 0; }
+}

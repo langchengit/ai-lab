@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'pin-screen',
+    title: 'Pin Screen',
+    description: 'A pin-art board of 3,300 steel pins in 3D that you press into shapes under a movable lamp.',
+    category: 'Visual',
+    date: '2027-01-01',
+    component: lazy(() => import('./sites/pin-screen')),
+  },
+  {
     slug: 'outbreak-town',
     title: 'Outbreak Town',
     description: 'An SIR outbreak among 800 walking dots, with sliders for contact, illness and vaccines.',
