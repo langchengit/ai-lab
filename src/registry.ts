@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'hold-period',
+    title: 'Hold Period',
+    description: 'Real return of the S&P 500 for every pair of buy and sell years since 1871.',
+    category: 'Analysis',
+    date: '2027-01-01',
+    component: lazy(() => import('./sites/hold-period')),
+  },
+  {
     slug: 'between-periods',
     title: 'Between Periods',
     description: 'Resurface a hockey rink before the horn, when every tyre through wet water leaves a rut.',
