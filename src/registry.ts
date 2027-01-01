@@ -16,6 +16,14 @@ export interface Site {
 // Newest first. Each daily run prepends its entries here.
 export const SITES: Site[] = [
   {
+    slug: 'outbreak-town',
+    title: 'Outbreak Town',
+    description: 'An SIR outbreak among 800 walking dots, with sliders for contact, illness and vaccines.',
+    category: 'Simulations',
+    date: '2027-01-01',
+    component: lazy(() => import('./sites/outbreak-town')),
+  },
+  {
     slug: 'cron-reader',
     title: 'Cron Reader',
     description: 'Reads a cron expression back in plain English and lists its next runs in any time zone.',
